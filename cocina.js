@@ -35,7 +35,8 @@ const NCOM={manzana:'Manzana',platano:'Plátano',leche:'Leche',queso:'Queso',hue
 Object.assign(NJ,NCOM);
 const RECETA=[['huevo','patata','tortilla'],['queso','tomate','pizza'],['leche','huevo','tortitas'],['zanahoria','patata','sopa'],['manzana','platano','macedonia'],['arroz','zanahoria','paella'],['arroz','leche','arrozleche']];
 const guiso=(a,b)=>RECETA.find(r=>r.slice(0,2).includes(a)&&r.slice(0,2).includes(b)&&a!==b)?.[2]||'potaje';
-const cosa=k=>JUGUETES[k]||COMIDA[k]||PLATOS[k];
+const SUELTOS={}; // cosas que no salen de la caja de juguetes ni se comen
+const cosa=k=>JUGUETES[k]||COMIDA[k]||PLATOS[k]||SUELTOS[k];
 const HUECO=Object.fromEntries(Object.keys(COMIDA).map((k,i)=>[k,[-62+i%3*62,[-372,-256,-140][i/3|0]]]));
 for(const k in COMIDA)DEF[k]={x:0,y:0,en:'nevera',h:'cocina'};
 for(const k in PLATOS)DEF[k]={g:1,h:'cocina'};

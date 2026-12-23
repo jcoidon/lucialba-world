@@ -23,7 +23,7 @@ cofre:{hab:'desvan',n:'Cofre del tesoro',c:'#a56a43',x:1850,y:850,s:'suelo',w:14
 });
 /* ---------- la llave ---------- */
 const HOY=()=>{const d=new Date();return`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`};
-JUGUETES.llave=C(0,-46,20,'#f7c531',5)+C(0,-46,8,'#fff6e0',4)+R(-5,-28,10,30,2,'#f7c531',4)+R(4,-12,14,7,1,'#f7c531',3.5)+R(4,0,11,7,1,'#f7c531',3.5)+L('M-10-54Q-6-60 0-60','#fff',4);
+SUELTOS.llave=C(0,-46,20,'#f7c531',5)+C(0,-46,8,'#fff6e0',4)+R(-5,-28,10,30,2,'#f7c531',4)+R(4,-12,14,7,1,'#f7c531',3.5)+R(4,0,11,7,1,'#f7c531',3.5)+L('M-10-54Q-6-60 0-60','#fff',4);
 NJ.llave='Llave';DEF.llave={g:1,h:'patio'};
 // Escondites: cuarto, mueble, sitio dentro del mueble y pista
 const ESCONDE=[
