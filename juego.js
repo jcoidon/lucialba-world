@@ -121,5 +121,6 @@ window.Juego={
       // Lo que ya llevaban puesto se lo quedan.
       for(const c of s.p)for(const k in PRECIO)if(c[k]&&precio(k,c[k][0])&&!j.tengo.includes(clave(k,c[k][0])))j.tengo.push(clave(k,c[k][0]))}
     j.act=j.act.filter(a=>RETOS.some(r=>r.id===a.id));nuevos();s.son=typeof s.son?.m==='boolean'?s.son:{m:true,s:true};Son.pref(s.son);icono();pinta();setInterval(pinta,15e3)},
-  ev,tiene,precio,compra,abre};
+  ev,tiene,precio,compra,abre,aviso,
+  premio(n,t){j.mon+=n;pinta();setTimeout(()=>Son.toca('reto'),700);aviso(`<b>${t}</b> +${n} ${MON}`);api.guardar()}};
 }

@@ -1,0 +1,41 @@
+// La buhardilla ampliada y el juego de la llave y el cofre.
+Object.assign(HABS.desvan,{x:[-450,2050],pared:'#ecdcf0',lados:['#f7e6cf','#f7e6cf']});
+const globoT=est=>`<g class="${est?'pez':''}">${C(0,0,34,'#8fc4f0')+recorte('M-32 0A32 32 0 1 0 32 0A32 32 0 1 0-32 0Z',F('M-26-22C-8-34 4-22-4-10C-14 2-24-2-30 6C-40-6-36-16-26-22ZM10-4C24-14 34-2 28 12C20 26 8 18 6 8Z','#7cc47a'))}</g>`;
+const DIBUJO=[
+ ()=>C(38,-66,14,'#f7c531',0)+F('M-62-10C-40-50-10-46 6-20C24-40 46-36 62-14V0H-62Z','#8ccf8b')+R(-34,-40,34,30,2,'#f7a8c0',3)+P('M-40-38L-17-60L6-38Z','#e23b4e',3),
+ ()=>[['#e23b4e',58],['#f7a35c',48],['#ffe27a',38],['#7cc47a',28],['#6fb1e0',18]].map(([c,r])=>`<path d="M${-r} -8A${r} ${r} 0 0 1 ${r} -8" fill="none" stroke="${c}" stroke-width="9"/>`).join('')+C(-46,-6,12,'#fff',2.5)+C(46,-6,12,'#fff',2.5),
+ ()=>G('translate(0 0) scale(.72)',oso('#c98f62'))+P(corazon(42,-66,.7),'#e5396f',2),
+ ()=>F('M-64-92H64V2H-64Z','#2b2f6b')+[[-40,-70],[20,-78],[44,-40],[-20,-36]].map(([x,y])=>estrella(x,y,11,'#fff')).join('')+G('translate(0 0) scale(.55)',JUGUETES.cohete),
+];
+const atril=(x,y,k,g)=>G(`translate(${x} ${y}) rotate(${k})`,R(-34,-88,68,84,3,PAPEL,3)+g+R(-12,-96,24,14,2,'#f7d25c',2));
+Object.assign(MUEBLES,{
+lucesDes:{hab:'desvan',n:'Guirnalda de luces',c:'#ffe27a',x:800,y:196,s:'pared',w:300,luz:[0,40,620],f:(c,e,on)=>[[-760,60,-430,-60],[-430,-60,0,-20],[0,-20,430,-60],[430,-60,760,60]].map(([a,b,x,y])=>{const mx=(a+x)/2,my=(b+y)/2+95,q=u=>[(1-u)**2*a+2*(1-u)*u*mx+u*u*x,(1-u)**2*b+2*(1-u)*u*my+u*u*y];return L(`M${a} ${b}Q${mx} ${my} ${x} ${y}`,'#6b5a4a',4)+[.1,.26,.42,.58,.74,.9].map((u,i)=>{const[p,r]=q(u);return(on?`<circle class="luce" style="animation-delay:${i%3*.3}s" cx="${p}" cy="${r+12}" r="22" fill="#ffe9a0" opacity=".55"/>`:'')+C(p,r+12,9,on?'#fff6c0':'#e6dcc6',3)}).join('')}).join('')},
+carta:{hab:'desvan',n:'Mapa de estrellas',c:'#3f4a86',x:600,y:500,s:'pared',w:60,f:c=>R(-52,-150,104,150,4,c)+L('M-30-118L-6-96L22-112L30-70L-4-52L-6-96',"#8fa0dc",3)+[[-30,-118],[-6,-96],[22,-112],[30,-70],[-4,-52],[-28,-28]].map(([x,y])=>estrella(x,y,10,'#ffe27a')).join('')+L('M6-20H36',"#8fa0dc",3)},
+fotosDes:{hab:'desvan',n:'Dibujos colgados',c:'#f7a8c0',x:1760,y:470,s:'pared',w:150,f:c=>L('M-150-150C-80-116 80-116 150-150',tinta(MAD),4)+[[-100,-42,-5,flor(0,-44,2.4,c)],[0,-28,3,G('scale(.5) translate(0 -20)',conejo())],[100,-42,6,flor(0,-44,2.4,'#8fd6cf','#f58aa5')]].map(([x,y,k,g])=>atril(x,y,k,g)).join('')},
+estanDes:{hab:'desvan',n:'Estantería baja',c:'#c98f62',x:-130,y:790,s:'suelo',w:150,sup:[[-120,10,-206]],f:(c,e,on,oc,est={})=>R(-140,-196,280,190,6,c)+R(-150,-212,300,20,6,cla(c,.18))+R(-124,-182,248,166,4,osc(c,.35),4)+R(-126,-104,252,11,2,c,3.5)+libros(-112,-106,['#f58aa5','#8fd6cf','#f7c875','#c5a6e6','#6fb1e0','#f2996e'],62)+R(6,-146,56,40,4,'#f7a8c0',4)+R(68,-160,48,54,4,'#8fd6cf',4)+R(-112,-60,80,42,4,'#c9b2ee',4)+libros(-14,-18,['#8ccf8b','#f58aa5','#7cc0cc','#f7c875','#c5a6e6','#e58a7a'],64)+`<g data-a="globo">${R(66,-226,48,14,4,MAD,4)+L('M90-226V-240',tinta(MAD),8)+G('translate(90 -272)',globoT(est.gira))+L('M56-272A36 36 0 0 0 112-244',tinta(MAD),6)}</g>`},
+nido:{hab:'desvan',n:'Rincón de cojines',c:'#f7a8c0',x:-30,y:985,s:'suelo',w:230,asientos:[[-80,-76],[70,-76]],perro:[-120,120,-66],a:c=>R(-200,-84,400,72,24,'#fffaf0')+G('translate(-120 -96) rotate(-10)',R(-62,-74,124,92,18,c)+L('M-34-72V14M0-72V14M34-72V14','#fff',9,.6))+G('translate(110 -96) rotate(9)',R(-60,-72,120,90,18,'#8fd6cf')+[[-30,-44],[20,-52],[-6,-14],[36,-12]].map(([x,y])=>estrella(x,y,11,'#fff')).join(''))+C(4,-116,42,'#f58aa5')+C(4,-116,7,osc('#f58aa5',.2),0),
+ f:c=>P('M-206-50C-120-34 120-34 206-50V-14C120 2-120 2-206-14Z','#f3d9e6')+P('M-60-46C-10-38 70-38 118-46L132-6C80 6-30 6-74-4Z','#fbe3b0')+L('M-30-40L-38 0M12-38V4M56-38L64 2',osc('#fbe3b0',.2),4,.6)+T(-150,-34,3,'#f7d25c',1.3)},
+farolillo:{hab:'desvan',n:'Banqueta y farolillo',c:'#c98f62',x:-330,y:930,s:'suelo',w:80,luz:[0,-160,260],f:(c,e,on)=>espejo0(L('M-34-84L-46-4',tinta(c),13)+L('M-34-84L-46-4',c,6))+E(0,-88,58,14,cla(c,.15))+R(-20,-112,40,18,4,'#5a5464')+R(-17,-160,34,50,6,on?'#fff3b0':'#e9e3d3',4)+(on?`<g class="fuego">${F('M-9-114C-14-132-2-138 0-150C6-138 14-130 9-114Z','#ff9a3c')}</g>`:'')+P('M-24-160H24L12-180H-12Z','#5a5464',4)+L('M-12-180C-12-204 12-204 12-180','#5a5464',5)+taza(38,-92,'#f58aa5')},
+caballete:{hab:'desvan',n:'Caballete',c:'#c98f62',x:1570,y:810,s:'suelo',w:110,f:(c,e)=>L('M0-330L-70 0M0-330L70 0M0-330V-30',tinta(c),17)+L('M0-330L-70 0M0-330L70 0M0-330V-30',c,9)+R(-84,-286,168,160,4,'#fffdf8')+G('translate(0 -156) scale(1.15)',DIBUJO[(e.dibujo||0)%4]())+R(-92,-130,184,15,4,cla(c,.15))+G('translate(96 -6)',E(0,0,34,13,'#e6b588',4)+C(-14,-3,5,'#e23b4e',0)+C(-2,-6,5,'#f7c531',0)+C(10,-4,5,'#3f9fe0',0)+C(0,4,5,'#4fae62',0))},
+tren:{hab:'desvan',n:'Tren de juguete',c:'#e23b4e',x:1440,y:990,s:'suelo',w:230,f:(c,e,on,oc,est={})=>L('M-220-6H220M-220-20H220',"#8b8398",5)+Array.from({length:12},(_,i)=>R(-210+i*38,-22,9,20,2,'#a56a43',2.5)).join('')+`<g class="${est.tren?'tren':''}">${G('translate(-120 -14)',R(-34,-44,70,30,5,'#8ccf6b',4)+C(-18,-12,11,'#4a3c50',3.5)+C(20,-12,11,'#4a3c50',3.5)+C(-14,-50,9,'#f7c531',3)+C(8,-52,10,'#3f9fe0',3)+L('M38-20H52','#4a3c50',6)+G('translate(92 0)',R(-38,-62,38,50,5,'#3f9fe0',4)+R(-30,-54,22,18,3,'#dff3ff',3)+R(-44,-70,50,10,4,c,3.5)+R(-4,-46,50,34,8,c,4)+R(20,-70,14,26,3,'#5a5464',3.5)+C(-20,-10,13,'#4a3c50',3.5)+C(10,-10,11,'#4a3c50',3.5)+C(34,-10,11,'#4a3c50',3.5)+C(46,-32,6,'#ffe27a',2.5)))}</g>`},
+peonza:{hab:'desvan',n:'Peonza',c:'#f58aa5',x:1190,y:988,s:'suelo',w:50,f:(c,e,on,oc,est={})=>`<g class="${est.peonza?'peonza':''}">${P('M-34-44C-34-60 34-60 34-44C30-22 12-12 0 0C-12-12-30-22-34-44Z',c)+P('M-33-40C-16-32 16-32 33-40L28-28C12-20-12-20-28-28Z','#ffe27a',0)+E(0,-50,30,8,'#8fd6cf',3.5)+R(-5,-80,10,30,4,'#e23b4e',3.5)}</g>`},
+cofre:{hab:'desvan',n:'Cofre del tesoro',c:'#a56a43',x:1850,y:850,s:'suelo',w:140,f:(c,e,on,oc,est={})=>{const ab=est.cofre||e.tes?.dia===HOY();return(ab?P('M-108-92L-98-180C-92-214 92-214 98-180L108-92Z',osc(c,.25))+P('M-90-92C-80-128 80-128 90-92Z','#f7c531')+(e.tes?.dia===HOY()&&!est.cofre?'':[[-56,-104],[-20,-116],[18,-112],[52,-102],[0,-96]].map(([x,y])=>C(x,y,13,'#ffe27a',3)).join(''))+(est.cofre?[[-60,-130],[-20,-170],[24,-150],[64,-176],[0,-210]].map(([x,y],i)=>`<g class="sube" style="animation-delay:${i*.1}s">${C(x,y,15,'#f7c531',3.5)+estrella(x,y,9,'#fff')}</g>`).join(''):''):'')+R(-108,-94,216,94,8,c)+(ab?'':P('M-114-90V-118C-110-176 110-176 114-118V-90Z',cla(c,.12)))+espejo0(R(-88,ab?-94:-150,18,ab?94:150,2,'#f7d25c',4))+R(-24,ab?-88:-110,48,52,8,'#f7d25c',4)+C(0,ab?-68:-90,8,'#43203a',0)+P(`M-5 ${ab?-66:-88}H5L8 ${ab?-46:-68}H-8Z`,'#43203a',0)}},
+});
+/* ---------- la llave ---------- */
+const HOY=()=>{const d=new Date();return`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`};
+JUGUETES.llave=C(0,-46,20,'#f7c531',5)+C(0,-46,8,'#fff6e0',4)+R(-5,-28,10,30,2,'#f7c531',4)+R(4,-12,14,7,1,'#f7c531',3.5)+R(4,0,11,7,1,'#f7c531',3.5)+L('M-10-54Q-6-60 0-60','#fff',4);
+NJ.llave='Llave';DEF.llave={g:1,h:'patio'};
+// Escondites: cuarto, mueble, sitio dentro del mueble y pista
+const ESCONDE=[
+ ['patio','piscinaG',-150,-58,'Está en el fondo de la piscina grande.'],
+ ['cocina','tacero',84,-112,'Está en la cocina, muy arriba, cerca de las tazas.'],
+ ['jardin','arbolJ',34,-318,'Está en el jardín, entre las hojas del manzano.'],
+ ['salon','libreria',44,-508,'Está en el salón, encima de los libros.'],
+ ['patio','barbacoa',-128,-172,'Está en la barbacoa, al lado de la parrilla.'],
+ ['dorm','escritorio',46,-206,'Está en el dormitorio, donde se hacen los deberes.'],
+ ['jardin','piscina',30,-66,'Está en la piscina pequeña del jardín.'],
+];
+RETOS.unshift({id:'llevaperro',t:'Lleva al perro a la cocina: arrástralo hasta la puerta',m:15,ev:'pasa',ok:(s,H)=>H.q.perro.h==='cocina'});
+RETOS.splice(4,0,{id:'tesoro',t:'Busca la llave escondida y abre el cofre de la buhardilla',m:20,ev:'tesoro',ok:()=>1});
+RETOS.push({id:'picnic',t:'Lleva una manzana del jardín hasta la cocina',m:20,ev:'pasa',ok:(s,H,d)=>/^mz\d>cocina$/.test(d||'')});
+{const r=RETOS.find(r=>r.id==='desvan');r.t='Sube a alguien a la buhardilla por la escalera del salón';r.ev='pasa';r.ok=(s,H,d)=>/^p\d>desvan$/.test(d||'')}
