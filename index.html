@@ -115,6 +115,12 @@ main{display:grid;grid-template-columns:minmax(0,1fr)}
 .campo{flex:1;width:100%;max-height:calc(100dvh - 120px);min-height:0;touch-action:none;outline-offset:-4px}
 .vidas{display:flex;gap:4px}.vidas svg{width:30px;height:30px}.botones{display:grid;grid-template-columns:repeat(var(--c),1fr);gap:14px;width:min(100%,460px);margin:auto}.botones button{aspect-ratio:1;border-radius:26px;background:var(--k);box-shadow:0 7px 0 #0002;transition:transform .1s,filter .1s}.botones svg{width:62%;height:62%;opacity:.85}.botones .luz{filter:brightness(1.22) saturate(1.2);transform:scale(1.07);outline:6px solid #fff}
 .pz9{gap:3px;width:min(100%,calc(100dvh - 270px),520px)}.pz9 button{padding:0;min-height:0;aspect-ratio:calc(var(--f)/var(--c));border-radius:5px;overflow:hidden;display:block}.pz9 svg{display:block;width:100%;height:100%;pointer-events:none}.pz9 .se{outline:5px solid var(--hot);z-index:1;position:relative}.pz9.listo{gap:0;transition:gap .3s}.pz9.listo button{border-radius:0}
+.cors{display:inline-flex;gap:3px;vertical-align:middle}#mini .mest{gap:8px;flex-wrap:wrap}#mini .mest .cors svg{width:20px;height:20px}#mini .mgr .cors svg{width:60px;height:60px}
+.mapa .vid{margin:10px 0!important}.nivs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:8px}.nivs button{min-height:52px;border-radius:16px;font-weight:600;font-size:20px;background:#f1ebe6;color:#7d6476}.nivs .ok{background:#cdeec0;color:var(--ink)}.nivs .ya{background:var(--hot);color:#fff}.nivs button:disabled{opacity:.6;cursor:default}
+.cajas{display:flex;gap:12px;justify-content:center;min-height:62px}.caja{display:flex;gap:2px;padding:6px 8px;border:4px solid;border-radius:16px}.caja svg{width:42px;height:42px}.hue{display:flex;gap:4px;background:#f1dfc4;border-radius:16px;padding:4px 10px}.hue svg{width:36px;height:36px}
+.tab{flex:1;min-height:0;width:100%;max-height:min(100vw,calc(100dvh - 270px));touch-action:manipulation}[data-s]{cursor:pointer}.to{transform-box:fill-box;transform-origin:50% 50%;transition:transform .3s,opacity .3s}.sale .to{transform:translateY(-34px) rotate(320deg) scale(1.25);opacity:0}.pla{transition:transform .8s cubic-bezier(.5,-.2,.9,.6),opacity .8s}.cae2{transform:translateY(420px) rotate(14deg);opacity:0;pointer-events:none}
+.vtop{display:flex;align-items:center;gap:10px;width:100%}.vbar{flex:1;height:16px;border-radius:8px;background:#e6d8cf;overflow:hidden;transform:scaleX(-1)}.vbar i{display:block;height:100%;width:0;background:#4fae62;border-radius:8px}.vtop b{font-size:20px;min-width:34px}.vtop b::before{content:"★ ";color:#e0a200}.ala{transform-box:fill-box;transform-origin:90% 100%;animation:fue .18s ease-in-out infinite alternate}
+.fal{font-size:17px}.rel button{transition:transform .35s,opacity .35s}.rel .fu{transform:scale(.2) rotate(20deg);opacity:0;pointer-events:none}
 .mod{display:flex;align-items:center;gap:12px;font-size:16px}.mod svg{width:92px;height:92px;border-radius:10px;border:3px solid #fff}
 .mos{display:flex;gap:16px;align-items:center;font-size:20px}.prod svg{height:104px;width:110px;display:block}.eti{display:block;background:#ffe27a;border-radius:12px;padding:4px 14px;font-weight:600;font-size:26px}.preg{font-size:18px}
 .bande{position:relative;width:100%;max-width:460px;min-height:128px;background:#fff;border:4px dashed #e6c79c;border-radius:20px;padding:8px 8px 38px;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;align-items:center;gap:2px}.bande button{padding:0;min-height:0}.bande svg{height:46px;display:block}.bande .tot{position:absolute;right:14px;bottom:6px;font-size:22px;font-weight:600}
@@ -175,26 +181,27 @@ h2{font-size:20px;font-weight:600;margin:20px 0 8px}#opts>h2:first-child{margin-
 </style>
 <section class="panel" aria-label="Armario"><div class="tabs" id="tabs"></div><div id="opts"></div></section>
 </main>
-<script src="piezas.js?v=202612241021"></script>
-<script src="armario.js?v=202612241021"></script>
-<script src="armario2.js?v=202612241021"></script>
-<script src="familia.js?v=202612241021"></script>
-<script src="ladridos.js?v=202612241021"></script>
-<script src="son.js?v=202612241021"></script>
-<script src="casa.js?v=202612241021"></script>
-<script src="perro.js?v=202612241021"></script>
-<script src="cocina.js?v=202612241021"></script>
-<script src="salon.js?v=202612241021"></script>
-<script src="ropero.js?v=202612241021"></script>
-<script src="juego.js?v=202612241021"></script>
-<script src="puertas.js?v=202612241021"></script>
-<script src="patio.js?v=202612241021"></script>
-<script src="tesoro.js?v=202612241021"></script>
-<script src="juegos.js?v=202612241021"></script>
-<script src="casa2.js?v=202612241021"></script>
-<script src="minijuegos.js?v=202612241021"></script>
-<script src="voces.js?v=202612241021"></script>
-<script src="casa-ui.js?v=202612241021"></script>
+<script src="piezas.js?v=202612241045"></script>
+<script src="armario.js?v=202612241045"></script>
+<script src="armario2.js?v=202612241045"></script>
+<script src="familia.js?v=202612241045"></script>
+<script src="ladridos.js?v=202612241045"></script>
+<script src="son.js?v=202612241045"></script>
+<script src="casa.js?v=202612241045"></script>
+<script src="perro.js?v=202612241045"></script>
+<script src="cocina.js?v=202612241045"></script>
+<script src="salon.js?v=202612241045"></script>
+<script src="ropero.js?v=202612241045"></script>
+<script src="juego.js?v=202612241045"></script>
+<script src="puertas.js?v=202612241045"></script>
+<script src="patio.js?v=202612241045"></script>
+<script src="tesoro.js?v=202612241045"></script>
+<script src="juegos.js?v=202612241045"></script>
+<script src="casa2.js?v=202612241045"></script>
+<script src="minijuegos.js?v=202612241045"></script>
+<script src="minijuegos2.js?v=202612241045"></script>
+<script src="voces.js?v=202612241045"></script>
+<script src="casa-ui.js?v=202612241045"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
