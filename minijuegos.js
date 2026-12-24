@@ -11,7 +11,7 @@ pufUno:{n:'Puf rosa',...pufJ(2110,'#f58aa5')},pufDos:{n:'Puf azul',...pufJ(2330,
 RETOS.splice(4,0,{id:'consola',t:'En la consola del cuarto de juegos: prueba tres minijuegos distintos',m:20,ev:'mini',dist:3,n:3});
 const Mini=(()=>{
 const TOPE=50,$=i=>document.getElementById(i),az=l=>{l=[...l];for(let i=l.length;i>1;){const j=Math.random()*i--|0;[l[i],l[j]]=[l[j],l[i]]}return l},uno=l=>l[Math.random()*l.length|0];
-let H,A,turno=0,tm=[];
+let H,A,turno=0,tm=[],solo=null; // solo: juego de un sitio de la ciudad, sin el menú de la consola
 const espera=(f,ms)=>{const t=turno;tm.push(setTimeout(()=>{if(t===turno)f()},ms))};
 const hoy=()=>{const m=H.mini??={niv:{},est:{}};if(m.dia!==HOY()){m.dia=HOY();m.n=0}return m};
 const pon=(k,g,vb='-72 -122 144 136')=>`<svg viewBox="${vb}" aria-hidden="true">${g}</svg>`;
@@ -19,16 +19,16 @@ const est3=n=>[1,2,3].map(i=>`<svg viewBox="-16 -16 32 32" aria-hidden="true">${
 const MO='<svg class="mo" viewBox="-20 -20 40 40" aria-hidden="true"><circle r="17" fill="#ffc93c" stroke="#a5701c" stroke-width="4"/><path d="M0-9 3-3 9-2 4.500 2.500 6 9 0 6-6 9-4.500 2.500-9-2-3-3Z" fill="#fff"/></svg>';
 /* ---------- marco común ---------- */
 function marco(tit,cuerpo,atras){turno++;tm.forEach(clearTimeout);tm=[];const m=hoy();
-  $('mini').innerHTML=`<header><button id="matras">${atras?'Juegos':'Salir'}</button><h2>${tit}</h2><span class="mhoy" aria-label="Monedas de hoy">${m.n}/${TOPE} ${MO}</span></header><div id="mc">${cuerpo}</div>`;$('matras').onclick=()=>{Son.toca('tic');atras?menu():sal()}}
-function sal(){turno++;tm.forEach(clearTimeout);$('mini').hidden=true;$('mini').innerHTML='';A.guarda();A.vuelve()}
+  $('mini').innerHTML=`<header><button id="matras">${atras?solo?'Volver':'Juegos':'Salir'}</button><h2>${tit}</h2><span class="mhoy" aria-label="Monedas de hoy">${m.n}/${TOPE} ${MO}</span></header><div id="mc">${cuerpo}</div>`;$('matras').onclick=()=>{Son.toca('tic');atras?menu():sal()}}
+function sal(){turno++;tm.forEach(clearTimeout);$('mini').hidden=true;$('mini').innerHTML='';solo=null;A.guarda();A.vuelve()}
 function falta(){const d=new Date(),f=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1),m=Math.ceil((f-d)/6e4);return m>=60?`${Math.floor(m/60)} h y ${m%60} min`:`${m} min`}
-function menu(){const m=hoy();marco('Minijuegos',`<p class="maviso">${m.n>=TOPE?`¡Ya tienes las ${TOPE} monedas de hoy! Habrá más en ${falta()}. Puedes seguir jugando.`:`Hoy puedes ganar ${TOPE-m.n} monedas más.`}</p><div class="mjs">${JJ.map(g=>`<button data-g="${g.id}" style="background:${g.c}">${pon('',g.ico,g.vb)}<b>${g.n}</b><span class="mest">${g.info?g.info():est3(Math.max(0,...[1,2,3].map(n=>m.est[g.id+n]||0)))}</span></button>`).join('')}</div>`);
+function menu(){if(solo)return niveles(solo);const m=hoy();marco('Minijuegos',`<p class="maviso">${m.n>=TOPE?`¡Ya tienes las ${TOPE} monedas de hoy! Habrá más en ${falta()}. Puedes seguir jugando.`:`Hoy puedes ganar ${TOPE-m.n} monedas más.`}</p><div class="mjs">${JJ.map(g=>`<button data-g="${g.id}" style="background:${g.c}">${pon('',g.ico,g.vb)}<b>${g.n}</b><span class="mest">${g.info?g.info():est3(Math.max(0,...[1,2,3].map(n=>m.est[g.id+n]||0)))}</span></button>`).join('')}</div>`);
   $('mc').onclick=e=>{const b=e.target.closest('[data-g]');if(b){Son.toca('tic');{const g=JJ.find(g=>g.id===b.dataset.g);g.abre?g.abre():niveles(g)}}}}
-function niveles(g){const m=hoy(),mx=m.niv[g.id]||1;marco(g.n,`<div class="mcar">${pon('',g.ico,g.vb)}<p>${g.t}</p><div class="mniv">${[1,2,3].map(n=>`<button data-n="${n}" ${n>mx?'disabled':''}><b>${['Fácil','Medio','Difícil'][n-1]}</b><span class="mest">${n>mx?'Consigue 2 estrellas antes':est3(m.est[g.id+n]||0)}</span></button>`).join('')}</div></div>`,1);
+function niveles(g){const m=hoy(),mx=m.niv[g.id]||1;marco(g.n,`<div class="mcar">${pon('',g.ico,g.vb)}<p>${g.t}</p><div class="mniv">${[1,2,3].map(n=>`<button data-n="${n}" ${n>mx?'disabled':''}><b>${['Fácil','Medio','Difícil'][n-1]}</b><span class="mest">${n>mx?'Consigue 2 estrellas antes':est3(m.est[g.id+n]||0)}</span></button>`).join('')}</div></div>`,!solo);
   $('mc').onclick=e=>{const b=e.target.closest('[data-n]');if(b&&!b.disabled){Son.toca('pop');juega(g,+b.dataset.n)}}}
 function juega(g,n){marco(g.n,'',1);$('mc').onclick=null;g.f(n,$('mc'),e=>fin(g,n,e))}
-function fin(g,n,e){const m=hoy(),v=e?e*2+(n-1)*2:0,gana=Math.min(v,TOPE-m.n),sube=e>=2&&n<3&&(m.niv[g.id]||1)<=n;m.n+=gana;m.est[g.id+n]=Math.max(m.est[g.id+n]||0,e);if(sube)m.niv[g.id]=n+1;if(gana)Juego.suma(gana);A.guarda();Juego.ev('mini',g.id);
-  marco(g.n,`<div class="mcar"><div class="mgr pop">${est3(e)}</div><h2>${['¡Casi, casi!','¡Bien!','¡Muy bien!','¡Perfecto!'][e]}</h2><p>${gana?`Has ganado <b>${gana}</b> ${MO}`:e?`Ya tienes las ${TOPE} monedas de hoy. Habrá más en ${falta()}.`:'Prueba otra vez, que ya le has cogido el truco.'}</p>${sube?`<p><b>¡Nivel ${['','medio','difícil'][n]} abierto!</b></p>`:''}<div class="bts"><button data-x="otros">Otro juego</button>${sube?'<button class="g" data-x="mas">Siguiente nivel</button>':'<button class="g" data-x="rep">Otra vez</button>'}</div></div>`,1);
+function fin(g,n,e){const m=hoy(),v=e?e*2+(n-1)*2:0,gana=Math.min(v,TOPE-m.n),sube=e>=2&&n<3&&(m.niv[g.id]||1)<=n;m.n+=gana;m.est[g.id+n]=Math.max(m.est[g.id+n]||0,e);if(sube)m.niv[g.id]=n+1;if(gana)Juego.suma(gana);A.guarda();Juego.ev(g.ev||'mini',g.id);
+  marco(g.n,`<div class="mcar"><div class="mgr pop">${est3(e)}</div><h2>${['¡Casi, casi!','¡Bien!','¡Muy bien!','¡Perfecto!'][e]}</h2><p>${gana?`Has ganado <b>${gana}</b> ${MO}`:e?`Ya tienes las ${TOPE} monedas de hoy. Habrá más en ${falta()}.`:'Prueba otra vez, que ya le has cogido el truco.'}</p>${sube?`<p><b>¡Nivel ${['','medio','difícil'][n]} abierto!</b></p>`:''}<div class="bts"><button data-x="otros">${solo?'Otro nivel':'Otro juego'}</button>${sube?'<button class="g" data-x="mas">Siguiente nivel</button>':'<button class="g" data-x="rep">Otra vez</button>'}</div></div>`,1);
   if(e){Son.toca('reto');A.dice(e===3?uno(['yuju','logro']):'logro')}else{Son.toca('no');A.dice('casi')}
   $('mc').onclick=ev=>{const x=ev.target.closest('[data-x]')?.dataset.x;if(!x)return;Son.toca('tic');x==='otros'?menu():juega(g,x==='mas'?n+1:n)}}
 /* ---------- 1. parejas ---------- */
@@ -91,5 +91,5 @@ const JJ=[
  {id:'puz',n:'Puzle',c:'#cdeec0',t:'Las piezas están cambiadas de sitio. Toca dos para intercambiarlas.',f:puzle,vb:'-80 -80 160 150',ico:P('M-60-52H-14C-26-80 26-80 14-52H60V-10C88-22 88 26 60 14V60H-60Z','#8fd6cf')+T(0,4,2.4,'#fff',0)},
  {id:'tie',n:'La tiendecita',c:'#f8d6b8',t:'Cobra bien a tus clientes. En el nivel difícil, tú les devuelves el cambio.',f:tiendecita,vb:'-80 -80 160 150',ico:R(-56,-20,112,80,6,'#fffaf2')+P('M-66-60H66L74-20H-74Z','#e5396f')+[-44,0,44].map(x=>P(`M${x-11}-58H${x+11}L${x+13}-22H${x-13}Z`,'#fff',0)).join('')+C(0,24,22,'#f7d25c')+`<text y="33" text-anchor="middle" font-size="26" font-weight="600" fill="#43203a">€</text>`},
 ];
-return{ut:{marco,menu,espera,hoy,pon,uno,az,MO,TOPE,falta,vivo:()=>turno,ayuda:()=>A},abre(h,a){H=h;A=a;const v=$('mini');v.hidden=false;menu();v.style.pointerEvents='none';setTimeout(()=>v.style.pointerEvents='',420)} /* el toque que abre no debe pulsar nada dentro */,juegos:JJ,TOPE};
+return{ut:{marco,menu,espera,hoy,pon,uno,az,MO,TOPE,falta,vivo:()=>turno,ayuda:()=>A},abre(h,a,g){H=h;A=a;solo=g||null;const v=$('mini');v.hidden=false;menu();v.style.pointerEvents='none';setTimeout(()=>v.style.pointerEvents='',420)} /* el toque que abre no debe pulsar nada dentro */,juegos:JJ,TOPE};
 })();
