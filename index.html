@@ -175,34 +175,34 @@ h2{font-size:20px;font-weight:600;margin:20px 0 8px}#opts>h2:first-child{margin-
 </style>
 <section class="panel" aria-label="Armario"><div class="tabs" id="tabs"></div><div id="opts"></div></section>
 </main>
-<script src="piezas.js?v=202612241008"></script>
-<script src="armario.js?v=202612241008"></script>
-<script src="armario2.js?v=202612241008"></script>
-<script src="familia.js?v=202612241008"></script>
-<script src="ladridos.js?v=202612241008"></script>
-<script src="son.js?v=202612241008"></script>
-<script src="casa.js?v=202612241008"></script>
-<script src="perro.js?v=202612241008"></script>
-<script src="cocina.js?v=202612241008"></script>
-<script src="salon.js?v=202612241008"></script>
-<script src="ropero.js?v=202612241008"></script>
-<script src="juego.js?v=202612241008"></script>
-<script src="puertas.js?v=202612241008"></script>
-<script src="patio.js?v=202612241008"></script>
-<script src="tesoro.js?v=202612241008"></script>
-<script src="juegos.js?v=202612241008"></script>
-<script src="casa2.js?v=202612241008"></script>
-<script src="minijuegos.js?v=202612241008"></script>
-<script src="voces.js?v=202612241008"></script>
-<script src="casa-ui.js?v=202612241008"></script>
+<script src="piezas.js?v=202612241013"></script>
+<script src="armario.js?v=202612241013"></script>
+<script src="armario2.js?v=202612241013"></script>
+<script src="familia.js?v=202612241013"></script>
+<script src="ladridos.js?v=202612241013"></script>
+<script src="son.js?v=202612241013"></script>
+<script src="casa.js?v=202612241013"></script>
+<script src="perro.js?v=202612241013"></script>
+<script src="cocina.js?v=202612241013"></script>
+<script src="salon.js?v=202612241013"></script>
+<script src="ropero.js?v=202612241013"></script>
+<script src="juego.js?v=202612241013"></script>
+<script src="puertas.js?v=202612241013"></script>
+<script src="patio.js?v=202612241013"></script>
+<script src="tesoro.js?v=202612241013"></script>
+<script src="juegos.js?v=202612241013"></script>
+<script src="casa2.js?v=202612241013"></script>
+<script src="minijuegos.js?v=202612241013"></script>
+<script src="voces.js?v=202612241013"></script>
+<script src="casa-ui.js?v=202612241013"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
 const PAL=['#f57fae','#e23b4e','#f58a2c','#f7c531','#4fae62','#45b0b8','#2a9a98','#3f9fe0','#3f5fae','#8a5cc2','#3b3546','#f4efe8','#a56a43','#d2b98f','#8fd0b8',ARCO];
-const HAIR=['#8a5540','#4a2c26','#2b222c','#b5713d','#e8b95a','#c9502e','#e86aa4','#7f5bd0','#3fa9c4','#e9e4ea',ARCO];
+const HAIR=['#8a5540','#4a2c26','#2b222c','#b5713d','#e8b95a','#f5d272','#c9502e','#e86aa4','#7f5bd0','#3fa9c4','#e9e4ea',ARCO];
 const SKIN=['#ffe9da','#fcdcc3','#f8d0b0','#f3c6a0','#e6b48a','#dba377','#c98f62','#b87b50','#a0663f','#8a5638','#6f4530','#5f3a28'], FANT=['#a9dcb0','#a8d4f5','#d3bdf2','#ffc0d6','#f7dc8a'];
 const MAQ=['#e5396f','#f57fae','#e23b4e','#f58a2c','#f7c531','#4fae62','#45b0b8','#3f9fe0','#8a5cc2','#a0522d','#3b3546','#ffffff',ARCO];
-const EYE=['#c4515a','#96502f','#4a2f28','#3f8f5a','#3a7fc4','#7a58b8'];
+const EYE=['#c4515a','#96502f','#4a2f28','#3f8f5a','#3a7fc4','#38a0ff','#7a58b8'];
 const JOYA=['#f7c531','#cfd3dc',...PAL];
 // Cada pestaña del armario reúne una o varias categorías de piezas.
 const TABS=[['piel','Piel',[]],['pelo','Pelo',['pelo','flequillo']],['cara','Cara',['cara','barba']],['maq','Maquillaje',['sombra','labios','colorete','pintura']],['arriba','Camisetas',['arriba','chaqueta']],['abajo','Pantalones',['abajo']],['vestido','Vestidos',['vestido']],['zapatos','Zapatos',['zapatos','calcetin']],['extra','Cabeza',['extra','gafas']],['joyas','Joyas',['pendiente','collar','pulsera']],['espalda','Mochilas y alas',['espalda']]];
@@ -217,10 +217,12 @@ const START={v:1,who:0,tab:'pelo',back:false,p:[
 {piel:'#fcdcc3',pelo:['corto','#8a5540'],cara:['sencilla','#96502f'],arriba:['camiseta','#45b0b8'],abajo:['corto','#3f5fae'],zapatos:['zapatillas','#8a5cc2'],extra:['nada','#f7c531']},
 {piel:'#fcdcc3',pelo:['mama','#8a5540'],flequillo:['lado',''],cara:['pestanas','#96502f'],arriba:['trenzado','#f2948f'],abajo:['vaqueroLargo','#3f77ae'],zapatos:['bailarinas','#d2b98f'],extra:['nada','#f7c531'],pendiente:['aro','#f7c531']},
 {piel:'#fcdcc3',pelo:['papa','#8a5540'],cara:['sencilla','#96502f'],barba:['corta','#8a5540'],arriba:['lisa','#f4efe8'],chaqueta:['camisa','#8fd0b8'],abajo:['largo','#d2b98f'],zapatos:['zapatillas','#a56a43'],extra:['nada','#f7c531'],pulsera:['reloj','#a56a43']},
-{piel:'#fcdcc3',pelo:['rizos','#4f3632'],cara:['pestanas','#c4515a'],arriba:['sudadera','#f7c531'],abajo:['falda','#8a5cc2'],zapatos:['zapatillas','#f57fae'],extra:['diadema','#2a9a98']}]};
+{piel:'#fcdcc3',pelo:['rizosLargos','#f5d272'],cara:['pestanas','#38a0ff'],arriba:['sudadera','#ff8f8f'],abajo:['falda','#3f6fc4'],zapatos:['zapatillas','#f57fae'],extra:['diadema','#2a9a98']}]};
 // Completa lo guardado con versiones anteriores para no perder los personajes.
 function ponerAlDia(d){
   if(!d||d.v!==1||!(d.p?.length>=2))return null;
+  // La hermana salió primero morena: si no la han peinado aún, pasa a su aspecto definitivo
+  if(d.p[4]?.pelo?.[0]==='rizos'&&d.p[4].pelo[1]==='#4f3632'){d.p[4].pelo=[...START.p[4].pelo];if(d.p[4].cara[1]==='#c4515a')d.p[4].cara=[d.p[4].cara[0],'#38a0ff'];if(d.p[4].arriba+''==='sudadera,#f7c531')d.p[4].arriba=['sudadera','#ff8f8f'];if(d.p[4].abajo+''==='falda,#8a5cc2')d.p[4].abajo=['falda','#3f6fc4']}
   for(const i of[2,3,4])d.p[i]??=structuredClone(START.p[i]);
   d.p.forEach((c,i)=>{
     if(c.extra?.[0]==='gafas'){c.gafas=['redondas',c.extra[1]];c.extra=['nada',c.extra[1]]}
@@ -240,7 +242,6 @@ function start(d){
   s=ponerAlDia(d)||ponerAlDia(l)||ponerAlDia(structuredClone(START));
   Son.voz(()=>s.perro.voz);
   Juego.iniciar(s,{guardar,ver,cat:k=>nombre(k,CAT[k][0])});
-  Juego.regala('pelo','rizos');
   s.casa=Casa.iniciar(s.casa,{persona:i=>s.p[i],perro:()=>s.perro,cara:busto,guardar,abrir:i=>{s.who=i;s.back=false;ver('vestidor')}});ver('casa');guardar();
   // Portada: los niños y el perro tal como estén vestidos. Al tocar Jugar ya puede sonar la música
   const po=$('portada'),mu=(c,x)=>G(`translate(${x} 0) scale(.4) translate(-448 -1062)`,capas({...c,cara:['risa',c.cara[1]]},false));

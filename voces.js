@@ -18,3 +18,12 @@ R('merienda',{t:'Dale algo de comer a dos niños',si:d=>NENES.includes(d)});
 R('saluda',{t:'Saluda a los tres niños',si:d=>NENES.includes(d)});
 R('familia',{t:'Sienta a cuatro de la familia en el salón',ok:(s,H)=>PERSONAS.filter(k=>H.q[k].h==='salon'&&H.q[k].s>=0&&H.q[k].en).length>=4});
 RETOS.splice(2,0,{id:'coro',t:'Haz cantar a las dos hermanas',m:15,ev:'canta',dist:2,n:2,si:d=>d==='p0'||d==='p4'})}
+
+// Rizos largos: tirabuzones hasta la cintura, por detrás y por delante de los hombros
+{const tira=(x,y0,y1,w,c,d=1)=>{const n=Math.round((y1-y0)/42);let g='';for(let i=n;i>=0;i--){const u=i/n,a=w*(u>.72?1-(u-.72)*1.75:1)*(.92+.08*Math.cos(i)),y=y0+i*42,k=x+Math.sin(i*1.25+x)*5;
+   g+=G(`translate(${k.toFixed(0)} ${y}) rotate(${-24*d})`,P(`M${-a} -8C${-a*.9} -34 ${a*.7} -36 ${a} -10C${a*1.12} 12 ${a*.5} 34 ${-a*.15} 32C${-a*.8} 30 ${-a*1.15} 12 ${-a} -8Z`,c,4)+L(`M${-a*.62} -6C${-a*.3} -20 ${a*.4} -20 ${a*.66} -6`,cla(c,.5),6,.85)+L(`M${-a*.5} 16C${-a*.1} 24 ${a*.4} 20 ${a*.62} 8`,osc(c,.25),3.5,.55))}return g},
+ capa=sim([448,104],[[330,84,232,180,218,340],[206,420,200,500,214,560],[250,600,330,610,448,612]]);
+PELO.rizosLargos={n:'Rizos largos',t:c=>P(capa,osc(c,.2))+dos(tira(330,540,740,34,osc(c,.16))+tira(392,560,720,34,osc(c,.2))),
+ m:c=>dos(tira(300,470,700,27,osc(c,.07))+tira(214,390,720,34,osc(c,.04),-1)+tira(258,400,790,36,c)),
+ f:(c,p,q)=>P(sim([448,104],[[330,84,232,180,220,340],[222,384,238,412,262,424],[290,400,288,350,296,315],...flequillo]),c)+(q||'')+brillo(c),
+ b:c=>P(capa,c)+dos(tira(214,420,730,36,osc(c,.08),-1)+tira(320,470,800,40,osc(c,.05))+tira(266,440,780,40,c,-1)+tira(376,480,790,40,c)+F('M236 290C254 230 300 180 356 160C322 200 308 232 300 270C282 260 260 268 236 290Z',cla(c,.4),.7))+tira(448,490,810,40,osc(c,.03))+dos(L('M420 130C330 200 290 300 280 430M438 200C400 290 372 370 372 470',tinta(c),3,.4))}}
