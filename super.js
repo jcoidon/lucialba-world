@@ -100,7 +100,7 @@ function juego(n,c,fin){
   function coge(k){const b=v.querySelector(`[role=button][data-k="${k}"]`),nom=PROD[k][0];
     if(!(llevo[k]<falta[k])){fallos++;Son.toca('no');b.classList.remove('uy');b.getBoundingClientRect();b.classList.add('uy');return di(k in falta?`Ya llevas bastante: ${nom.toLowerCase()}`:`${nom}: no está en la lista`)}
     llevo[k]++;Son.toca('plop');cesta();if(!oculta)lista();di('¡Eso es!');
-    if(pide.every(k=>llevo[k]===falta[k])){quieto=true;oculta=false;lista();Son.toca('compra');di(uno(['¡Lista completa!','¡Todo en la cesta!','¡Muy bien, a pagar!']));ronda++;espera(()=>ronda<RONDAS?compra():fin(fallos<=1?3:fallos<=4?2:1),1500)}}
+    if(pide.every(k=>llevo[k]===falta[k])){quieto=true;oculta=false;lista();Son.toca('compra');const[v,ms]=SUPERMERCADO.ut.anima();di(uno(['¡Lista completa!','¡Todo en la cesta!'])+' '+v);ronda++;espera(()=>ronda<RONDAS?compra():fin(fallos<=1?3:fallos<=4?2:1),ms)}}
   // El ratón arrastra el pasillo cuando no cabe entero; con el dedo se desliza solo
   let a=null,movido=false;const v=$('ps');
   v.onpointerdown=e=>{movido=false;if(e.pointerType==='mouse')a={x:e.clientX,l:v.scrollLeft}};v.onpointermove=e=>{if(!a)return;if(!e.buttons)return a=null;const dx=e.clientX-a.x;if(Math.abs(dx)>6)movido=true;if(movido)v.scrollLeft=a.l-dx};v.onpointerup=()=>a=null;
