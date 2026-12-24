@@ -75,8 +75,8 @@ jersey:{n:'Jersey',v:(c,b)=>{const d=torso(b,834);return mangas(P(mLarga,c)+P(pu
 });
 
 /* ---------- chaquetas (encima de la camiseta) ---------- */
-const abierta=(c,g='',hem=836,ml=c)=>dos(P(mLarga,ml)+P(puno,osc(c,.12))+L('M364 690C362 716 354 734 344 752',osc(ml,.35),3,.6))+(d=>dos(P(d,c)+recorte(d,g)+P(d,'none',5,{l:tinta(c)})))(`M398 616C390 622 384 626 374 632C376 690 362 770 346 ${hem-8}C366 ${hem+2} 390 ${hem+4} 408 ${hem+4}C414 780 420 720 414 668Z`);
-const espaldaCh=(c,g,ml=c,hem=840)=>dos(P(mLarga,ml)+P(puno,osc(c,.12)))+(d=>P(d,c)+recorte(d,g+arrugas(c))+P(d,'none',5,{l:tinta(c)}))(sim([448,630],[[424,630,408,628,398,616],[390,622,384,626,374,632],[376,690,362,770,346,hem-8],[380,hem+4,414,hem+6,448,hem+6]]));
+const abierta=(c,g='',hem=836,ml=c)=>brazos2(P(mLarga,ml)+P(puno,osc(c,.12))+L('M364 690C362 716 354 734 344 752',osc(ml,.35),3,.6))+(d=>dos(P(d,c)+recorte(d,g)+P(d,'none',5,{l:tinta(c)})))(`M398 616C390 622 384 626 374 632C376 690 362 770 346 ${hem-8}C366 ${hem+2} 390 ${hem+4} 408 ${hem+4}C414 780 420 720 414 668Z`);
+const espaldaCh=(c,g,ml=c,hem=840)=>brazos2(P(mLarga,ml)+P(puno,osc(c,.12)))+(d=>P(d,c)+recorte(d,g+arrugas(c))+P(d,'none',5,{l:tinta(c)}))(sim([448,630],[[424,630,408,628,398,616],[390,622,384,626,374,632],[376,690,362,770,346,hem-8],[380,hem+4,414,hem+6,448,hem+6]]));
 const elast=(c,y=806)=>F(`M330 ${y}C400 ${y+18} 496 ${y+18} 566 ${y}V860H330Z`,osc(c,.2))+[360,380,400,420,440,460,480,500,520,540].map(x=>L(`M${x} ${y+16}V850`,osc(c,.45),2.5,.6)).join('');
 const CHAQUETA={nada:NADA,
 vaquera:{n:'Vaquera',v:(c,b)=>{const j=mix(c,'#33405c',.28),p='#f2c98a';return b?espaldaCh(j,L('M340 690C400 704 496 704 556 690',osc(j,.45),4)+L('M340 698C400 712 496 712 556 698',p,2.5)+L('M410 712L402 850M486 712L494 850',osc(j,.45),4)+P(corazon(448,764,1.9),'#f57fae',4)):abierta(j,L('M350 690L420 700',osc(j,.45),4)+P('M364 704H400V736L382 746L364 736Z',cla(j,.12),3)+L('M364 714H400',osc(j,.45),3)+C(382,722,3,p,0)+L('M352 816L410 824',osc(j,.45),4)+L('M404 680L398 836',p,2.5)+P(corazon(374,782,.6),'#f57fae',3))+dos(P('M400 614L380 640L402 672L424 640Z',cla(j,.15),4))}},
@@ -100,7 +100,7 @@ peto:{n:'Peto',v:(c,b)=>{const j=c;return P(vaq(1030),j)+dos(P('M357 1004C384 10
 /* ---------- vestidos ---------- */
 const cuerpoV=b=>sim([448,b?634:658],[[420,b?634:658,408,640,404,621],[394,621,386,624,376,630],[378,690,370,740,366,780],[390,792,420,794,448,794]]);
 const vuelo=(x,y)=>sim([448,776],[[420,776,390,774,366,770],[346,820,x+20,860,x,y-40],[x+16,y-22,x+34,y-18,x+46,y-22],[x+66,y-6,x+90,y-4,x+104,y-12],[x+124,y,430,y,448,y-6]]);
-const vestido=(c,b,g,mg,x=276,y=944,falda=c)=>{const v=vuelo(x,y),t=cuerpoV(b);return dos(mg)+P(v,falda)+recorte(v,g+dos(L('M392 790L348 930M424 794L410 940',osc(falda,.35),4,.55)))+P(v,'none',5,{l:tinta(falda)})+P(t,c)};
+const vestido=(c,b,g,mg,x=276,y=944,falda=c)=>{const v=vuelo(x,y),t=cuerpoV(b);return brazos2(mg)+P(v,falda)+recorte(v,g+dos(L('M392 790L348 930M424 794L410 940',osc(falda,.35),4,.55)))+P(v,'none',5,{l:tinta(falda)})+P(t,c)};
 const mAlita='M390 622C356 616 330 640 324 676C342 690 362 694 378 690Z';
 const VESTIDO={nada:NADA,
 flores:{n:'Flores',cubre:1,v:(c,b)=>{const fl=[[330,850,'#fff'],[380,830,'#ffe27a'],[430,870,'#fff'],[356,900,'#ffb3cf'],[400,914,'#fff'],[320,908,'#ffe27a'],[448,820,'#ffb3cf']].map(([x,y,k])=>flor(x,y,1.15,k,k==='#ffe27a'?'#fff':'#ffe27a')).join('');return vestido(c,b,dos(fl),P(mAlita,c))+[[410,690],[486,690],[448,734],[404,756],[492,756]].map(([x,y])=>flor(x,y,.8,'#fff')).join('')+L('M368 780C400 792 496 792 528 780',tinta(c),17)+L('M368 780C400 792 496 792 528 780',cla(c,.5),10)+cuelloR(b,c)+(b?lazoP(448,786,.5,cla(c,.5)):'')}},
@@ -196,6 +196,7 @@ const PIEZAS={pelo:PELO,flequillo:FLEQUILLO,cara:CARA,arriba:ARRIBA,chaqueta:CHA
 function capas(k,b,sway){
   if(k.edad==='bebe')return capasBebe(k,b,sway);
   equipo={n:k.num??10,c2:k.c2||'#ffffff'};rasgo=k;cabeza=cual('forma',k).d;
+  delante=bailando&&!b?[]:null;
   const mk=t=>k[t]&&k[t][0]!=='nada'?PIEZAS[t][k[t][0]].f(k[t][1],k.cara[0]):'';
   const [h,hc]=k.pelo,H=PELO[h],p=k.piel,X=t=>PIEZAS[t][k[t][0]],v=(t,q=p)=>X(t).v(k[t][1],b,q),z=(t,c='f')=>X(t)[c](k[t][1]);
   const w=g=>`<g${sway?' class="sway"':''}>${g}</g>`,V=X('vestido');
@@ -203,17 +204,19 @@ function capas(k,b,sway){
   const fl=H.sinFlequillo?'':FLEQUILLO[k.flequillo[0]].f(hc),d=b?'b':'f';
   const zap=v('zapatos',conCalcetin?k.calcetin[1]:p);
   const bajo=V.nada?zap+v('abajo'):zap;
+  const bz=CUERPO.brazos(p)+(b?'':mk('pulsera'));// antes que la ropa: las mangas van encima
   const alto=V.cubre?v('vestido'):v('arriba')+(V.nada?(X('abajo').encima?.(k.abajo[1],b)||''):v('vestido'));
   // Sentado: se acortan las piernas y suben los pies
   const pies=k.sentado==='rampa'?G('translate(448 822) rotate(46) scale(1 .86) translate(-448 -822)',CUERPO.piernas(p)+v('calcetin')+bajo):k.sentado?G('translate(0 307.8) scale(1 .62)',CUERPO.piernas(p)+v('calcetin'))+G('translate(0 -96)',zap)+(V.nada?G('translate(0 307.8) scale(1 .62)',v('abajo')):''):CUERPO.piernas(p)+v('calcetin')+bajo;
   // Cuerpo a medida: ancho, y piernas más cortas o más largas (todo lo de arriba sube o baja con ellas)
   const an=k.anc||1,pi=k.sentado?1:k.pie||1,dy=Math.round(-200*(pi-1)),A=g=>an===1?g:G(`translate(${448*(1-an)} 0) scale(${an} 1)`,g),U=g=>dy?G(`translate(0 ${dy})`,g):g;
-  const piesA=A(pi===1?pies:G(`translate(0 ${1050*(1-pi)}) scale(1 ${pi})`,pies)),cuerpo=CUERPO.brazos(p)+(b?'':mk('pulsera'))+CUERPO.cuello(p)+alto+v('chaqueta')+(k.collar[0]==='nada'?'':z('collar',d)),cu=A(cuerpo);
+  const piesA=A(pi===1?pies:G(`translate(0 ${1050*(1-pi)}) scale(1 ${pi})`,pies)),cuerpo=bz+CUERPO.cuello(p)+alto+v('chaqueta')+(k.collar[0]==='nada'?'':z('collar',d)),cu=A(cuerpo);
   conCalcetin=sinMangas=false;
+  const brazosD=delante?U(A(delante.join(''))):'';delante=null;
   const alas=/alas|mariposa/.test(k.espalda[0]);
   return (k.sentado?'':`<ellipse cx="448" cy="1056" rx="130" ry="24" fill="#3a1028" opacity=".2"/>`)+(b
    ?piesA+U(cu+(alas?z('espalda','e'):'')+CUERPO.orejas(p,1)+CUERPO.cabeza(p)+w(H.b(hc,p)+z('extra','b'))+(alas?'':z('espalda','e')))
-   :U(z('espalda','a')+w(H.t(hc)))+piesA+U(cu+z('espalda')+(H.m?w(H.m(hc)):'')+CUERPO.orejas(p)+CUERPO.cabeza(p)+mk('sombra')+CARA[k.cara[0]].f(k.cara[1],hc,p)+mk('colorete')+mk('labios')+cual('marca',k)[1](p)+mk('barba')+mk('pintura')+w(H.f(hc,p,fl))+z('gafas')+w(z('extra')+z('pendiente'))));
+   :U(z('espalda','a')+w(H.t(hc)))+piesA+U(cu+z('espalda')+(H.m?w(H.m(hc)):'')+CUERPO.orejas(p)+CUERPO.cabeza(p)+mk('sombra')+CARA[k.cara[0]].f(k.cara[1],hc,p)+mk('colorete')+mk('labios')+cual('marca',k)[1](p)+mk('barba')+mk('pintura')+w(H.f(hc,p,fl))+z('gafas')+w(z('extra')+z('pendiente'))))+brazosD;
 }
 function personaje(k,b,sway){if(k.edad==='bebe')return`<svg viewBox="110 340 676 760" role="img" aria-label="Bebé">${capasBebe(k,b,sway)}</svg>`;const a=k.alt||1,q=Math.max(0,1072*(a-1)+200*((k.pie||1)-1)*a);return`<svg viewBox="60 ${-10-q} 776 ${1100+q}" role="img" aria-label="Personaje ${b?'de espaldas':'de frente'}">${a===1?capas(k,b,sway):G(`translate(${448*(1-a)} ${1062*(1-a)}) scale(${a})`,capas(k,b,sway))}</svg>`}
 const MARCO={pelo:'90 10 716 840',flequillo:'200 80 496 540',cara:'270 270 356 340',arriba:'250 590 396 280',chaqueta:'250 590 396 290',abajo:'270 660 356 390',vestido:'240 590 416 380',calcetin:'350 850 196 220',zapatos:'350 950 196 130',extra:'150 -10 596 540',gafas:'240 290 416 240',pendiente:'190 440 130 130',collar:'350 590 196 236',espalda:'80 490 736 400'};
