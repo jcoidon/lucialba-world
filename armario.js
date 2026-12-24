@@ -194,6 +194,7 @@ const PIEZAS={pelo:PELO,flequillo:FLEQUILLO,cara:CARA,arriba:ARRIBA,chaqueta:CHA
 
 /* ---------- montaje por capas ---------- */
 function capas(k,b,sway){
+  if(k.edad==='bebe')return capasBebe(k,b,sway);
   equipo={n:k.num??10,c2:k.c2||'#ffffff'};rasgo=k;cabeza=cual('forma',k).d;
   const mk=t=>k[t]&&k[t][0]!=='nada'?PIEZAS[t][k[t][0]].f(k[t][1],k.cara[0]):'';
   const [h,hc]=k.pelo,H=PELO[h],p=k.piel,X=t=>PIEZAS[t][k[t][0]],v=(t,q=p)=>X(t).v(k[t][1],b,q),z=(t,c='f')=>X(t)[c](k[t][1]);
@@ -214,7 +215,7 @@ function capas(k,b,sway){
    ?piesA+U(cu+(alas?z('espalda','e'):'')+CUERPO.orejas(p,1)+CUERPO.cabeza(p)+w(H.b(hc,p)+z('extra','b'))+(alas?'':z('espalda','e')))
    :U(z('espalda','a')+w(H.t(hc)))+piesA+U(cu+z('espalda')+(H.m?w(H.m(hc)):'')+CUERPO.orejas(p)+CUERPO.cabeza(p)+mk('sombra')+CARA[k.cara[0]].f(k.cara[1],hc,p)+mk('colorete')+mk('labios')+cual('marca',k)[1](p)+mk('barba')+mk('pintura')+w(H.f(hc,p,fl))+z('gafas')+w(z('extra')+z('pendiente'))));
 }
-function personaje(k,b,sway){const a=k.alt||1,q=Math.max(0,1072*(a-1)+200*((k.pie||1)-1)*a);return`<svg viewBox="60 ${-10-q} 776 ${1100+q}" role="img" aria-label="Personaje ${b?'de espaldas':'de frente'}">${a===1?capas(k,b,sway):G(`translate(${448*(1-a)} ${1062*(1-a)}) scale(${a})`,capas(k,b,sway))}</svg>`}
+function personaje(k,b,sway){if(k.edad==='bebe')return`<svg viewBox="110 340 676 760" role="img" aria-label="Bebé">${capasBebe(k,b,sway)}</svg>`;const a=k.alt||1,q=Math.max(0,1072*(a-1)+200*((k.pie||1)-1)*a);return`<svg viewBox="60 ${-10-q} 776 ${1100+q}" role="img" aria-label="Personaje ${b?'de espaldas':'de frente'}">${a===1?capas(k,b,sway):G(`translate(${448*(1-a)} ${1062*(1-a)}) scale(${a})`,capas(k,b,sway))}</svg>`}
 const MARCO={pelo:'90 10 716 840',flequillo:'200 80 496 540',cara:'270 270 356 340',arriba:'250 590 396 280',chaqueta:'250 590 396 290',abajo:'270 660 356 390',vestido:'240 590 416 380',calcetin:'350 850 196 220',zapatos:'350 950 196 130',extra:'150 -10 596 540',gafas:'240 290 416 240',pendiente:'190 440 130 130',collar:'350 590 196 236',espalda:'80 490 736 400'};
 function miniatura(t,id,c,k){
   equipo={n:k.num??10,c2:k.c2||'#ffffff'};rasgo=k;cabeza=cual('forma',k).d;

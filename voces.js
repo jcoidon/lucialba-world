@@ -20,6 +20,7 @@ R('casaarbol',{t:'Sube a dos niños a la casa del árbol',ok:dosNenes(o=>o.en===
 R('tobogan',{t:'Tira a dos niños por el tobogán',si:d=>NENES.includes(d)});
 R('merienda',{t:'Dale algo de comer a dos niños',si:d=>NENES.includes(d)});
 R('saluda',{t:'Saluda a los tres niños',si:d=>NENES.includes(d)});
+RETOS.push({id:'bbbrazos',t:'Pon al bebé en brazos de alguien',m:20,ev:'brazos',ok:()=>1,bb:1},{id:'bbbibe',t:'Dale el biberón al bebé',m:20,ev:'biberon',ok:()=>1,bb:1},{id:'bbcuna',t:'Acuesta al bebé en su cuna',m:20,ev:'cuna',ok:()=>1,bb:1});
 RETOS.splice(3,0,{id:'crea',t:'Crea un personaje nuevo en el vestidor',m:20,ev:'crea',ok:()=>1});
 R('familia',{t:'Sienta a cuatro de la familia en el salón',ok:(s,H)=>PERSONAS.filter(k=>H.q[k].h==='salon'&&H.q[k].s>=0&&H.q[k].en).length>=4});
 RETOS.splice(2,0,{id:'coro',t:'Haz cantar a las dos hermanas',m:15,ev:'canta',dist:2,n:2,si:d=>d==='p0'||d==='p4'})}

@@ -62,7 +62,8 @@ const NOMCAT={extra:'Para la cabeza',juguete:'Juguetes',mueble:'Muebles',cara:'C
 const colorDe=(k,i)=>{const p=['#f57fae','#45b0b8','#f7c531','#8a5cc2','#e23b4e','#4fae62','#3f9fe0','#f58a2c'];return k==='pelaje'||k==='cola'?s.perro.pelaje[1]:k==='orejas'?s.perro.orejas[1]:k==='pelo'?'#8a5540':k==='cara'?'#96502f':k==='pendiente'||k==='collar'?'#f7c531':p[[...i].reduce((a,c)=>a+c.charCodeAt(0),0)%p.length]};
 const dibujo=(k,i)=>k==='juguete'?`<svg viewBox="-75 -130 150 140" aria-hidden="true">${JUGUETES[i]}</svg>`:k==='mueble'?`<svg viewBox="${MUEBLES[i].vb}" aria-hidden="true">${MUEBLES[i].f(MUEBLES[i].c,{},true)}</svg>`:PERRO[k]?miniPerro(k,i,colorDe(k,i),s.perro):miniatura(k,i,colorDe(k,i),PIEZAS[k][i].soloNina||k==='vestido'?s.p[0]:k==='barba'?s.p[3]:yo());
 const faltan=()=>Object.entries(PRECIO).flatMap(([k,o])=>Object.keys(o).filter(i=>!tiene(k,i)).map(i=>[k,i]));
-function nuevos(){while(j.act.length<3){let l=RETOS.filter(r=>!j.act.some(a=>a.id===r.id)&&!j.hechos.includes(r.id));if(!l.length){j.hechos=[];continue}j.act.push({id:l[0].id,v:[]})}}
+const hayBebe=()=>s.p.some(c=>c.edad==='bebe'&&!c.fuera);
+function nuevos(){while(j.act.length<3){let l=RETOS.filter(r=>(!r.bb||hayBebe())&&!j.act.some(a=>a.id===r.id)&&!j.hechos.includes(r.id));if(!l.length){j.hechos=[];continue}j.act.push({id:l[0].id,v:[]})}}
 function pinta(){
   document.querySelectorAll('.mon').forEach(e=>e.innerHTML=MON+`<span>${j.mon}</span>`);
   const q=espera(),b=$('irregalo');b.querySelector('span').textContent=q===0?'Regalo':q===Infinity?'Mañana':`${Math.ceil(q/6e4)} min`;b.classList.toggle('ya',q===0);
@@ -120,7 +121,7 @@ window.Juego={
     if(!j||j.v!==1||!Array.isArray(j.tengo)){j=s.j={v:1,mon:50,tengo:[],act:[],hechos:[],reg:{n:0}};
       // Lo que ya llevaban puesto se lo quedan.
       for(const c of s.p)for(const k in PRECIO)if(c[k]&&precio(k,c[k][0])&&!j.tengo.includes(clave(k,c[k][0])))j.tengo.push(clave(k,c[k][0]))}
-    j.act=j.act.filter(a=>RETOS.some(r=>r.id===a.id));nuevos();s.son=typeof s.son?.m==='boolean'?s.son:{m:true,s:true};Son.pref(s.son);icono();pinta();setInterval(pinta,15e3)},
+    j.act=j.act.filter(a=>RETOS.some(r=>r.id===a.id&&(!r.bb||hayBebe())));nuevos();s.son=typeof s.son?.m==='boolean'?s.son:{m:true,s:true};Son.pref(s.son);icono();pinta();setInterval(pinta,15e3)},
   ev,tiene,precio,compra,abre,aviso,
   regala(k,i){const c=clave(k,i);if(!j.tengo.includes(c))j.tengo.push(c)},
   suma(n){j.mon+=n;pinta();api.guardar()},
