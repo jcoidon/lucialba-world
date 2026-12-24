@@ -1,6 +1,6 @@
 // La panadería: la entrada (panaderia.jpg) y sus cinco misiones. El arrastre, el dinero y los clientes son los de cajas.js.
 const PANADERIA=(()=>{
-const{espera,pon,uno,az,ayuda,hoy}=Mini.ut,{arrastra,marcoC,no,din,cajon,suma,enBandeja,eu,al,pagina,cliente}=SUPERMERCADO.ut;
+const{espera,pon,uno,az,ayuda,hoy}=Mini.ut,{arrastra,marcoC,no,din,cajon,suma,enBandeja,eu,al,pagina,cliente,anima}=SUPERMERCADO.ut;
 /* ---------- dulces: origen en el centro de la base, unos 90 x 75 ---------- */
 const MASA='#e9a95c',virut=(ps)=>ps.map(([x,y],i)=>L(`M${x-3} ${y}l6 ${i%2?3:-3}`,['#fff','#ffe27a','#8fd6cf','#c9b2ee'][i%4],4)).join('');
 const donut=(c)=>E(0,-28,42,28,MASA)+P('M-38-32C-40-62 40-62 38-32C32-20 24-30 16-20C8-14 0-24-10-18C-20-14-30-22-38-32Z',c,3.5)+virut([[-24,-38],[-10,-46],[10,-45],[25,-38],[-16,-28],[18,-29]])+E(0,-34,11,6,'#fff6e6',4);
@@ -35,7 +35,7 @@ function pedido(n,c,fin){const RO=3,gente=az([0,1,2,3,4]);let ro=0,fallos=0;
     c.querySelector('.cjA').onclick=e=>{if(hecho)return;if(e.target.closest('#rep')){fallos++;Son.toca('tic');return dice(3500)}const b=e.target.closest('[data-q]');if(b){m.splice(+b.dataset.q,1);Son.toca('tic');ver()}};
     $('tin').onclick=()=>{if(hecho)return;Son.toca('timbre');const hay=k=>m.filter(x=>x===k).length,sobra=m.find(k=>hay(k)>(pide[k]||0)),falta=Object.keys(pide).find(k=>hay(k)<pide[k]);
       if(sobra||falta){fallos++;espera(()=>no($('ca')),250);return di(!m.length?'La caja está vacía.':sobra?`Sobra algo: ${DULCE[sobra][0].toLowerCase()}`:n===3?'Todavía falta algo.':`Falta algo: ${DULCE[falta][0].toLowerCase()}`)}
-      hecho=true;$('bo').innerHTML=`<b>${uno(['¡Qué rico!','¡Muchas gracias!','¡Es justo lo que quería!'])}</b>`;di('¡Pedido perfecto!');espera(()=>Son.toca('magia'),350);ro++;espera(()=>ro<RO?sig():fin(fallos===0?3:fallos<=2?2:1),1700)}};
+      hecho=true;const[v,ms]=anima(gente[ro],['rico','rico','huele','yuju']);$('bo').innerHTML=`<b>${v}</b>`;di('¡Pedido perfecto!');ro++;espera(()=>ro<RO?sig():fin(fallos===0?3:fallos<=2?2:1),ms)}};
   sig()}
 /* ---------- 2. cobrar: elegir el total o, en difícil, poner el dinero ---------- */
 function cobra(n,c,fin){const RO=4;let ro=0,fallos=0;
@@ -43,7 +43,7 @@ function cobra(n,c,fin){const RO=4;let ro=0,fallos=0;
     const op=new Set([t]);while(op.size<3){const v=t+uno([-3,-2,-1,1,2,3]);if(v>0)op.add(v)}
     const{$,di}=marcoC(c,`<div class="pant"><ol>${l.map(([k,v])=>`<li>${dd(k)}<span>${DULCE[k][0]}</span><b>${eu(v)}</b></li>`).join('')}</ol></div>${n===3?'<div class="bandeja" data-z="1" id="ba"></div>':`<div class="cajaR">${l.map(([k])=>dd(k)).join('')}</div>`}`,n===3?cajon([1,2,5])+'<button class="darv" id="dar">Cobrar</button>':`<div class="opc">${az([...op]).map(v=>`<button data-r="${v}">${eu(v)}</button>`).join('')}</div>`,'pan');
     di(pagina(ro,RO,n===3?'Suma el pedido y pon el dinero exacto.':'¿Cuánto cuesta todo el pedido?'));
-    const bien=()=>{hecho=true;Son.toca('compra');di(uno(['¡Cobrado!','¡Cuenta perfecta!','¡Exacto!']));ro++;espera(()=>ro<RO?sig():fin(fallos===0?3:fallos<=2?2:1,fallos===0?3:0),1300)};
+    const bien=()=>{hecho=true;Son.toca('compra');const[v,ms]=anima();di(uno(['¡Cobrado!','¡Cuenta perfecta!','¡Exacto!'])+' '+v);ro++;espera(()=>ro<RO?sig():fin(fallos===0?3:fallos<=2?2:1,fallos===0?3:0),ms)};
     if(n<3)$('cb').onclick=e=>{const b=e.target.closest('[data-r]');if(!b||hecho)return;if(+b.dataset.r===t){b.classList.add('bien');return bien()}fallos++;no(b);b.disabled=true;di('Casi. Suma otra vez los precios.')};
     else{const ver=()=>$('ba').innerHTML=enBandeja(m,'Pon aquí el dinero');ver();
       arrastra(c,b=>{if(hecho)return;if(m.length>=12)return no($('ba'));m.push(+b.dataset.d);Son.toca('pop');ver()});
@@ -59,7 +59,7 @@ function ordena(n,c,fin){const RO=2;let ro=0,fallos=0;
     di(pagina(ro,RO,n===2?'¡Qué lío! Pon cada color en su tarro.':'¡Qué lío! Pon cada dulce en su tarro.'));
     eligeYpon(c,(b,z)=>{const g=l[+b.dataset.d];if(z.dataset.z!==g){fallos++;no(z);return di('Ese no es su tarro. ¡Prueba en otro!')}
       b.disabled=true;b.style.visibility='hidden';$('t'+g).insertAdjacentHTML('beforeend',`<i class="pop">${dib(COSA[g][1])}</i>`);Son.toca('plop');q--;di('¡En su sitio!');
-      if(!q){Son.toca('magia');di('¡Qué ordenado está todo!');ro++;espera(()=>ro<RO?sig():fin(fallos===0?3:fallos<=2?2:1),1500)}},b=>di(`${COSA[l[+b.dataset.d]][0]}: ¿en qué tarro va?`))};
+      if(!q){Son.toca('magia');const[v,ms]=anima();di('¡Qué ordenado está todo! '+v);ro++;espera(()=>ro<RO?sig():fin(fallos===0?3:fallos<=2?2:1),ms)}},b=>di(`${COSA[l[+b.dataset.d]][0]}: ¿en qué tarro va?`))};
   sig()}
 /* ---------- 4. decorar tartas ---------- */
 const fresa=(x,y,k=.42)=>G(`translate(${x} ${y}) scale(${k})`,NUEVOS.fresa[1]);
@@ -83,7 +83,7 @@ function decora(n,c,fin){const RO=3;let ro=0,fallos=0;
     $('or').onclick=e=>{if(e.target.closest('#rep')){fallos++;Son.toca('tic');ensena(3500)}};
     $('cb').onclick=e=>{const b=e.target.closest('[data-i]');if(!b||hecho)return;const k=b.dataset.i;if(k!==ks[puesto.length]){fallos++;no(b);return di(puesto.includes(k)?`${ADORNO[k][0]}: ya está puesto.`:'Ese no toca ahora. Mira el orden.')}
       puesto.push(k);Son.toca('plop');ver();if(puesto.length<ks.length)return di('¡Qué bonita va quedando!');
-      hecho=true;tapada=false;ver();$('li').classList.add('pop');Son.toca('magia');di(uno(['¡Qué tarta tan bonita!','¡Una tarta de campeonato!','¡El cliente está encantado!']));ro++;espera(()=>ro<RO?sig():fin(fallos<=1?3:fallos<=4?2:1),1900)}};
+      hecho=true;tapada=false;ver();$('li').classList.add('pop');Son.toca('magia');const[v,ms]=anima(null,['rico','yuju','huele','orgullo']);di(uno(['¡Qué tarta tan bonita!','¡Una tarta de campeonato!'])+' '+v);ro++;espera(()=>ro<RO?sig():fin(fallos<=1?3:fallos<=4?2:1),Math.max(1900,ms))}};
   sig()}
 /* ---------- 5. ¡recién horneado! Bonus de 5 monedas, una vez al día ---------- */
 const HUMO='<g class="vapor">'+L('M-20-66C-28-74-12-78-20-86M0-68C-8-76 8-80 0-88M20-66C12-74 28-78 20-86','#fff',4,.9)+'</g>';

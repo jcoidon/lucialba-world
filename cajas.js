@@ -22,6 +22,8 @@ function arrastra(c,cae,facil){let a=null;
   caja.onclick=e=>{const b=e.target.closest('[data-d]');if(b&&!e.detail&&!b.disabled){const z=facil?facil(b):c.querySelector('[data-z]');if(z)cae(b,z)}}}
 // Alguien de la familia (0 a 4) con su bocadillo
 const cliente=(i,t)=>`<div class="cliente"><svg viewBox="-120 -400 240 230" aria-hidden="true">${ayuda().mu(i,0,0,.4)}</svg><div class="boca" id="bo">${t}</div></div>`;
+// Lo que se oye al terminar bien una ronda
+const BRAVO=['yuju','equipo','orgullo','cinco','risa'],anima=(i,ks=BRAVO)=>ayuda().anima(i,ks);
 const pagina=(ronda,de,t)=>`<small>${ronda+1} de ${de}</small> ${t}`;
 /* ---------- 1. escanea y suma, con ofertas ---------- */
 const VENTA=['manzana','platano','naranja','fresa','tomate','lechuga','pan','leche','huevo','queso','galletas','zumo','yogur','arroz','mermelada','atun','salchicha','oso','pelota'];
@@ -41,7 +43,7 @@ function escanea(n,c,fin){const RO=3;let ro=0,fallos=0;
     const pregunta=()=>{const o=new Set([total]);if(lleno!==total)o.add(lleno);while(o.size<3){const v=total+uno([-3,-2,-1,1,2,3]);if(v>0)o.add(v)}
       di(pagina(ro,RO,'¿Cuánto suma todo?'));c.querySelector('.lector').hidden=true;$('cb').innerHTML=`<div class="opc">${az([...o]).map(v=>`<button data-r="${v}">${eu(v)}</button>`).join('')}</div>`;let hecho=false;
       $('cb').onclick=e=>{const b=e.target.closest('[data-r]');if(!b||hecho)return;if(+b.dataset.r!==total){fallos++;no(b);b.disabled=true;return di('Casi. Mira la pantalla y suma otra vez.')}
-        hecho=true;b.classList.add('bien');Son.toca('compra');di(uno(['¡Exacto!','¡Suma perfecta!','¡Qué bien sumas!']));ro++;espera(()=>ro<RO?sig():fin(fallos===0?3:fallos<=2?2:1),1300)}}};
+        hecho=true;b.classList.add('bien');Son.toca('compra');const[v,ms]=anima();di(uno(['¡Exacto!','¡Suma perfecta!','¡Qué bien sumas!'])+' '+v);ro++;espera(()=>ro<RO?sig():fin(fallos===0?3:fallos<=2?2:1),ms)}}};
   sig()}
 /* ---------- dinero: bandeja y cajón ---------- */
 const cajon=vs=>`<div class="cajon">${vs.map(v=>`<button data-d="${v}" aria-label="${nomDin(v)}">${din(v)}</button>`).join('')}</div>`;
@@ -53,7 +55,7 @@ function paga(n,c,fin){const RO=4;let ro=0,fallos=0,antes=0;
     const{$,di}=marcoC(c,`<div class="pant tot">Total<b>${eu(t)}</b></div><div class="bandeja" data-z="1" id="ba"></div>${n===1?'<p class="llevas" id="ll"></p>':''}`,cajon(vs));
     const ver=()=>{$('ba').innerHTML=enBandeja(m,'Pon aquí el dinero');if(n===1)$('ll').textContent=`Llevas ${eu(suma(m))}`};ver();di(pagina(ro,RO,'Paga con el dinero justo.'));
     arrastra(c,b=>{if(hecho)return;const v=+b.dataset.d;if(suma(m)+v>t){fallos++;no($('ba'));return di(`Con ${v<1?'esa moneda':eu(v)} más te pasas. Prueba con algo más pequeño.`)}
-      m.push(v);Son.toca('pop');ver();if(suma(m)===t){hecho=true;Son.toca('compra');di(uno(['¡Justo, justo!','¡Pago exacto!','¡Muy bien, gracias!']));ro++;espera(()=>ro<RO?sig():fin(fallos<=1?3:fallos<=4?2:1),1300)}});
+      m.push(v);Son.toca('pop');ver();if(suma(m)===t){hecho=true;Son.toca('compra');const[v,ms]=anima();di(uno(['¡Justo, justo!','¡Pago exacto!'])+' '+v);ro++;espera(()=>ro<RO?sig():fin(fallos<=1?3:fallos<=4?2:1),ms)}});
     $('ba').onclick=e=>{const b=e.target.closest('[data-q]');if(b&&!hecho){m.splice(+b.dataset.q,1);Son.toca('tic');ver()}}};
   sig()}
 /* ---------- 3. dar la vuelta ---------- */
@@ -66,7 +68,7 @@ function vuelta(n,c,fin){const RO=3,gente=az([0,1,2,3,4]).slice(0,RO),est=[];let
     arrastra(c,b=>{if(hecho)return;if(m.length>=12)return no($('ba'));m.push(+b.dataset.d);Son.toca('pop');ver()});
     $('ba').onclick=e=>{const b=e.target.closest('[data-q]');if(b&&!hecho){m.splice(+b.dataset.q,1);Son.toca('tic');ver()}};
     $('dar').onclick=()=>{if(hecho)return;const s=suma(m);if(s!==dev){fallos++;mal=true;no($('ba'));return di(!s?'Pon alguna moneda en la bandeja.':s<dev?'Falta un poco. Cuenta desde '+eu(t)+' hasta '+eu(con)+'.':'Es demasiado. Quita algo de la bandeja.')}
-      hecho=true;est[ro]=!mal;$('es').innerHTML=estrellas();Son.toca(mal?'compra':'magia');di(mal?'¡Ahora sí! Muchas gracias.':'¡Vuelta perfecta! Ganas una estrella.');ro++;espera(()=>ro<RO?sig():fin(fallos===0?3:fallos<=2?2:1),1600)}};
+      hecho=true;est[ro]=!mal;$('es').innerHTML=estrellas();Son.toca(mal?'compra':'magia');const[v,ms]=anima(gente[ro]);$('bo').innerHTML=`<b>${v}</b>`;di(mal?'¡Ahora sí! Muchas gracias.':'¡Vuelta perfecta! Ganas una estrella.');ro++;espera(()=>ro<RO?sig():fin(fallos===0?3:fallos<=2?2:1),ms)}};
   sig()}
 /* ---------- 4. empaquetar: lo pesado abajo, lo frágil arriba ---------- */
 const PESA=['leche','zumo','mermelada','atun','patata','sandia','calabaza','arroz'],FRAGIL=['pan','huevo','fresa','uvas','tomate','platano','galletas','lechuga'];
@@ -77,7 +79,7 @@ function empaqueta(n,c,fin){const RO=2;let ro=0,fallos=0;
     const{$,di}=marcoC(c,`<div class="bolsa"><svg class="asas" viewBox="-60 -44 120 48" aria-hidden="true">${L('M-30 4C-34-48 34-48 30 4',tinta('#d9b382'),13)+L('M-30 4C-34-48 34-48 30 4','#ecd0a4',7)}</svg>${una?`<div class="hueco una" data-z="u"><span>Bolsa</span><div id="ha"></div><div id="hb"></div></div>`:zo('a',n===1?'Arriba, lo frágil':'Arriba')+zo('b',n===1?'Abajo, lo pesado':'Abajo')}</div>`,`<div class="cinta">${l.map((k,i)=>`<button data-d="${i}" aria-label="${PROD[k][0]}">${dib(k)}<span>${PROD[k][0]}</span></button>`).join('')}</div>`);
     di(pagina(ro,RO,una?'Solo hay una boca: mete primero lo pesado y al final lo frágil.':'Lo pesado va abajo y lo frágil, arriba.'));
     const mete=(b,k)=>{const d=pes(k)?'b':'a';bolsa[d].push(k);b.disabled=true;b.style.visibility='hidden';$('h'+d).insertAdjacentHTML('beforeend',`<i class="pop">${dib(k)}</i>`);Son.toca('plop');quedan--;di('¡Muy bien!');
-      if(!quedan){Son.toca('compra');di(uno(['¡Bolsa perfecta!','¡No se ha roto nada!','¡Qué bien empaquetas!']));ro++;espera(()=>ro<RO?sig():fin(fallos===0?3:fallos<=2?2:1,fallos===0?3:0),1500)}};
+      if(!quedan){Son.toca('compra');const[v,ms]=anima();di(uno(['¡Bolsa perfecta!','¡No se ha roto nada!','¡Qué bien empaquetas!'])+' '+v);ro++;espera(()=>ro<RO?sig():fin(fallos===0?3:fallos<=2?2:1,fallos===0?3:0),ms)}};
     arrastra(c,(b,z)=>{const k=l[+b.dataset.d],nm=PROD[k][0];
       if(una){if(!pes(k)&&bolsa.b.length<k2){fallos++;no(z);return di(`¡Crac! ${nm} se aplastaría. Antes va lo pesado.`)}return mete(b,k)}
       if(pes(k)!==(z.dataset.z==='b')){fallos++;no(z);return di(pes(k)?`${nm} pesa mucho: mejor abajo.`:`${nm} es frágil: mejor arriba.`)}mete(b,k)},
@@ -96,6 +98,6 @@ const juegos=[SUPER,
 const SITIO={sup:[[546,318,140,150],[616,312],'Ir a los pasillos'],esc:[[190,276,135,155],[256,268]],pag:[[330,340,160,160],[402,478]],vue:[[908,276,120,150],[950,268]],bol:[[1030,318,130,150],[1100,488]]};
 function hub(){return`<div class="hubS"><div class="pasv"><svg viewBox="0 0 1232 644" role="group" aria-label="Entrada del supermercado"><image href="cajas.jpg" width="1232" height="644"/><text x="616" y="128" text-anchor="middle" font-size="42" font-weight="600" fill="#43203a">Supermercado</text>${juegos.map(g=>{const[[x,y,w,h],[a,b],t]=SITIO[g.id],r=t||g.n,W=r.length*10.5+28;return`<g data-g="${g.id}" class="rothub"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#0000"/>${R(a-W/2,b-18,W,36,18,'#e5396f',3,'#fff')}<text x="${a}" y="${b+7}" text-anchor="middle" font-size="19" font-weight="600" fill="#fff">${r}</text></g>`}).join('')}<g pointer-events="none">${ayuda().mu(0,570,628,.19)+ayuda().mu(4,650,632,.19)}</g></svg></div></div>
 <div class="hubB">${juegos.map(g=>`<button data-g="${g.id}" style="background:${g.c}">${pon('',g.ico,g.vb)}<b>${SITIO[g.id][2]||g.n}</b></button>`).join('')}</div>`}
-return{ut:{arrastra,marcoC,no,din,cajon,suma,enBandeja,eu,al,pagina,cliente},n:'Supermercado',juegos,hub,alAbrir(c){c.classList.add('ancho');const v=c.querySelector('.pasv');v.scrollLeft=(v.scrollWidth-v.clientWidth)/2}};
+return{ut:{arrastra,marcoC,no,din,cajon,suma,enBandeja,eu,al,pagina,cliente,anima},n:'Supermercado',juegos,hub,alAbrir(c){c.classList.add('ancho');const v=c.querySelector('.pasv');v.scrollLeft=(v.scrollWidth-v.clientWidth)/2}};
 })();
 RETOS.splice(8,0,{id:'suma',t:'En el supermercado: juega a una misión de las cajas',m:15,ev:'caja',ok:()=>1},{id:'cajas',t:'Prueba las cuatro misiones de las cajas del supermercado',m:25,ev:'caja',dist:4,n:4});
