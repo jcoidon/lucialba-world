@@ -46,7 +46,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr)}
 .paseo{animation:paseo 4s ease-in-out}@keyframes paseo{0%{transform:none}30%{transform:translateX(190px)}62%{transform:translateX(-120px)}100%{transform:none}}.carta{background:#fff;border:3px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0;font-size:19px;text-align:left}.carta .de{text-align:right;color:var(--hot);font-weight:600}
 .llama{filter:brightness(1.12) drop-shadow(0 0 10px #ffd84d) drop-shadow(0 0 4px #e5396f)}
 .tren{animation:tren 3.8s ease-in-out}@keyframes tren{45%{transform:translateX(130px)}100%{transform:none}}.peonza{transform-box:fill-box;transform-origin:50% 100%;animation:peo .25s linear infinite alternate}@keyframes peo{from{transform:rotate(-9deg) scaleX(.8)}to{transform:rotate(9deg) scaleX(1.1)}}
-.quien{display:flex;justify-content:center;gap:2px;height:30px;margin-top:4px}.quien i{width:30px;height:30px;border-radius:50%;overflow:hidden;background:#fff8ef;border:2px solid #fff}#dlg .habs .quien svg{height:100%;width:100%;margin:0}
+.quien{display:flex;justify-content:center;gap:2px;min-height:30px;margin-top:4px;flex-wrap:wrap}.quien i{width:30px;height:30px;border-radius:50%;overflow:hidden;background:#fff8ef;border:2px solid #fff}#dlg .habs .quien svg{height:100%;width:100%;margin:0}
 .pez{animation:pez 2.2s ease-in-out infinite alternate}@keyframes pez{from{transform:translateX(-14px)}to{transform:translateX(16px)}}
 .luce{animation:zz .8s ease-in-out infinite alternate}.fuego{transform-box:fill-box;transform-origin:50% 100%;animation:fue .35s ease-in-out infinite alternate}@keyframes fue{from{transform:scale(1,.92)}to{transform:scale(.96,1.08)}}
 [data-acc]{cursor:pointer}[data-acc] .pop{transform-box:fill-box;transform-origin:50% 50%;animation-fill-mode:both}
@@ -77,7 +77,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr)}
 .vapor{animation:zz .7s ease-in-out infinite alternate}
 .der{display:flex;gap:8px}#irson{padding:0 11px;display:grid;place-items:center}#irson svg{width:26px;height:26px}#irson .off,#irson.mudo .on{display:none}#irson.mudo .off{display:inline}
 #dlg .int{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:56px;padding:0 6px;font-size:19px;border-bottom:2px solid var(--line)}.int i{width:56px;height:32px;border-radius:16px;background:#cdbfb6;position:relative;transition:background .2s}.int i::after{content:"";position:absolute;left:4px;top:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s}.int[aria-checked=true] i{background:var(--hot)}.int[aria-checked=true] i::after{transform:translateX(24px)}
-#nom{width:100%;max-width:300px;height:50px;padding:0 14px;font:500 20px Fredoka,sans-serif;color:var(--ink);background:#fff;border:3px solid var(--line);border-radius:14px}
+#nom,#nomP{width:100%;max-width:300px;height:50px;padding:0 14px;font:500 20px Fredoka,sans-serif;color:var(--ink);background:#fff;border:3px solid var(--line);border-radius:14px}
 .mon{display:inline-flex;align-items:center;gap:7px;height:44px;padding:0 16px 0 11px;background:var(--ink);color:#fff;border-radius:22px;font-size:20px;font-weight:600}
 .mo{width:24px;height:24px;vertical-align:-5px}
 #nav{flex:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--panel);padding:6px 8px 8px}
@@ -141,8 +141,8 @@ main{display:grid;grid-template-columns:minmax(0,1fr)}
 h1{position:absolute;left:16px;top:12px;margin:0;font-size:24px;font-weight:600;line-height:1.05}
 .vm{position:absolute;left:12px;top:46px}
 #volver{position:absolute;right:12px;top:10px;background:#fff8ef;border-radius:22px;padding:0 16px;box-shadow:0 3px 0 #0002}
-.who{position:absolute;left:12px;bottom:14px;display:grid;gap:8px}
-@media(max-width:819px){.who{grid-template-rows:repeat(3,auto);grid-auto-flow:column;gap:6px}.who button{width:44px;height:44px}}
+.who{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:4px 16px 12px}.who button{flex:none}.who .mas{width:auto;padding:0 18px 0 12px;border-radius:26px;background:var(--hot);color:#fff;font-weight:600;border-color:var(--hot)}
+.reg{display:grid;gap:4px;margin:10px 0 18px}.reg label{font-size:18px;font-weight:600}.reg input{width:100%;height:44px;accent-color:var(--hot)}.reg div{display:flex;justify-content:space-between;font-size:15px}
 .act button{background:#fff8ef;border-radius:22px;padding:0 16px;box-shadow:0 3px 0 #0002}
 .who button,.vans button{width:48px;height:48px;padding:0;border-radius:50%;overflow:hidden;background:#fff8ef;border:3px solid #fff;box-shadow:0 2px 0 #0002}.who svg,.vans svg{display:block;width:100%;height:100%;pointer-events:none}.vans{display:flex;justify-content:center;gap:8px;margin-top:8px}.vans [aria-pressed=false]{opacity:.35}.vans [aria-pressed=true]{border-color:var(--hot)}
 .who button[aria-pressed=true]{border-color:var(--hot);box-shadow:0 0 0 3px var(--hot)}#dlg h3{margin:16px 0 0}#dlg .vans svg{height:100%}
@@ -161,7 +161,7 @@ h1{position:absolute;left:16px;top:12px;margin:0;font-size:24px;font-weight:600;
 </svg>
 <div id="doll"></div>
 <h1>El vestidor</h1><span class="mon vm"></span><button id="volver">Volver a casa</button>
-<div class="who"><button data-who="0" aria-label="Niña"></button><button data-who="5" aria-label="Hermana"></button><button data-who="1" aria-label="Niño"></button><button data-who="3" aria-label="Mamá"></button><button data-who="4" aria-label="Papá"></button><button data-who="2" aria-label="Perro"></button></div>
+
 <div class="act"><button id="rnd">Sorpresa</button><button id="turn" class="g">Girar</button></div>
 </section>
 <style>
@@ -179,40 +179,41 @@ h1{position:absolute;left:16px;top:12px;margin:0;font-size:24px;font-weight:600;
 #opts .num,#deco .num{display:flex;gap:10px;align-items:center}.num button{width:48px;background:#f7e3d1;border-radius:14px;font-size:26px;line-height:1}.num button:disabled{opacity:.35}.num input{width:76px;height:48px;text-align:center;font:600 26px Fredoka,sans-serif;color:var(--ink);background:#fff;border:3px solid var(--line);border-radius:14px}
 h2{font-size:20px;font-weight:600;margin:20px 0 8px}#opts>h2:first-child{margin-top:6px}h3{font-size:16px;font-weight:500;margin:14px 0 8px}
 </style>
-<section class="panel" aria-label="Armario"><div class="tabs" id="tabs"></div><div id="opts"></div></section>
+<section class="panel" id="panelV" aria-label="Armario"><div class="who" id="gente"></div><div class="tabs" id="tabs"></div><div id="opts"></div></section>
 </main>
-<script src="piezas.js?v=202612241045"></script>
-<script src="armario.js?v=202612241045"></script>
-<script src="armario2.js?v=202612241045"></script>
-<script src="familia.js?v=202612241045"></script>
-<script src="ladridos.js?v=202612241045"></script>
-<script src="son.js?v=202612241045"></script>
-<script src="casa.js?v=202612241045"></script>
-<script src="perro.js?v=202612241045"></script>
-<script src="cocina.js?v=202612241045"></script>
-<script src="salon.js?v=202612241045"></script>
-<script src="ropero.js?v=202612241045"></script>
-<script src="juego.js?v=202612241045"></script>
-<script src="puertas.js?v=202612241045"></script>
-<script src="patio.js?v=202612241045"></script>
-<script src="tesoro.js?v=202612241045"></script>
-<script src="juegos.js?v=202612241045"></script>
-<script src="casa2.js?v=202612241045"></script>
-<script src="minijuegos.js?v=202612241045"></script>
-<script src="minijuegos2.js?v=202612241045"></script>
-<script src="voces.js?v=202612241045"></script>
-<script src="casa-ui.js?v=202612241045"></script>
+<script src="piezas.js?v=202612241221"></script>
+<script src="armario.js?v=202612241221"></script>
+<script src="armario2.js?v=202612241221"></script>
+<script src="familia.js?v=202612241221"></script>
+<script src="ladridos.js?v=202612241221"></script>
+<script src="rasgos.js?v=202612241221"></script>
+<script src="son.js?v=202612241221"></script>
+<script src="casa.js?v=202612241221"></script>
+<script src="perro.js?v=202612241221"></script>
+<script src="cocina.js?v=202612241221"></script>
+<script src="salon.js?v=202612241221"></script>
+<script src="ropero.js?v=202612241221"></script>
+<script src="juego.js?v=202612241221"></script>
+<script src="puertas.js?v=202612241221"></script>
+<script src="patio.js?v=202612241221"></script>
+<script src="tesoro.js?v=202612241221"></script>
+<script src="juegos.js?v=202612241221"></script>
+<script src="casa2.js?v=202612241221"></script>
+<script src="minijuegos.js?v=202612241221"></script>
+<script src="minijuegos2.js?v=202612241221"></script>
+<script src="voces.js?v=202612241221"></script>
+<script src="casa-ui.js?v=202612241221"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
 const PAL=['#f57fae','#e23b4e','#f58a2c','#f7c531','#4fae62','#45b0b8','#2a9a98','#3f9fe0','#3f5fae','#8a5cc2','#3b3546','#f4efe8','#a56a43','#d2b98f','#8fd0b8',ARCO];
-const HAIR=['#8a5540','#4a2c26','#2b222c','#b5713d','#e8b95a','#f5d272','#c9502e','#e86aa4','#7f5bd0','#3fa9c4','#e9e4ea',ARCO];
+const HAIR=['#8a5540','#4a2c26','#2b222c','#b5713d','#e8b95a','#f5d272','#c9502e','#e86aa4','#7f5bd0','#3fa9c4','#b9b3bd','#e9e4ea',ARCO];
 const SKIN=['#ffe9da','#fcdcc3','#f8d0b0','#f3c6a0','#e6b48a','#dba377','#c98f62','#b87b50','#a0663f','#8a5638','#6f4530','#5f3a28'], FANT=['#a9dcb0','#a8d4f5','#d3bdf2','#ffc0d6','#f7dc8a'];
 const MAQ=['#e5396f','#f57fae','#e23b4e','#f58a2c','#f7c531','#4fae62','#45b0b8','#3f9fe0','#8a5cc2','#a0522d','#3b3546','#ffffff',ARCO];
 const EYE=['#c4515a','#96502f','#4a2f28','#3f8f5a','#3a7fc4','#38a0ff','#7a58b8'];
 const JOYA=['#f7c531','#cfd3dc',...PAL];
 // Cada pestaña del armario reúne una o varias categorías de piezas.
-const TABS=[['piel','Piel',[]],['pelo','Pelo',['pelo','flequillo']],['cara','Cara',['cara','barba']],['maq','Maquillaje',['sombra','labios','colorete','pintura']],['arriba','Camisetas',['arriba','chaqueta']],['abajo','Pantalones',['abajo']],['vestido','Vestidos',['vestido']],['zapatos','Zapatos',['zapatos','calcetin']],['extra','Cabeza',['extra','gafas']],['joyas','Joyas',['pendiente','collar','pulsera']],['espalda','Mochilas y alas',['espalda']]];
+const TABS=[['piel','Piel',[]],['pelo','Pelo',['pelo','flequillo']],['cara','Boca y barba',['cara','barba']],['rasgos','Cara y ojos',[]],['cuerpo','Cuerpo',[]],['maq','Maquillaje',['sombra','labios','colorete','pintura']],['arriba','Camisetas',['arriba','chaqueta']],['abajo','Pantalones',['abajo']],['vestido','Vestidos',['vestido']],['zapatos','Zapatos',['zapatos','calcetin']],['extra','Cabeza',['extra','gafas']],['joyas','Joyas',['pendiente','collar','pulsera']],['espalda','Mochilas y alas',['espalda']]];
 const CAT={pelo:['Peinado',HAIR],flequillo:['Flequillo'],cara:['Expresión',EYE],arriba:['Camisetas',PAL],chaqueta:['Chaquetas',PAL],abajo:['Pantalones',PAL],vestido:['Vestidos',PAL],zapatos:['Zapatos',PAL],calcetin:['Calcetines',PAL],extra:['En la cabeza',PAL],gafas:['Gafas',PAL],pendiente:['Pendientes',JOYA],collar:['Cuello',JOYA],pulsera:['Muñeca',PAL],barba:['Barba',HAIR],espalda:['Espalda',PAL],sombra:['Sombra de ojos',MAQ],labios:['Labios',MAQ],colorete:['Coloretes',MAQ],pintura:['Pintacaras',MAQ]};
 // El perro tiene sus propias pestañas
 const DPEL=['#fbf0dc','#e8c08a','#c89468','#a56a43','#6b4632','#3b3546','#a9a3ad','#ffffff','#f2a35e','#f9b6cb','#a8d4f5','#c9b2ee',ARCO];
@@ -232,15 +233,17 @@ function ponerAlDia(d){
   if(d.p[4]?.pelo?.[0]==='rizos'&&d.p[4].pelo[1]==='#4f3632'){d.p[4].pelo=[...START.p[4].pelo];if(d.p[4].cara[1]==='#c4515a')d.p[4].cara=[d.p[4].cara[0],'#38a0ff'];if(d.p[4].arriba+''==='sudadera,#f7c531')d.p[4].arriba=['sudadera','#ff8f8f'];if(d.p[4].abajo+''==='falda,#8a5cc2')d.p[4].abajo=['falda','#3f6fc4']}
   for(const i of[2,3,4])d.p[i]??=structuredClone(START.p[i]);
   d.p.forEach((c,i)=>{
+    if(i>4){c.cr=1;if(!EDADES[c.edad])c.edad='nene';c.nom=String(c.nom||'').slice(0,14)}
+    for(const r in RASGOS)if(c[r]&&!RASGOS[r][1][c[r]])delete c[r];
     if(c.extra?.[0]==='gafas'){c.gafas=['redondas',c.extra[1]];c.extra=['nada',c.extra[1]]}
-    for(const k in PIEZAS)if(!Array.isArray(c[k])||!PIEZAS[k][c[k][0]])c[k]=[...(START.p[i][k]||BASE[k])];
+    for(const k in PIEZAS)if(!Array.isArray(c[k])||!PIEZAS[k][c[k][0]])c[k]=[...((START.p[i]||START.p[c.chico?1:0])[k]||BASE[k])];
     c.piel||='#fcdcc3';c.num??=10;c.c2||='#ffffff';
   });
   for(const i of[1,3]){const c=d.p[i];if(PIEZAS.abajo[c.abajo[0]].soloNina)c.abajo[0]='corto';if(PIEZAS.zapatos[c.zapatos[0]].soloNina)c.zapatos[0]='zapatillas';c.vestido[0]='nada'}
   for(const i of[0,1,2,4])d.p[i].barba[0]='nada';
   d.perro={...structuredClone(PERRO0),...d.perro};for(const k in PERRO)if(!Array.isArray(d.perro[k])||!PERRO[k][d.perro[k][0]])d.perro[k]=[...PERRO0[k]];
   if(!DTABS.some(t=>t[0]===d.dtab))d.dtab='dpelo';
-  if(!TABS.some(t=>t[0]===d.tab)||((d.who===1||d.who===4)&&d.tab==='vestido'))d.tab='pelo';
+  if(!TABS.some(t=>t[0]===d.tab)||((d.who===1||d.who===4)&&d.tab==='vestido')||(d.who>5&&(!d.p[d.who-1]||d.p[d.who-1].fuera)&&!(d.who=0)))d.tab='pelo';
   return d;
 }
 let s;
@@ -249,35 +252,58 @@ function start(d){
   s=ponerAlDia(d)||ponerAlDia(l)||ponerAlDia(structuredClone(START));
   Son.voz(()=>s.perro.voz);
   Juego.iniciar(s,{guardar,ver,cat:k=>nombre(k,CAT[k][0])});
-  s.casa=Casa.iniciar(s.casa,{persona:i=>s.p[i],perro:()=>s.perro,cara:busto,guardar,abrir:i=>{s.who=i;s.back=false;ver('vestidor')}});ver('casa');guardar();
+  s.casa=Casa.iniciar(s.casa,{persona:i=>s.p[i],creados,perro:()=>s.perro,cara:busto,guardar,abrir:i=>{s.who=i;s.back=false;ver('vestidor')}});ver('casa');guardar();
   // Portada: los niños y el perro tal como estén vestidos. Al tocar Jugar ya puede sonar la música
   const po=$('portada'),mu=(c,x)=>G(`translate(${x} 0) scale(.4) translate(-448 -1062)`,capas({...c,cara:['risa',c.cara[1]]},false));
   po.querySelector('.grupo').innerHTML=mu(s.p[0],-225)+mu(s.p[1],145)+mu(s.p[4],-40)+G('translate(285 10) scale(.8)',perroDir(s.perro));
   $('jugar').onclick=()=>{Son.toca('reto');po.classList.add('va');setTimeout(()=>po.hidden=true,400)};
 }
-const cur=()=>s.who===2?s.perro:s.p[s.who>2?s.who-1:s.who], chica=()=>s.who===0||s.who===3||s.who===5;
-const busto=k=>k==='perro'?`<svg viewBox="-165 -245 206 206" aria-hidden="true">${perro({...s.perro,dir:1})}</svg>`:`<svg viewBox="190 90 516 516" aria-hidden="true">${capas(s.p[+k[1]],false).replace(/^<ellipse[^>]*>/,'')}</svg>`;
+const cur=()=>s.who===2?s.perro:s.p[s.who>2?s.who-1:s.who], idx=()=>s.who>2?s.who-1:s.who, chica=()=>s.who===0||s.who===3||s.who===5||(s.who>5&&!cur().chico), hombre=()=>s.who===4||(s.who>5&&cur().chico&&/mayor|abu/.test(cur().edad));
+const TOPEP=10, creados=()=>s.p.map((c,i)=>i>4&&!c.fuera?'p'+i:0).filter(Boolean);
+const busto=k=>k==='perro'?`<svg viewBox="-165 -245 206 206" aria-hidden="true">${perro({...s.perro,dir:1})}</svg>`:`<svg viewBox="190 90 516 516" aria-hidden="true">${capas({...s.p[+k.slice(1)],pie:1},false).replace(/^<ellipse[^>]*>/,'')}</svg>`;
 const retrato=sway=>s.who===2?retratoPerro(s.perro,undefined,sway?'hop':''):personaje(cur(),s.back,sway);
 const mini=(k,i,c)=>PERRO[k]?miniPerro(k,i,c,s.perro):miniatura(k,i,c,cur());
 const lista=k=>Object.entries(PZ(k)).filter(([,p])=>!p.oculta&&(chica()||!p.soloNina));
 const nombre=(k,n)=>k==='abajo'&&chica()?'Faldas y pantalones':n;
 const sw=(p,sel,a,n,cat='')=>`<div class="cols">${p.map((c,i)=>`<button data-${a}="${c}" data-cat="${cat}" style="background:${bg(c)}" aria-label="${c===ARCO?'Arcoíris':n+' '+(i+1)}" aria-pressed="${c===sel}"></button>`).join('')}</div>`;
 function seccion(k){
-  if(k==='barba'&&s.who!==4)return'';
+  if(k==='barba'&&!hombre())return'';
   if(k==='flequillo'&&PELO[cur().pelo[0]].sinFlequillo)return'';
   const [id,col]=cur()[k],[t,pal]=CAT[k];
   return `<h2>${nombre(k,t)}</h2><div class="items">${lista(k).map(([i,p])=>`<button data-item="${i}" data-cat="${k}" aria-pressed="${i===id}"${Juego.tiene(k,i)?'':' class="cerr"'}>${mini(k,i,col)}${p.n}${Juego.tiene(k,i)?'':`<span class="pr">${Juego.precio(k,i)} ${MON}</span>`}</button>`).join('')}</div>`+(id==='nada'||!pal?'':`<h3>${k==='cara'?'Color de ojos':'Color'}</h3>`+sw(pal,col,'col','Color',k))
    +(PZ(k)[id].equipo?`<h3>Segundo color</h3>${sw(['#ffffff',...PAL],cur().c2,'c2','Segundo color')}<h3><label for="num">Número de la camiseta</label></h3><div class="num"><button data-num="-1" aria-label="Uno menos">−</button><input id="num" inputmode="numeric" maxlength="2" autocomplete="off" value="${cur().num}"><button data-num="1" aria-label="Uno más">+</button></div>`:'');
 }
 function draw(sway){
-  if(!chica()&&s.tab==='vestido')s.tab='arriba';
+  if(!chica()&&s.tab==='vestido')s.tab='arriba';const cre=s.who>5;if(!cre&&s.tab==='quien')s.tab='piel';
   $('doll').innerHTML=retrato(sway);
-  const can=s.who===2,TB=can?DTABS:TABS,tb=can?s.dtab:s.tab;
-  document.querySelectorAll('[data-who]').forEach(b=>{const w=+b.dataset.who;b.setAttribute('aria-pressed',w===s.who);if(w===s.who||!b.firstChild)b.innerHTML=busto(w===2?'perro':'p'+(w>2?w-1:w))});
+  const can=s.who===2,TB=can?DTABS:cre?[['quien','Quién es',[]],...TABS]:TABS,tb=can?s.dtab:s.tab;
+  // Tira de personajes: los de siempre, los creados y el botón de crear
+  const L_=[[0,'Niña'],[5,'Hermana'],[1,'Niño'],[3,'Mamá'],[4,'Papá'],[2,'Perro'],...creados().map(k=>[+k.slice(1)+1,s.p[+k.slice(1)].nom||'Personaje'])],ge=$('gente'),id=L_.map(l=>l[0]).join();
+  if(ge.dataset.l!==id){ge.dataset.l=id;ge.innerHTML=(creados().length<TOPEP?'<button class="mas" data-nuevo="1">+ Crear</button>':'')+L_.map(([w,n])=>`<button data-who="${w}" aria-label="${n}"></button>`).join('')}
+  ge.querySelectorAll('[data-who]').forEach(b=>{const w=+b.dataset.who;b.setAttribute('aria-pressed',w===s.who);if(w===s.who||!b.firstChild)b.innerHTML=busto(w===2?'perro':'p'+(w>2?w-1:w))});
   $('tabs').innerHTML=TB.filter(t=>s.who===2||chica()||t[0]!=='vestido').map(([k,n])=>`<button data-tab="${k}" aria-pressed="${k===tb}">${nombre(k,n)}</button>`).join('');
-  $('opts').innerHTML=TB.find(t=>t[0]===tb)[2].map(seccion).join('')+(tb==='dnombre'?`<h2><label for="nom">¿Cómo se llama?</label></h2><input id="nom" maxlength="14" autocomplete="off" placeholder="Escribe su nombre" value="${s.perro.nombre}"><p>Los retos usarán su nombre.</p><h2>¿Cómo ladra?</h2><div class="vz">${Object.entries(VOCES).map(([k,n])=>`<button data-voz="${k}" aria-pressed="${k===s.perro.voz}">${n}</button>`).join('')}</div>`:'')+(tb==='piel'?`<h2>Color de piel</h2>`+sw(SKIN,cur().piel,'piel','Tono')+`<h2>De fantasía</h2>`+sw(FANT,cur().piel,'piel','Fantasía'):'');
+  $('opts').innerHTML=TB.find(t=>t[0]===tb)[2].map(seccion).join('')+(tb==='dnombre'?`<h2><label for="nom">¿Cómo se llama?</label></h2><input id="nom" maxlength="14" autocomplete="off" placeholder="Escribe su nombre" value="${s.perro.nombre}"><p>Los retos usarán su nombre.</p><h2>¿Cómo ladra?</h2><div class="vz">${Object.entries(VOCES).map(([k,n])=>`<button data-voz="${k}" aria-pressed="${k===s.perro.voz}">${n}</button>`).join('')}</div>`:'')+(tb==='rasgos'?facciones():tb==='cuerpo'?cuerpoP():tb==='quien'?quien():'')+(tb==='piel'?`<h2>Color de piel</h2>`+sw(SKIN,cur().piel,'piel','Tono')+`<h2>De fantasía</h2>`+sw(FANT,cur().piel,'piel','Fantasía'):'');
   guardar();
 }
+/* ---------- creador de personajes ---------- */
+const facciones=()=>Object.entries(RASGOS).map(([r,[t,l,def]])=>`<h2>${t}</h2><div class="items">${Object.entries(l).map(([v,o])=>`<button data-ras="${r}:${v}" aria-pressed="${(cur()[r]||def)===v}">${carita({...cur(),[r]:v},r==='forma')}${o[0]}</button>`).join('')}</div>`+(r==='ojo'?`<h3>Color de ojos</h3>`+sw(EYE,cur().cara[1],'col','Color','cara'):'')).join('');
+const regla=(k,t,a,b,min,max)=>`<div class="reg"><label for="r_${k}">${t}</label><input type="range" id="r_${k}" data-reg="${k}" min="${min}" max="${max}" step=".05" value="${cur()[k]||1}"><div><span>${a}</span><span>${b}</span></div></div>`;
+const cuerpoP=()=>`<h2>A su medida</h2>`+regla('alt','Altura','Más bajo','Más alto',.85,1.15)+regla('anc','Anchura','Más delgado','Más ancho',.85,1.3)+regla('pie','Piernas','Cortas','Largas',.75,1.25)+`<button class="quita" data-normal="1">Como al principio</button>`;
+const quien=()=>{const c=cur();return`<h2><label for="nomP">¿Cómo se llama?</label></h2><input id="nomP" maxlength="14" autocomplete="off" placeholder="Escribe un nombre" value="${c.nom||''}"><h2>¿Es chico o chica?</h2><div class="vz"><button data-chico="0" aria-pressed="${!c.chico}">Chica</button><button data-chico="1" aria-pressed="${!!c.chico}">Chico</button></div><h2>¿Qué edad tiene?</h2><div class="vz">${Object.entries(EDADES).map(([k,e])=>`<button data-edad="${k}" aria-pressed="${k===c.edad}">${e[c.chico?0:1]}</button>`).join('')}</div><h2>¿No te convence?</h2><div class="vz"><button data-otra="1">Otra cara al azar</button><button data-borra="1">Borrar personaje</button></div>`};
+// Quita lo que no le corresponde al cambiar de chica a chico o de edad
+function ajusta(c){for(const k in PIEZAS)if(c.chico&&PIEZAS[k][c[k][0]]?.soloNina)c[k][0]={abajo:'corto',zapatos:'zapatillas',pelo:'corto',arriba:'camiseta'}[k]||BASE[k]?.[0]||'nada';if(c.chico)c.vestido[0]='nada';if(!c.chico||!/mayor|abu/.test(c.edad))c.barba[0]='nada';delete c.dia}
+function azarCara(c){for(const r in RASGOS){const l=Object.keys(RASGOS[r][1]).filter(v=>v!=='arrugas');c[r]=r==='marca'&&Math.random()<.6?'nada':any(l)}if(c.edad==='abu')c.marca='arrugas';c.piel=any(SKIN);c.cara=[any(['pestanas','sencilla','risa','dientes','timida']),any(EYE)];if(c.chico&&c.cara[0]==='pestanas')c.cara[0]='sencilla';
+  peina(c)}
+function peina(c){const pelo=Object.entries(PELO).filter(([i,p])=>!p.oculta&&(!c.chico||!p.soloNina)&&!PRECIO.pelo?.[i]).map(([i])=>i),deChico=/^(corto|papa|raya|ladeado|muyCorto|rapado|despeinado)$/,l=pelo.filter(i=>deChico.test(i)===!!c.chico);c.pelo=[any(l.length?l:pelo),c.edad==='abu'?any(['#e9e4ea','#b9b3bd']):any(HAIR.filter(h=>h!==ARCO).slice(0,7))];c.flequillo=[any(Object.keys(FLEQUILLO).filter(i=>!PRECIO.flequillo?.[i])),'']}
+function nuevoP(){const c={cr:1,nom:'',edad:'nene',chico:Math.random()<.5?1:0,num:10,c2:'#ffffff'};for(const k in PIEZAS)c[k]=[...((START.p[c.chico?1:0])[k]||BASE[k])];azarCara(c);const libre=t=>Object.entries(PIEZAS[t]).filter(([i,p])=>!p.oculta&&!p.nada&&!PRECIO[t]?.[i]&&(!c.chico||!p.soloNina)&&!/pijama|conejitos|fut/.test(i)).map(([i])=>i);for(const t of['arriba','abajo','zapatos'])c[t]=[any(libre(t)),any(PAL.filter(x=>x!==ARCO))];c.extra=['nada','#f7c531'];
+  let i=s.p.findIndex((x,n)=>n>4&&x.fuera);if(i<0)i=s.p.length;s.p[i]=c;s.who=i+1;s.tab='quien';s.back=false;Casa.alta('p'+i);Son.toca('magia');draw(true);$('gente').scrollLeft=1e4;Juego.ev('crea')}
+$('panelV').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,c=cur(),k='p'+idx(),t=$('tabs').scrollLeft;let y;
+  if(d.nuevo)return nuevoP();
+  if(d.ras){const[r,v]=d.ras.split(':');c[r]=v;s.back=false;y=1}else if(d.normal){delete c.alt;delete c.anc;delete c.pie;y=1}
+  else if(d.chico){if(+d.chico!==+!!c.chico){c.chico=+d.chico;peina(c)}ajusta(c);if(c.chico&&c.cara[0]==='pestanas')c.cara[0]='sencilla';y=1}else if(d.edad){c.edad=d.edad;ajusta(c);if(d.edad==='abu'){c.marca='arrugas';c.pelo[1]='#e9e4ea'}else if(c.marca==='arrugas')c.marca='nada';y=1}else if(d.otra){azarCara(c);y=1}
+  else if(d.borra)return Juego.abre(`<h2>¿Borrar a ${c.nom||'este personaje'}?</h2><p>Desaparece de la casa y no se puede recuperar.</p><div class="bts"><button data-cierra>No, se queda</button><button class="g" id="borrasi">Sí, borrar</button></div>`),void($('borrasi').onclick=()=>{$('dlg').close();Casa.baja(k);s.p[idx()].fuera=1;s.who=0;s.tab='pelo';Son.toca('cierra');draw(true)});
+  if(!y)return;if(s.who>5)Casa.alta(k);draw(true);$('tabs').scrollLeft=t;Son.toca('viste');const q=Object.keys(d)[0];document.querySelector(`#opts [data-${q}="${d[q]}"]`)?.focus({preventScroll:true})});
+$('panelV').addEventListener('input',e=>{const r=e.target.dataset?.reg;if(r){cur()[r]=+e.target.value;$('doll').innerHTML=retrato();guardar();return}if(e.target.id==='nomP'){cur().nom=e.target.value.replace(/[^\p{L}\p{N} .'-]/gu,'').replace(/'/g,'’').trimStart().slice(0,14);guardar();Casa.alta('p'+idx())}});
 function guardar(){try{localStorage.setItem('vestidor',JSON.stringify(s))}catch{}}
 function ver(v){for(const i of['casa','vestidor','tienda'])$(i).hidden=v!==i;scrollTo(0,0);v==='casa'?Casa.mostrar():v==='vestidor'&&draw()}
 $('volver').onclick=()=>ver('casa');
@@ -291,13 +317,13 @@ function poner(k,i){
 function flip(f){const d=$('doll');d.classList.add('turn');setTimeout(()=>{f();draw(true);d.classList.remove('turn')},170)}
 const any=a=>a[Math.random()*a.length|0];
 $('turn').onclick=()=>flip(()=>{Son.toca('viste');if(s.who===2){s.perro.dir=s.perro.dir<0?1:-1;return}s.back=!s.back;if(s.back)Juego.ev('gira')});
-$('rnd').onclick=()=>flip(()=>{Son.toca('magia');delete cur().dia;for(const k in CAT){if(k==='cara'||k==='barba'||!PERRO[k]!==(s.who!==2))continue;const n=lista(k).filter(([i])=>Juego.tiene(k,i)),v=PZ(k).nada&&(k==='vestido'&&!chica()||Math.random()<(/sombra|labios|colorete|pintura/.test(k)?.85:.6));cur()[k]=[v?'nada':any(n)[0],any(CAT[k][1]||[''])]}Juego.ev('viste')});
+$('rnd').onclick=()=>flip(()=>{Son.toca('magia');delete cur().dia;for(const k in CAT){if(k==='cara'||k==='barba'||(k==='pelo'&&s.who>5)||!PERRO[k]!==(s.who!==2))continue;const n=lista(k).filter(([i])=>Juego.tiene(k,i)),v=PZ(k).nada&&(k==='vestido'&&!chica()||Math.random()<(/sombra|labios|colorete|pintura/.test(k)?.85:.6));cur()[k]=[v?'nada':any(n)[0],any(CAT[k][1]||[''])]}Juego.ev('viste')});
 document.addEventListener('click',e=>{
   const b=e.target.closest('#vestidor button');if(!b)return;const d=b.dataset,t=$('tabs').scrollLeft;
   if(d.item&&!Juego.tiene(d.cat,d.item)){const w=s.who;return Juego.compra(d.cat,d.item,()=>{s.who=w;poner(d.cat,d.item);draw(true);Juego.ev('viste')})}
   if(d.who)s.who=+d.who;else if(d.tab)s[s.who===2?'dtab':'tab']=d.tab;else if(d.item)poner(d.cat,d.item);
   else if(d.col)cur()[d.cat][1]=d.col;else if(d.piel)cur().piel=d.piel;else if(d.c2)cur().c2=d.c2;else if(d.num)cur().num=Math.max(0,Math.min(99,+cur().num+ +d.num));else return;
-  draw(!!d.item);$('tabs').scrollLeft=t;Son.toca(d.who?({2:'guau',3:'p2',4:'p3',5:'p0'}[d.who]||'p'+d.who):d.item||d.col||d.c2||d.piel?'viste':'tic');if(d.item||d.col||d.c2||d.num)Juego.ev('viste');
+  draw(!!d.item);$('tabs').scrollLeft=t;Son.toca(d.who?({2:'guau',3:'p2',4:'p3',5:'p0'}[d.who]||(+d.who>5?(hombre()?'p3':/mayor|abu/.test(cur().edad)?'p2':cur().chico?'p1':'p0'):'p'+d.who)):d.item||d.col||d.c2||d.piel?'viste':'tic');if(d.item||d.col||d.c2||d.num)Juego.ev('viste');
   const a=['who','tab','item','col','piel','c2','num'].find(k=>d[k]);document.querySelector(`[data-${a}="${d[a]}"]`+(d.cat?`[data-cat="${d.cat}"]`:''))?.focus({preventScroll:true});
 });
 $('opts').addEventListener('input',e=>{if(e.target.id!=='num')return;const v=e.target.value.replace(/\D/g,'').slice(0,2);e.target.value=v;if(v==='')return;cur().num=+v;$('doll').innerHTML=retrato();guardar();Juego.ev('viste')});

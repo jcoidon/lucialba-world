@@ -57,7 +57,9 @@ coletas:{n:'Coletas',t:c=>coleta(c),f:(c,p,q)=>conRaya(c,p,q)+goma('#f7c531'),b:
 
 /* ---------- cara ---------- */
 const estrella=(x,y,r,c)=>`<path transform="translate(${x} ${y}) scale(${r})" d="M0-1C.12-.25.25-.12 1 0 .25.12.12.25 0 1-.12.25-.25.12-1 0-.25-.12-.12-.25 0-1Z" fill="${c}"/>`;
-function ojo(x,c,pest){
+let rasgo={};
+function ojo(x,c,pest){if(rasgo.cr&&rasgo.chico)pest=0;return typeof OJOS==='undefined'?ojoBase(x,c,pest):cual('ojo',rasgo)[1](x,c,pest,x<448?1:-1)}
+function ojoBase(x,c,pest){
   const g='o'+(++uid),y=406,i=x<448?1:-1;
   return`<linearGradient id="${g}" x2="0" y2="1"><stop offset=".15" stop-color="${mix(c,'#260a12',.78)}"/><stop offset=".62" stop-color="${mix(c,'#260a12',.25)}"/><stop offset="1" stop-color="${mix(c,'#ffc9a0',.5)}"/></linearGradient>
   <g transform="translate(${x} ${y})"><path d="M${-46*i}-6C${-42*i}-44 ${-18*i}-54 ${4*i}-54C${34*i}-52 ${46*i}-26 ${46*i} 4C${44*i} 34 ${26*i} 48 ${2*i} 48C${-24*i} 48 ${-42*i} 28 ${-46*i}-6Z" fill="#fff"/>
@@ -68,8 +70,8 @@ function ojo(x,c,pest){
   ${pest?`<path d="M${-50*i}-10L${-68*i}-16L${-49*i}-22L${-62*i}-34L${-42*i}-36L${-50*i}-50L${-28*i}-48Z" fill="#2e1016" stroke="#2e1016" stroke-width="3" stroke-linejoin="round"/><path d="M${-38*i} 36L${-46*i} 42M${-28*i} 44L${-34*i} 51" stroke="#2e1016" stroke-width="4" stroke-linecap="round"/>`:''}</g>`}
 const rubor=(pk)=>{const g='b'+(++uid);return`<radialGradient id="${g}"><stop stop-color="#f4716f" stop-opacity="${pk}"/><stop offset="1" stop-color="#f4716f" stop-opacity="0"/></radialGradient>`+dos(`<ellipse cx="342" cy="490" rx="50" ry="38" fill="url(#${g})"/><ellipse cx="322" cy="470" rx="9" ry="5" fill="#fff" opacity=".6"/>`)};
 const base=(c,pelo,piel,pest)=>rubor(.62)+ojo(354,c,pest)+ojo(542,c,pest)
-  +dos(L('M318 352C334 338 362 336 384 346',osc(piel,.35),3,.7)+F('M302 326C326 292 366 288 402 300C404 306 402 312 398 314C366 304 332 306 302 326Z',mix(pelo,'#2e1016',.3)))
-  +L('M438 468C434 478 440 484 446 482',osc(piel,.5),4);
+  +dos(L('M318 352C334 338 362 336 384 346',osc(piel,.35),3,.7)+cual('ceja',rasgo)[1](mix(pelo,'#2e1016',.3)))
+  +cual('nariz',rasgo)[1](piel);
 const CARA={
 pestanas:{n:'Pestañas',f:(c,h,p)=>base(c,h,p,1)+F('M408 514C424 512 434 506 448 512C462 506 472 512 488 514C478 532 466 543 448 543C430 543 418 532 408 514Z','#ec7f8d')+L('M402 511C420 520 434 521 448 520C462 521 476 520 494 511',osc('#b0455a',.3),4)+L('M438 533H458','#ffc3c4',4,.9)},
 sencilla:{n:'Sencilla',f:(c,h,p)=>base(c,h,p,0)+L('M402 512C430 528 466 528 494 512',osc(p,.65),5)+F('M434 540C442 546 454 546 462 540C456 549 440 549 434 540Z',osc(p,.3),.6)},
@@ -78,7 +80,7 @@ pecas:{n:'Pecas',f:(c,h,p)=>base(c,h,p,0)+dos([[352,476],[372,486],[356,498],[38
 };
 
 /* ---------- cuerpo ---------- */
-const cabeza=sim([448,130],[[330,130,288,230,288,360],[284,506,344,602,448,602]]);
+let cabeza=sim([448,130],[[330,130,288,230,288,360],[284,506,344,602,448,602]]);
 const CUERPO={
   piernas:p=>dos(P('M382 880C378 950 394 980 391 1040H434C432 980 440 950 438 880Z',p,5,{l:tintaPiel(p)})+F('M424 900C428 960 420 1000 424 1036H432C430 980 438 950 436 900Z',osc(p,.18),.6)),
   brazos:p=>dos(P('M356 662C344 740 322 775 302 808C292 824 276 836 271 856C274 866 284 862 288 858C288 868 300 866 304 858C318 850 322 836 326 822C338 790 358 760 376 730V662Z',p,5,{l:tintaPiel(p)})+L('M288 858C292 848 298 842 304 838',osc(p,.5),3)),
