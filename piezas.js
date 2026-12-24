@@ -21,6 +21,11 @@ const P=(d,c,w=5,ex='')=>`<path d="${d}" fill="${c}" stroke="${ex.l||tinta(c)}" 
 const L=(d,c,w=4,o=1)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" opacity="${o}"/>`;
 const F=(d,c,o=1)=>`<path d="${d}" fill="${c}" opacity="${o}"/>`;
 const dos=g=>g+`<g transform="matrix(-1 0 0 1 ${M} 0)">${g}</g>`;
+// Los dos brazos (o las dos mangas). Bailando, cada uno va en su grupo para que bailes.js pueda girarlo desde el hombro.
+// De frente se guardan en `delante` y capas() los pinta al final, para que el pelo no tape las manos al subirlas.
+let bailando=false, delante=null;
+const luego=g=>delante?(delante.push(g),''):g;
+const brazos2=g=>bailando?luego(`<g class="bzI">${g}</g><g transform="matrix(-1 0 0 1 ${M} 0)"><g class="bzD">${g}</g></g>`):dos(g);
 const recorte=(d,g)=>{const i='r'+(++uid);return`<clipPath id="${i}"><path d="${d}"/></clipPath><g clip-path="url(#${i})">${g}</g>`};
 
 /* ---------- pelo ---------- */
@@ -83,21 +88,21 @@ pecas:{n:'Pecas',f:(c,h,p)=>base(c,h,p,0)+dos([[352,476],[372,486],[356,498],[38
 let cabeza=sim([448,130],[[330,130,288,230,288,360],[284,506,344,602,448,602]]);
 const CUERPO={
   piernas:p=>dos(P('M382 880C378 950 394 980 391 1040H434C432 980 440 950 438 880Z',p,5,{l:tintaPiel(p)})+F('M424 900C428 960 420 1000 424 1036H432C430 980 438 950 436 900Z',osc(p,.18),.6)),
-  brazos:p=>dos(P('M356 662C344 740 322 775 302 808C292 824 276 836 271 856C274 866 284 862 288 858C288 868 300 866 304 858C318 850 322 836 326 822C338 790 358 760 376 730V662Z',p,5,{l:tintaPiel(p)})+L('M288 858C292 848 298 842 304 838',osc(p,.5),3)),
+  brazos:p=>brazos2(P('M356 662C344 740 322 775 302 808C292 824 276 836 271 856C274 866 284 862 288 858C288 868 300 866 304 858C318 850 322 836 326 822C338 790 358 760 376 730V662Z',p,5,{l:tintaPiel(p)})+L('M288 858C292 848 298 842 304 838',osc(p,.5),3)),
   cuello:p=>P('M420 570V640C430 662 466 662 476 640V570Z',p,5,{l:tintaPiel(p)})+F('M422 596C440 618 460 618 474 596V612C458 632 438 632 422 612Z',osc(p,.25),.8),
   orejas:(p,b)=>dos(P('M310 398C272 372 234 386 235 428C236 466 264 498 310 484Z',p,5,{l:tintaPiel(p)})+(b?'':L('M276 412C254 398 244 424 258 442C264 450 262 462 272 466',osc(p,.4),4))),
   cabeza:p=>P(cabeza,p,5,{l:tintaPiel(p)})+recorte(cabeza,F('M270 420C290 560 380 590 448 590C516 590 606 560 626 420V640H270Z',osc(p,.12),.45)),
 };
 
 /* ---------- ropa ---------- */
-const mangas=g=>sinMangas?'':dos(g);
+const mangas=g=>sinMangas?'':brazos2(g);
 const torso=(b,h=826)=>sim([448,b?634:658],[[420,b?634:658,408,640,404,621],[394,621,386,624,376,630],[377,690,366,760,353,h-21],[380,h-4,414,h,448,h]]);
 const cuelloR=(b,c)=>L(b?'M405 624C416 640 480 640 491 624':'M405 624C412 664 484 664 491 624',tinta(c),16)+L(b?'M405 624C416 640 480 640 491 624':'M405 624C412 664 484 664 491 624','#fff',8);
 const rayas=(w='#fff')=>[694,740,786].map(y=>L(`M340 ${y-4}C400 ${y+4} 496 ${y+4} 556 ${y-4}`,w,20)).join('');
 const costura=(c,y=812)=>L(`M360 ${y-14}C400 ${y} 496 ${y} 536 ${y-14}`,osc(c,.4),3).replace('/>',' stroke-dasharray="9 8"/>');
 const arrugas=c=>F('M362 770C376 756 384 740 386 716C392 748 384 776 360 794Z',osc(c,.3),.35)+F('M534 770C520 756 512 740 510 716C504 748 512 776 536 794Z',osc(c,.3),.35)+L('M430 742C446 762 462 772 478 778',osc(c,.35),4,.4);
 const mCorta='M386 624C360 628 344 656 321 702C334 718 352 727 370 729L382 680Z';
-const cuerpoT=(c,b,dib,m)=>{const d=torso(b);return (sinMangas?'':dos(m))+P(d,c)+recorte(d,dib+arrugas(c))+costura(c)+P(d,'none',5,{l:tinta(c)})};
+const cuerpoT=(c,b,dib,m)=>{const d=torso(b);return (sinMangas?'':brazos2(m))+P(d,c)+recorte(d,dib+arrugas(c))+costura(c)+P(d,'none',5,{l:tinta(c)})};
 const manga=(d,c,g)=>P(d,c)+recorte(d,g)+P(d,'none',5,{l:tinta(c)});
 const ARRIBA={
 camiseta:{n:'Camiseta',v:(c,b)=>cuerpoT(c,b,rayas(),manga(mCorta,c,L('M336 654L386 684','#fff',18)+L('M322 690L372 718',osc(c,.35),3)))+cuelloR(b,c)},

@@ -20,14 +20,14 @@ perilla:{n:'Perilla',f:c=>F('M416 558C430 566 466 566 480 558C482 590 468 606 44
 bigote:{n:'Bigote',f:c=>P('M448 490C424 476 392 486 380 510C404 516 432 512 448 502C464 512 492 516 516 510C504 486 472 476 448 490Z',c,4)},
 };
 const PULSERA={nada:NADA,
-reloj:{n:'Reloj',f:c=>G('translate(585 806) rotate(28)',R(-19,-7,38,14,4,c,4)+C(2,0,13,'#fffdf6',4.5,tinta(c))+L('M2 0V-7M2 0H7','#43203a',2.5))},
-hilo:{n:'De colores',f:()=>dos(G('translate(311 806) rotate(-28)',[-15,-7.5,0,7.5,15].map((x,i)=>C(x,Math.abs(x)*-.1,5,['#e5396f','#f7c531','#4fae62','#3f9fe0','#8a5cc2'][i],2.5)).join('')))},
+reloj:{n:'Reloj',f:c=>luego(`<g class="bzR">${G('translate(585 806) rotate(28)',R(-19,-7,38,14,4,c,4)+C(2,0,13,'#fffdf6',4.5,tinta(c))+L('M2 0V-7M2 0H7','#43203a',2.5))}</g>`)},
+hilo:{n:'De colores',f:()=>brazos2(G('translate(311 806) rotate(-28)',[-15,-7.5,0,7.5,15].map((x,i)=>C(x,Math.abs(x)*-.1,5,['#e5396f','#f7c531','#4fae62','#3f9fe0','#8a5cc2'][i],2.5)).join('')))},
 };
 const mRem=c=>P('M388 622C352 622 340 680 320 722L314 752C328 768 348 772 364 768L380 700Z',c)+P('M317 736L310 762C328 780 350 784 366 778L370 752C350 758 332 750 317 736Z',cla(c,.25),4)+L('M362 684C358 704 350 716 342 726',osc(c,.35),3,.6);
 CHAQUETA.camisa={n:'Camisa abierta',v:(c,b)=>{
-  if(b)return dos(mRem(c))+(d=>P(d,c)+recorte(d,L('M340 672C400 684 496 684 556 672',osc(c,.35),4)+L('M448 680V840',osc(c,.3),4,.6)+arrugas(c))+P(d,'none',5,{l:tinta(c)}))(sim([448,626],[[424,626,408,624,398,614],[390,620,384,626,374,632],[376,690,362,770,346,828],[380,842,414,846,448,846]]));
+  if(b)return brazos2(mRem(c))+(d=>P(d,c)+recorte(d,L('M340 672C400 684 496 684 556 672',osc(c,.35),4)+L('M448 680V840',osc(c,.3),4,.6)+arrugas(c))+P(d,'none',5,{l:tinta(c)}))(sim([448,626],[[424,626,408,624,398,614],[390,620,384,626,374,632],[376,690,362,770,346,828],[380,842,414,846,448,846]]));
   const d='M400 616C390 622 384 626 374 632C376 690 362 770 346 830C366 842 392 846 412 846C416 780 424 720 422 660Z';
-  return dos(mRem(c)+P(d,c)+recorte(d,arrugas(c)+L('M404 670C406 730 402 790 396 850',osc(c,.35),3,.6))+P(d,'none',5,{l:tinta(c)})+P('M402 604L382 636L398 664L426 640Z',cla(c,.2),4))
+  return brazos2(mRem(c))+dos(P(d,c)+recorte(d,arrugas(c)+L('M404 670C406 730 402 790 396 850',osc(c,.35),3,.6))+P(d,'none',5,{l:tinta(c)})+P('M402 604L382 636L398 664L426 640Z',cla(c,.2),4))
    +[690,728,766,804].map(y=>C(410-(y-690)*.03,y,4.5,'#fff',2,tinta(c))).join('')+R(490,694,36,40,4,cla(c,.12),3)}};
 Object.assign(ARRIBA,{
 lisa:{n:'Lisa',v:(c,b)=>cuerpoT(c,b,'',manga(mCorta,c,L('M322 690L372 718',osc(c,.3),3)))+cuelloR(b,c)},
