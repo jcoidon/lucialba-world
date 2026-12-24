@@ -84,7 +84,7 @@ const VIDRIO=[771,798].map(x=>L(`M${x+2} 304V332`,'#5a5464',8)+L(`M${x+2} 305V33
 const dibuja=a=>`<svg viewBox="2 2 1232 644" role="group" aria-label="Pasillo: ${a.n}"><image href="super.jpg" width="1236" height="648" style="filter:hue-rotate(${a.h}deg)"/><text x="618" y="${a.n.length>9?128:131}" text-anchor="middle" font-size="${a.n.length>9?50:58}" font-weight="600" fill="#43203a">${a.n}</text>${HUECOS.map((h,i)=>{const k=a.p[i],[n,g]=PROD[k];return`<g data-k="${k}" role="button" tabindex="0" aria-label="${n}"><path d="${h.z}" fill="#0000"/>${h.u.map(([x,y,z])=>G(`translate(${x} ${y}) scale(${z})`,g)).join('')}${h.vidrio?VIDRIO:''}</g>`}).join('')}${HUECOS.map((h,i)=>`<g data-k="${a.p[i]}" aria-hidden="true">${etiqueta(PROD[a.p[i]][0],h.e)}</g>`).join('')}<g pointer-events="none">${ayuda().mu(0,650,632,.2)}</g></svg>`;
 /* ---------- la compra: 1 lista a la vista, 2 lista escondida, 3 además hay que contar ---------- */
 function juego(n,c,fin){
-  const RONDAS=2;let ronda=0,fallos=0,pa=0;c.classList.add('ancho');
+  const RONDAS=2;let ronda=0,fallos=0,pa=0;c.classList.add('ancho','compra');
   c.innerHTML=`<p class="mt" id="mt" role="status"></p><div class="lista" id="li"></div><div class="pasi"><div class="pasv" id="ps"></div><button class="fle iz" data-va="-1"></button><button class="fle de" data-va="1"></button></div><div class="cestaS" id="ce" aria-label="Cesta"></div>`;
   const $=i=>c.querySelector('#'+i),di=t=>$('mt').textContent=t,FL=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d<0?'M20 12H5M11 5l-7 7 7 7':'M4 12h15M13 5l7 7-7 7'}" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   // Se entra al pasillo por el lado de la flecha que se ha tocado
