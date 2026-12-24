@@ -3,7 +3,7 @@ const MAPA=[1344,756];
 // x,y,w,h: zona que se toca, en píxeles del mapa; r: sitio del rótulo; t: lo que se podrá hacer; abre: lo que pasa al tocarlo
 const LUGARES=[
 {id:'cole',n:'Colegio',x:35,y:92,w:490,h:246,r:[290,112],t:'Habrá juegos de letras, de números y de parejas de colores.'},
-{id:'super',n:'Supermercado',x:585,y:82,w:312,h:176,r:[768,100],abre(){Casa.juega(SUPER)}},
+{id:'super',n:'Supermercado',x:585,y:82,w:312,h:176,r:[768,100],abre(){Casa.juega(SUPERMERCADO)}},
 {id:'lago',n:'Lago',x:965,y:92,w:335,h:205,r:[1125,190],t:'Podréis dar de comer a los patos y buscar animales escondidos.'},
 {id:'parque',n:'Parque',x:338,y:236,w:384,h:256,r:[535,300],t:'Podréis recoger flores y jugar junto a la fuente.'},
 {id:'piscina',n:'Piscina municipal',x:768,y:270,w:372,h:186,r:[950,375],t:'Habrá que atrapar flotadores y estrellas.'},
