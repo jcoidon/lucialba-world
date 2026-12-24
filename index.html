@@ -136,6 +136,7 @@ h1{position:absolute;left:16px;top:12px;margin:0;font-size:24px;font-weight:600;
 .vm{position:absolute;left:12px;top:46px}
 #volver{position:absolute;right:12px;top:10px;background:#fff8ef;border-radius:22px;padding:0 16px;box-shadow:0 3px 0 #0002}
 .who{position:absolute;left:12px;bottom:14px;display:grid;gap:8px}
+@media(max-width:819px){.who{grid-template-rows:repeat(3,auto);grid-auto-flow:column;gap:6px}.who button{width:44px;height:44px}}
 .act button{background:#fff8ef;border-radius:22px;padding:0 16px;box-shadow:0 3px 0 #0002}
 .who button,.vans button{width:48px;height:48px;padding:0;border-radius:50%;overflow:hidden;background:#fff8ef;border:3px solid #fff;box-shadow:0 2px 0 #0002}.who svg,.vans svg{display:block;width:100%;height:100%;pointer-events:none}.vans{display:flex;justify-content:center;gap:8px;margin-top:8px}.vans [aria-pressed=false]{opacity:.35}.vans [aria-pressed=true]{border-color:var(--hot)}
 .who button[aria-pressed=true]{border-color:var(--hot);box-shadow:0 0 0 3px var(--hot)}#dlg h3{margin:16px 0 0}#dlg .vans svg{height:100%}
@@ -154,7 +155,7 @@ h1{position:absolute;left:16px;top:12px;margin:0;font-size:24px;font-weight:600;
 </svg>
 <div id="doll"></div>
 <h1>El vestidor</h1><span class="mon vm"></span><button id="volver">Volver a casa</button>
-<div class="who"><button data-who="0" aria-label="Niña"></button><button data-who="1" aria-label="Niño"></button><button data-who="3" aria-label="Mamá"></button><button data-who="4" aria-label="Papá"></button><button data-who="2" aria-label="Perro"></button></div>
+<div class="who"><button data-who="0" aria-label="Niña"></button><button data-who="5" aria-label="Hermana"></button><button data-who="1" aria-label="Niño"></button><button data-who="3" aria-label="Mamá"></button><button data-who="4" aria-label="Papá"></button><button data-who="2" aria-label="Perro"></button></div>
 <div class="act"><button id="rnd">Sorpresa</button><button id="turn" class="g">Girar</button></div>
 </section>
 <style>
@@ -174,25 +175,26 @@ h2{font-size:20px;font-weight:600;margin:20px 0 8px}#opts>h2:first-child{margin-
 </style>
 <section class="panel" aria-label="Armario"><div class="tabs" id="tabs"></div><div id="opts"></div></section>
 </main>
-<script src="piezas.js?v=202612240939"></script>
-<script src="armario.js?v=202612240939"></script>
-<script src="armario2.js?v=202612240939"></script>
-<script src="familia.js?v=202612240939"></script>
-<script src="ladridos.js?v=202612240939"></script>
-<script src="son.js?v=202612240939"></script>
-<script src="casa.js?v=202612240939"></script>
-<script src="perro.js?v=202612240939"></script>
-<script src="cocina.js?v=202612240939"></script>
-<script src="salon.js?v=202612240939"></script>
-<script src="ropero.js?v=202612240939"></script>
-<script src="juego.js?v=202612240939"></script>
-<script src="puertas.js?v=202612240939"></script>
-<script src="patio.js?v=202612240939"></script>
-<script src="tesoro.js?v=202612240939"></script>
-<script src="juegos.js?v=202612240939"></script>
-<script src="casa2.js?v=202612240939"></script>
-<script src="minijuegos.js?v=202612240939"></script>
-<script src="casa-ui.js?v=202612240939"></script>
+<script src="piezas.js?v=202612241008"></script>
+<script src="armario.js?v=202612241008"></script>
+<script src="armario2.js?v=202612241008"></script>
+<script src="familia.js?v=202612241008"></script>
+<script src="ladridos.js?v=202612241008"></script>
+<script src="son.js?v=202612241008"></script>
+<script src="casa.js?v=202612241008"></script>
+<script src="perro.js?v=202612241008"></script>
+<script src="cocina.js?v=202612241008"></script>
+<script src="salon.js?v=202612241008"></script>
+<script src="ropero.js?v=202612241008"></script>
+<script src="juego.js?v=202612241008"></script>
+<script src="puertas.js?v=202612241008"></script>
+<script src="patio.js?v=202612241008"></script>
+<script src="tesoro.js?v=202612241008"></script>
+<script src="juegos.js?v=202612241008"></script>
+<script src="casa2.js?v=202612241008"></script>
+<script src="minijuegos.js?v=202612241008"></script>
+<script src="voces.js?v=202612241008"></script>
+<script src="casa-ui.js?v=202612241008"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -214,18 +216,19 @@ const START={v:1,who:0,tab:'pelo',back:false,p:[
 {piel:'#fcdcc3',pelo:['larga','#8a5540'],cara:['pestanas','#c4515a'],arriba:['blusa','#f57fae'],abajo:['falda','#2a9a98'],zapatos:['merceditas','#8a5cc2'],extra:['estrellas','#f7c531']},
 {piel:'#fcdcc3',pelo:['corto','#8a5540'],cara:['sencilla','#96502f'],arriba:['camiseta','#45b0b8'],abajo:['corto','#3f5fae'],zapatos:['zapatillas','#8a5cc2'],extra:['nada','#f7c531']},
 {piel:'#fcdcc3',pelo:['mama','#8a5540'],flequillo:['lado',''],cara:['pestanas','#96502f'],arriba:['trenzado','#f2948f'],abajo:['vaqueroLargo','#3f77ae'],zapatos:['bailarinas','#d2b98f'],extra:['nada','#f7c531'],pendiente:['aro','#f7c531']},
-{piel:'#fcdcc3',pelo:['papa','#8a5540'],cara:['sencilla','#96502f'],barba:['corta','#8a5540'],arriba:['lisa','#f4efe8'],chaqueta:['camisa','#8fd0b8'],abajo:['largo','#d2b98f'],zapatos:['zapatillas','#a56a43'],extra:['nada','#f7c531'],pulsera:['reloj','#a56a43']}]};
+{piel:'#fcdcc3',pelo:['papa','#8a5540'],cara:['sencilla','#96502f'],barba:['corta','#8a5540'],arriba:['lisa','#f4efe8'],chaqueta:['camisa','#8fd0b8'],abajo:['largo','#d2b98f'],zapatos:['zapatillas','#a56a43'],extra:['nada','#f7c531'],pulsera:['reloj','#a56a43']},
+{piel:'#fcdcc3',pelo:['rizos','#4f3632'],cara:['pestanas','#c4515a'],arriba:['sudadera','#f7c531'],abajo:['falda','#8a5cc2'],zapatos:['zapatillas','#f57fae'],extra:['diadema','#2a9a98']}]};
 // Completa lo guardado con versiones anteriores para no perder los personajes.
 function ponerAlDia(d){
   if(!d||d.v!==1||!(d.p?.length>=2))return null;
-  for(const i of[2,3])d.p[i]??=structuredClone(START.p[i]);
+  for(const i of[2,3,4])d.p[i]??=structuredClone(START.p[i]);
   d.p.forEach((c,i)=>{
     if(c.extra?.[0]==='gafas'){c.gafas=['redondas',c.extra[1]];c.extra=['nada',c.extra[1]]}
     for(const k in PIEZAS)if(!Array.isArray(c[k])||!PIEZAS[k][c[k][0]])c[k]=[...(START.p[i][k]||BASE[k])];
     c.piel||='#fcdcc3';c.num??=10;c.c2||='#ffffff';
   });
   for(const i of[1,3]){const c=d.p[i];if(PIEZAS.abajo[c.abajo[0]].soloNina)c.abajo[0]='corto';if(PIEZAS.zapatos[c.zapatos[0]].soloNina)c.zapatos[0]='zapatillas';c.vestido[0]='nada'}
-  for(const i of[0,1,2])d.p[i].barba[0]='nada';
+  for(const i of[0,1,2,4])d.p[i].barba[0]='nada';
   d.perro={...structuredClone(PERRO0),...d.perro};for(const k in PERRO)if(!Array.isArray(d.perro[k])||!PERRO[k][d.perro[k][0]])d.perro[k]=[...PERRO0[k]];
   if(!DTABS.some(t=>t[0]===d.dtab))d.dtab='dpelo';
   if(!TABS.some(t=>t[0]===d.tab)||((d.who===1||d.who===4)&&d.tab==='vestido'))d.tab='pelo';
@@ -237,13 +240,14 @@ function start(d){
   s=ponerAlDia(d)||ponerAlDia(l)||ponerAlDia(structuredClone(START));
   Son.voz(()=>s.perro.voz);
   Juego.iniciar(s,{guardar,ver,cat:k=>nombre(k,CAT[k][0])});
+  Juego.regala('pelo','rizos');
   s.casa=Casa.iniciar(s.casa,{persona:i=>s.p[i],perro:()=>s.perro,cara:busto,guardar,abrir:i=>{s.who=i;s.back=false;ver('vestidor')}});ver('casa');guardar();
   // Portada: los niños y el perro tal como estén vestidos. Al tocar Jugar ya puede sonar la música
   const po=$('portada'),mu=(c,x)=>G(`translate(${x} 0) scale(.4) translate(-448 -1062)`,capas({...c,cara:['risa',c.cara[1]]},false));
-  po.querySelector('.grupo').innerHTML=mu(s.p[0],-190)+mu(s.p[1],20)+G('translate(225 6) scale(.95)',perroDir(s.perro));
+  po.querySelector('.grupo').innerHTML=mu(s.p[0],-225)+mu(s.p[1],145)+mu(s.p[4],-40)+G('translate(285 10) scale(.8)',perroDir(s.perro));
   $('jugar').onclick=()=>{Son.toca('reto');po.classList.add('va');setTimeout(()=>po.hidden=true,400)};
 }
-const cur=()=>s.who===2?s.perro:s.p[s.who>2?s.who-1:s.who], chica=()=>s.who===0||s.who===3;
+const cur=()=>s.who===2?s.perro:s.p[s.who>2?s.who-1:s.who], chica=()=>s.who===0||s.who===3||s.who===5;
 const busto=k=>k==='perro'?`<svg viewBox="-165 -245 206 206" aria-hidden="true">${perro({...s.perro,dir:1})}</svg>`:`<svg viewBox="190 90 516 516" aria-hidden="true">${capas(s.p[+k[1]],false).replace(/^<ellipse[^>]*>/,'')}</svg>`;
 const retrato=sway=>s.who===2?retratoPerro(s.perro,undefined,sway?'hop':''):personaje(cur(),s.back,sway);
 const mini=(k,i,c)=>PERRO[k]?miniPerro(k,i,c,s.perro):miniatura(k,i,c,cur());
@@ -285,7 +289,7 @@ document.addEventListener('click',e=>{
   if(d.item&&!Juego.tiene(d.cat,d.item)){const w=s.who;return Juego.compra(d.cat,d.item,()=>{s.who=w;poner(d.cat,d.item);draw(true);Juego.ev('viste')})}
   if(d.who)s.who=+d.who;else if(d.tab)s[s.who===2?'dtab':'tab']=d.tab;else if(d.item)poner(d.cat,d.item);
   else if(d.col)cur()[d.cat][1]=d.col;else if(d.piel)cur().piel=d.piel;else if(d.c2)cur().c2=d.c2;else if(d.num)cur().num=Math.max(0,Math.min(99,+cur().num+ +d.num));else return;
-  draw(!!d.item);$('tabs').scrollLeft=t;Son.toca(d.who?({2:'guau',3:'p2',4:'p3'}[d.who]||'p'+d.who):d.item||d.col||d.c2||d.piel?'viste':'tic');if(d.item||d.col||d.c2||d.num)Juego.ev('viste');
+  draw(!!d.item);$('tabs').scrollLeft=t;Son.toca(d.who?({2:'guau',3:'p2',4:'p3',5:'p0'}[d.who]||'p'+d.who):d.item||d.col||d.c2||d.piel?'viste':'tic');if(d.item||d.col||d.c2||d.num)Juego.ev('viste');
   const a=['who','tab','item','col','piel','c2','num'].find(k=>d[k]);document.querySelector(`[data-${a}="${d[a]}"]`+(d.cat?`[data-cat="${d.cat}"]`:''))?.focus({preventScroll:true});
 });
 $('opts').addEventListener('input',e=>{if(e.target.id!=='num')return;const v=e.target.value.replace(/\D/g,'').slice(0,2);e.target.value=v;if(v==='')return;cur().num=+v;$('doll').innerHTML=retrato();guardar();Juego.ev('viste')});

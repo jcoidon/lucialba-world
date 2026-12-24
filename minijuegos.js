@@ -29,7 +29,7 @@ function niveles(g){const m=hoy(),mx=m.niv[g.id]||1;marco(g.n,`<div class="mcar"
 function juega(g,n){marco(g.n,'',1);$('mc').onclick=null;g.f(n,$('mc'),e=>fin(g,n,e))}
 function fin(g,n,e){const m=hoy(),v=e?e*2+(n-1)*2:0,gana=Math.min(v,TOPE-m.n),sube=e>=2&&n<3&&(m.niv[g.id]||1)<=n;m.n+=gana;m.est[g.id+n]=Math.max(m.est[g.id+n]||0,e);if(sube)m.niv[g.id]=n+1;if(gana)Juego.suma(gana);A.guarda();Juego.ev('mini',g.id);
   marco(g.n,`<div class="mcar"><div class="mgr pop">${est3(e)}</div><h2>${['¡Casi, casi!','¡Bien!','¡Muy bien!','¡Perfecto!'][e]}</h2><p>${gana?`Has ganado <b>${gana}</b> ${MO}`:e?`Ya tienes las ${TOPE} monedas de hoy. Habrá más en ${falta()}.`:'Prueba otra vez, que ya le has cogido el truco.'}</p>${sube?`<p><b>¡Nivel ${['','medio','difícil'][n]} abierto!</b></p>`:''}<div class="bts"><button data-x="otros">Otro juego</button>${sube?'<button class="g" data-x="mas">Siguiente nivel</button>':'<button class="g" data-x="rep">Otra vez</button>'}</div></div>`,1);
-  if(e){Son.toca('reto');if(e===3)A.yuju()}else Son.toca('no');
+  if(e){Son.toca('reto');A.dice(e===3?uno(['yuju','logro']):'logro')}else{Son.toca('no');A.dice('casi')}
   $('mc').onclick=ev=>{const x=ev.target.closest('[data-x]')?.dataset.x;if(!x)return;Son.toca('tic');x==='otros'?menu():juega(g,x==='mas'?n+1:n)}}
 /* ---------- 1. parejas ---------- */
 function parejas(n,c,fin){const cols=[3,4,4][n-1],fil=[4,4,5][n-1],N=cols*fil/2,F=[...['oso','pelota','coche','pato','cohete','unicornio','conejo','dino'].filter(k=>JUGUETES[k]).map(k=>JUGUETES[k]),...['manzana','platano','leche','queso','zanahoria','tomate'].map(k=>COMIDA[k])];

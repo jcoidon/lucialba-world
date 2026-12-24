@@ -21,7 +21,7 @@ const Son=(()=>{
   function fiu(a=0,o={}){const{d=.95,f0=700,f1=2300,f2=620,p=.32,v=.3}=o,T=c.currentTime+a,x=c.createOscillator(),y=c.createOscillator(),yg=c.createGain(),g=c.createGain();x.type='sine';x.frequency.setValueAtTime(f0,T);x.frequency.exponentialRampToValueAtTime(f1,T+d*p);x.frequency.exponentialRampToValueAtTime(f2,T+d);y.frequency.value=7;yg.gain.value=22;y.connect(yg);yg.connect(x.frequency);
     g.gain.setValueAtTime(.0001,T);g.gain.exponentialRampToValueAtTime(v,T+.05);g.gain.setValueAtTime(v,T+d*.72);g.gain.exponentialRampToValueAtTime(.0001,T+d);x.connect(g);g.connect(sal);for(const o of[x,y]){o.start(T);o.stop(T+d+.03)}r(d,{v:.05,a,q:f1,h:f2})}
   // Grito de alegría: iu-juuuu, con la voz de cada uno
-  function yuju(k,a=0){const t={p0:1.12,p1:1,p2:.86,p3:.5}[k]||1,sil=(a,d,fs,f2s,v)=>{const T=c.currentTime+a,x=c.createOscillator(),y=c.createOscillator(),yg=c.createGain(),g=c.createGain(),A=c.createBiquadFilter(),B=c.createBiquadFilter(),bg=c.createGain();x.type='sawtooth';y.frequency.value=6;yg.gain.value=9*t;y.connect(yg);yg.connect(x.frequency);
+  function yuju(k,a=0){const t={p0:1.12,p1:1,p2:.86,p3:.5,p4:1.18}[k]||1,sil=(a,d,fs,f2s,v)=>{const T=c.currentTime+a,x=c.createOscillator(),y=c.createOscillator(),yg=c.createGain(),g=c.createGain(),A=c.createBiquadFilter(),B=c.createBiquadFilter(),bg=c.createGain();x.type='sawtooth';y.frequency.value=6;yg.gain.value=9*t;y.connect(yg);yg.connect(x.frequency);
       fs.forEach(([u,f],i)=>i?x.frequency.exponentialRampToValueAtTime(f*t,T+d*u):x.frequency.setValueAtTime(f*t,T));A.type='bandpass';A.frequency.value=520*Math.max(t,.75);A.Q.value=1.6;B.type='bandpass';B.Q.value=5;f2s.forEach(([u,f],i)=>i?B.frequency.exponentialRampToValueAtTime(f,T+d*u):B.frequency.setValueAtTime(f,T));bg.gain.value=.55;
       g.gain.setValueAtTime(.0001,T);g.gain.exponentialRampToValueAtTime(v,T+.04);g.gain.setValueAtTime(v,T+d*.65);g.gain.exponentialRampToValueAtTime(.0001,T+d);x.connect(A);x.connect(B);A.connect(g);B.connect(bg);bg.connect(g);g.connect(sal);for(const o of[x,y]){o.start(T);o.stop(T+d+.03)}};
     sil(a,.24,[[0,430],[1,560]],[[0,2500],[.7,1000]],.55);r(.1,{v:.09,a:a+.22,q:1300});sil(a+.28,.75,[[0,640],[.25,860],[1,520]],[[0,1050],[1,800]],.62)}
@@ -58,18 +58,26 @@ const Son=(()=>{
       const f=frase[paso%16];if(f&&(!noche||paso%2===0)){n(noche?f/2:f,cor*3,{v:.13,out:mus,a});if(!noche)n(f*4,.06,{v:.018,out:mus,a})}
       paso++;prox+=cor}}
   function nivel(){if(!c)return;mus.gain.cancelScheduledValues(c.currentTime);mus.gain.setTargetAtTime(pref.m?(noche?.16:.2):0,c.currentTime,.4);if(pref.m&&!timer)timer=setInterval(toca,180);if(!pref.m&&timer){clearInterval(timer);timer=null}}
-  const arranca=()=>{if((pref.m||pref.s)&&cta()){carga();nivel()}};
+  const arranca=()=>{if((pref.m||pref.s)&&cta()){carga();bajaVoz();nivel()}};
   for(const e of['pointerup','click','keydown'])document.addEventListener(e,arranca,true);
   document.addEventListener('visibilitychange',()=>{if(c)document.hidden?c.suspend():c.resume().catch(()=>{})});
   // Canto: la misma melodía con la voz de cada uno. Nota: teclas del piano. Voz: balbuceo si el aparato no tiene voz en español
-  const TONO={p0:1,p1:.8,p2:.75,p3:.42};
+  const TONO={p0:1,p1:.8,p2:.75,p3:.42,p4:1.06};
   function voz(f,d,a,v=.26){const T=c.currentTime+a,x=c.createOscillator(),y=c.createOscillator(),yg=c.createGain(),b=c.createBiquadFilter(),g=c.createGain();x.type='sawtooth';x.frequency.value=f;y.frequency.value=5.5;yg.gain.value=f*.012;y.connect(yg);yg.connect(x.frequency);b.type='bandpass';b.frequency.value=950;b.Q.value=1.1;g.gain.setValueAtTime(.0001,T);g.gain.exponentialRampToValueAtTime(v,T+.05);g.gain.setValueAtTime(v,T+d*.7);g.gain.exponentialRampToValueAtTime(.0001,T+d);x.connect(b);b.connect(g);g.connect(sal);for(const o of[x,y]){o.start(T);o.stop(T+d+.05)}}
   const canta=k=>{let a=0;for(const[f,d]of[[523,.3],[587,.3],[698,.45],[659,.3],[523,.3],[587,.6],[784,.3],[698,.3],[587,.45],[523,.7]]){voz(f*TONO[k],d,a);a+=d}};
   const nota=i=>{const f=[261.6,293.7,329.6,349.2,392,440,493.9,523.3][i];n(f,1.1,{t:'triangle',v:.4});n(f*2,.6,{v:.12})};
   function habla(k,t){const S_=window.speechSynthesis,vs=S_?.getVoices?.()||[],es=vs.filter(v=>/^es/i.test(v.lang));
-    if(es.length){try{S_.cancel();const u=new SpeechSynthesisUtterance(t.replace(/Gooo+l/,'gol'));u.lang='es-ES';u.voice=es.find(v=>/es[-_]ES/i.test(v.lang))||es[0];u.pitch={p0:1.7,p1:1.4,p2:1.1,p3:.6}[k];u.rate=1.05;u.volume=.9;S_.speak(u);return}catch{}}
+    if(es.length){try{S_.cancel();const u=new SpeechSynthesisUtterance(t.replace(/Gooo+l/,'gol'));u.lang='es-ES';u.voice=es.find(v=>/es[-_]ES/i.test(v.lang))||es[0];u.pitch={p0:1.7,p1:1.4,p2:1.1,p3:.6,p4:1.6}[k];u.rate=1.05;u.volume=.9;S_.speak(u);return}catch{}}
     for(let i=0;i<Math.min(9,t.length/2.4);i++)voz((330+Math.random()*160)*TONO[k]*1.2,.11,i*.125,.24)}
   window.speechSynthesis?.getVoices?.();
+  /* Voces grabadas: se bajan la primera vez que hay sonido; hasta entonces habla la voz del móvil */
+  const vb={};let dice=null;
+  function bajaVoz(){if(typeof VOZ_DE==='undefined')return;for(const p in VOZ_DE)if(!vb[p]){vb[p]=1;fetch(VOZ_DE[p]).then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(b=>new Promise((s,n)=>c.decodeAudioData(b,s,n))).then(b=>vb[p]=b).catch(()=>setTimeout(()=>{delete vb[p]},15e3))}}
+  const baja=(on)=>{mus.gain.cancelScheduledValues(c.currentTime);mus.gain.setTargetAtTime(!pref.m?0:on?.05:(noche?.16:.2),c.currentTime,.15)};
+  function calla(){if(dice){const d=dice;dice=null;try{d.g.gain.cancelScheduledValues(c.currentTime);d.g.gain.setTargetAtTime(0,c.currentTime,.03);d.x.stop(c.currentTime+.12)}catch{}baja(false)}}
+  // Dice la frase si la voz está lista. Devuelve lo que dura, o 0
+  function di(p,k,a=0){if(!pref.s||!cta())return 0;bajaVoz();const b=vb[p],q=typeof CORTE!=='undefined'&&CORTE[p]?.[k];if(!b?.duration||!q)return 0;calla();window.speechSynthesis?.cancel?.();
+    const x=c.createBufferSource(),g=c.createGain(),yo={x,g};x.buffer=b;g.gain.value=1.25;x.connect(g);g.connect(sal);x.start(c.currentTime+a,q[0],q[1]);dice=yo;setTimeout(()=>{if(dice===yo)baja(true)},a*1000);x.onended=()=>{if(dice===yo){dice=null;baja(false)}};return a+q[1]}
   const si=(f,...a)=>{if(pref.s&&cta())try{f(...a)}catch{}};
-  return{ladra:()=>si(()=>lad(0)),yuju:(k,a)=>si(yuju,k,a),voz(f){perroVoz=f},canta:k=>si(canta,k),nota:i=>si(nota,i),habla:(k,t)=>si(habla,k,t),toca(x){if(pref.s&&S[x]&&cta())try{S[x]()}catch{}},pref(p){pref=p;if(c||p.m)nivel()},noche(x){noche=x;nivel()},lista:Object.keys(S),ctx:()=>c};
+  return{ladra:()=>si(()=>lad(0)),yuju:(k,a)=>{if(!di(k,'yuju',a))si(yuju,k,a)},di,calla,lista_:p=>!!vb[p]?.duration,voz(f){perroVoz=f},canta:k=>{const d=di(k,'cancion');if(!d)si(canta,k);return d},nota:i=>si(nota,i),habla:(k,t)=>si(habla,k,t),toca(x){if(pref.s&&S[x]&&cta())try{S[x]()}catch{}},pref(p){pref=p;if(c||p.m)nivel()},noche(x){noche=x;nivel()},lista:Object.keys(S),ctx:()=>c};
 })();
