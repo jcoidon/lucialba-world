@@ -70,6 +70,9 @@ const Son=(()=>{
   function habla(k,t){const S_=window.speechSynthesis,vs=S_?.getVoices?.()||[],es=vs.filter(v=>/^es/i.test(v.lang));
     if(es.length){try{S_.cancel();const u=new SpeechSynthesisUtterance(t.replace(/Gooo+l/,'gol'));u.lang='es-ES';u.voice=es.find(v=>/es[-_]ES/i.test(v.lang))||es[0];u.pitch=PIT[k]??1.4;u.rate=1.05;u.volume=.9;S_.speak(u);return}catch{}}
     for(let i=0;i<Math.min(9,t.length/2.4);i++)voz((330+Math.random()*160)*TONO[k]*1.2,.11,i*.125,.24)}
+  // Una palabra o frase en inglés con la voz inglesa del aparato. Si no tiene, no suena nada y devuelve falso
+  function ingles(t){const S_=window.speechSynthesis,en=(S_?.getVoices?.()||[]).filter(v=>/^en/i.test(v.lang));if(!pref.s||!en.length)return false;
+    try{calla();S_.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=en.find(v=>/en[-_]GB/i.test(v.lang))||en[0];u.lang=u.voice.lang;u.rate=.85;u.pitch=1.2;S_.speak(u);return true}catch{return false}}
   window.speechSynthesis?.getVoices?.();
   /* Voces grabadas: se bajan la primera vez que hay sonido; hasta entonces habla la voz del móvil */
   const vb={};let dice=null;
@@ -80,5 +83,5 @@ const Son=(()=>{
   function di(p,k,a=0){if(!pref.s||!cta())return 0;bajaVoz();const b=vb[p],q=typeof CORTE!=='undefined'&&CORTE[p]?.[k];if(!b?.duration||!q)return 0;calla();window.speechSynthesis?.cancel?.();
     const x=c.createBufferSource(),g=c.createGain(),yo={x,g};x.buffer=b;g.gain.value=1.25;x.connect(g);g.connect(sal);x.start(c.currentTime+a,q[0],q[1]);dice=yo;setTimeout(()=>{if(dice===yo)baja(true)},a*1000);x.onended=()=>{if(dice===yo){dice=null;baja(false)}};return a+q[1]}
   const si=(f,...a)=>{if(pref.s&&cta())try{f(...a)}catch{}};
-  return{tono(k,t,p){TONO[k]=t;PIT[k]=p},ladra:()=>si(()=>lad(0)),yuju:(k,a)=>{if(!di(k,'yuju',a))si(yuju,k,a)},di,calla,lista_:p=>!!vb[p]?.duration,voz(f){perroVoz=f},canta:k=>{const d=di(k,'cancion');if(!d)si(canta,k);return d},nota:i=>si(nota,i),habla:(k,t)=>si(habla,k,t),toca(x){if(pref.s&&S[x]&&cta())try{S[x]()}catch{}},pref(p){pref=p;if(c||p.m)nivel()},noche(x){noche=x;nivel()},lista:Object.keys(S),ctx:()=>c};
+  return{tono(k,t,p){TONO[k]=t;PIT[k]=p},ladra:()=>si(()=>lad(0)),yuju:(k,a)=>{if(!di(k,'yuju',a))si(yuju,k,a)},di,calla,lista_:p=>!!vb[p]?.duration,voz(f){perroVoz=f},canta:k=>{const d=di(k,'cancion');if(!d)si(canta,k);return d},nota:i=>si(nota,i),habla:(k,t)=>si(habla,k,t),ingles,toca(x){if(pref.s&&S[x]&&cta())try{S[x]()}catch{}},pref(p){pref=p;if(c||p.m)nivel()},noche(x){noche=x;nivel()},lista:Object.keys(S),ctx:()=>c};
 })();
