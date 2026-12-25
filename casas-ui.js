@@ -21,13 +21,15 @@ function renombrar(id){const h=Viviendas.busca(s,id);if(!h)return;Son.toca('tic'
 /* ---------- estrenar y entrar ---------- */
 function estrenar(id){Son.toca('timbre');
   Juego.abre(`${Ciudad.foto(id,'<b class="vacia">Vacía</b>')}<h2>Esta casa está vacía</h2><p>Ponle un nombre y será vuestra.</p><form id="fnomC">${campo('')}<div class="ideas">${SOLARES[id].ideas.map(n=>`<button type="button" data-idea="${n}">${n}</button>`).join('')}</div><div class="bts"><button type="button" data-cierra>Ahora no</button><button class="g" autofocus>¡Estrenar!</button></div></form>`);
-  const pon=conNombre(v=>{if(!Viviendas.crea(s,id,v))return;cierra();Son.toca('reto');entra(id);Juego.ev('estrena')});
+  const pon=conNombre(v=>{if(!Viviendas.crea(s,id,v))return;cierra();Son.toca('reto');entra(id)});
   $('fnomC').querySelectorAll('[data-idea]').forEach(b=>b.onclick=()=>{Son.toca('tic');pon(b.dataset.idea)})}
 function entra(id){
   if(!Viviendas.busca(s,id))return estrenar(id);
+  const primera=!Viviendas.busca(s,id).estado;
   if(s.houseId!==id){s.houseId=id;const h=aqui();h.estado=Casa.cambia(h.estado,SOLARES[id].pared)}
   Ciudad.cierra();pinta();Casa.ir('salon','entrada');api.guardar();if(id===CASA0)Juego.ev('ciudad');
-  if(!aqui().characters.length)nuevo()}
+  if(!aqui().characters.length)nuevo();
+  if(primera)Juego.ev('estrena')}
 /* ---------- familia ---------- */
 function familia(){const l=aqui().characters;if(!l.length)return nuevo();Son.toca('tic');
   Juego.abre(`<h2>${aqui().name}</h2><p>${l.length===1?'Vive 1':`Viven ${l.length}`} en esta casa.</p><ul class="fam">${l.map(k=>`<li>${cara(k)}<span><b>${nombre(k)}</b>${papel(k)&&papel(k)!==nombre(k)?`<small>${papel(k)}</small>`:''}</span><button data-f="editar:${k}">Editar</button><button data-f="mudar:${k}">Mudar</button>${FIJOS[k]?'':`<button data-f="borrar:${k}" aria-label="Borrar a ${nombre(k)}">Borrar</button>`}</li>`).join('')}</ul><div class="bts"><button data-cierra>Cerrar</button><button class="g" data-f="nuevo">Añadir familiar</button></div>`)}

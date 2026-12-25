@@ -20,7 +20,7 @@ const LUGARES=[
 Object.assign(MUEBLES,{
 cartelCiu:{hab:'entrada',n:'Cartel de la ciudad',c:'#ffe27a',x:1245,y:800,s:'suelo',w:110,f:c=>R(-9,-190,18,190,4,osc(MAD,.1))+P('M-92-196H70L104-162L70-128H-92Z',c)+`<text x="-6" y="-152" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="600" font-size="31" fill="#43203a">Ciudad</text>`+flor(-14,-14,1.4,'#f58aa5')+flor(12,-8,1.2,'#fff')},
 });
-RETOS.splice(3,0,{id:'ciudad',t:'Sal a la ciudad y vuelve a la casa de Lucialba',m:10,ev:'ciudad',ok:()=>1},{id:'estrena',t:'Estrena una casa vacía de la ciudad y ponle nombre',m:25,ev:'estrena',ok:()=>1},{id:'familiar',t:'Crea a alguien para una de tus casas',m:15,ev:'crea',ok:()=>1});
+RETOS.splice(3,0,{id:'ciudad',t:'Sal a la ciudad y vuelve a la casa de Lucialba',m:10,ev:'ciudad',ok:()=>1},{id:'estrena',t:'Estrena una de las casas de la ciudad',m:25,ev:'estrena',ok:()=>1},{id:'familiar',t:'Crea a alguien para una de tus casas',m:15,ev:'crea',ok:()=>1});
 {
 const $=i=>document.getElementById(i),pc=(v,t)=>(v/t*100).toFixed(3)+'%';
 const CANDADO='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 11V8a4.5 4.5 0 0 1 9 0v3" fill="none" stroke="#43203a" stroke-width="2.6"/><rect x="4.5" y="10.5" width="15" height="11" rx="3.5" fill="#f7c531" stroke="#43203a" stroke-width="2"/><path d="M12 18.600C9.4 16.9 8.9 15.7 9.4 14.700C10 13.6 11.5 13.9 12 14.900C12.5 13.9 14 13.6 14.6 14.700C15.1 15.7 14.6 16.9 12 18.600Z" fill="#e5396f"/></svg>';
