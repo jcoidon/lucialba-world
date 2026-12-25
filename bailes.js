@@ -19,7 +19,7 @@ const Baile=(()=>{
   // Prepara el dibujo: b lleva la espalda si el baile da vueltas
   const monta=(d,b,espalda)=>`<g class="bzC"><g class="bzF">${d}</g>${espalda?`<g class="bzE" display="none">${espalda}</g>`:''}</g>`;
   function coloca(g,b,ms){
-    const u=Math.max(0,Math.min(1,ms/DURA)),e=Math.min(1,u/.07,(1-u)/.07),B=BAILES[b.b],q=B.f(ms/GOLPE),n=quieto(),v=k=>n?0:(q[k]||0)*e,c=b.bebe?[392,856]:[372,662],
+    const u=Math.max(0,Math.min(1,ms/DURA)),e=Math.min(1,u/.07,(1-u)/.07),B=BAILES[b.b],q=B.f(ms/GOLPE),n=quieto(),v=k=>n?0:(q[k]||0)*e,c=b.bebe?[412,596]:[372,662],
      // Las vueltas salen y acaban despacio, siempre mirando al frente
      w=B.vueltas&&!n?Math.cos(2*Math.PI*B.vueltas*u*u*(3-2*u)):1,ancho=b.perro?Math.sign(w||1)*Math.max(.06,Math.abs(w)):Math.max(.06,Math.abs(w));
     g.querySelector('.bzC')?.setAttribute('transform',`translate(${v('x').toFixed(1)} ${v('y').toFixed(1)}) rotate(${v('r').toFixed(2)}) skewX(${v('k').toFixed(2)}) scale(${ancho.toFixed(3)} ${(1-(1-(n?1:q.a??1))*e).toFixed(3)})`);
