@@ -12,7 +12,7 @@ function cosasBebe(){if(!H.bebe){H.m.cuna.g=H.m.trona.g=1;return}if(H.bebe===1){
   if(H.q.bibe.g){const t=H.m.mesa,a=t.t||1;H.q.bibe=t.g?{x:800,y:930,h:'cocina'}:{x:t.x+70*a,y:t.y-196*a,en:'mesa',h:'cocina'}}if(H.q.sona.g)H.q.sona={x:1890,y:955,h:'padres'}}
 const cont=()=>{for(const k in DEF)H.q[k]??=mayor(k)?(([x,y])=>({x,y,h:H.h||'dorm'}))(HABS[H.h||'dorm'].pos[k]):{...DEF[k]};for(const k in MUEBLES)H.m[k]??={x:MUEBLES[k].x,y:MUEBLES[k].y,c:MUEBLES[k].c,...(MUEBLES[k].precio?{g:1}:{})}};
 // Habitación en la que estamos y qué hay en ella
-const hab=()=>H.h||'dorm', mio=k=>(MUEBLES[k].hab||'dorm')===hab(), aqui=q=>(H.q[q].h||'dorm')===hab(), piel=()=>hab()==='dorm'?H:((H.hs??={})[hab()]??={pared:HABS[hab()].pared,suelo:HABS[hab()].suelo});
+const hab=()=>H.h||'dorm', mio=k=>(MUEBLES[k].hab||'dorm')===hab(), aqui=q=>!!H.q[q]&&(H.q[q].h||'dorm')===hab(), piel=()=>hab()==='dorm'?H:((H.hs??={})[hab()]??={pared:HABS[hab()].pared,suelo:HABS[hab()].suelo});
 // Estado de un rato, que no se guarda: puerta abierta, fuego, agua...
 const EST={}, techo=()=>Object.keys(MUEBLES).find(k=>mio(k)&&MUEBLES[k].s==='techo');
 const lados=()=>HABS[hab()].x||[0,1600];
@@ -282,7 +282,7 @@ const COCINA={
 function meter(k){(H.olla??=[]).push(/^mz/.test(k)?'manzana':k);H.q[k].g=1;H.q[k].en=null;Son.toca('plop');
   if(H.olla.length<2){pinta();globo(H.m.fogones.x,H.m.fogones.y-400,'¡Y otro más!');return guarda()}
   EST.fuego=1;Son.toca('hierve');pinta();guarda();setTimeout(servir,2700)}
-function servir(){delete EST.fuego;const[a,b]=H.olla,p=guiso(a,b);H.olla=[];vuelve(a);vuelve(b);
+function servir(){delete EST.fuego;if(!(H.olla?.length>1))return;const[a,b]=H.olla,p=guiso(a,b);H.olla=[];vuelve(a);vuelve(b);
   const t=H.m.mesa,s=tam('mesa');H.q[p]=t.g?{x:H.m.fogones.x,y:880,h:'cocina'}:{x:t.x+(Math.random()*200-100)*s,y:t.y-196*s,en:'mesa',h:'cocina'};
   const nueva=!(H.recetas??=[]).includes(p);if(nueva)H.recetas.push(p);
   if(hab()==='cocina'&&!arr){pinta();salto(`[data-q=${p}] .cu`);globo(H.q[p].x,430,NJ[p])}
@@ -295,7 +295,7 @@ function ir(h,de,q){const pt=de&&Object.keys(MUEBLES).find(k=>(MUEBLES[k].hab||'
   if(q){const o=H.q[q];H.q[q]={x:lim(px+v*(esPersona(q)||q==='perro'?165:150),A+110,B-110),y:q==='perro'?975:esPersona(q)?905:890,h,...(o.r?{r:o.r}:{})}}
   menu=null;for(const e in EST)if(/^arm|^ab_/.test(e))delete EST[e];for(const e of['abierta','baila','canta','pta','mece','galopa','baul','rueda','brasa','chapuzon','desliza','bici','ropa','buzon'])delete EST[e];H.h=h;sel=null;if(!de)Son.toca('puerta');pinta();
   const gente=[...PERS,'perro'].filter(aqui),uno=gente[0];centra(pt?px+v*170:uno?H.q[uno].x:800);asoma();if(q){salto(`[data-q=${q}] .cu`,'aterriza');ev('pasa',q+'>'+h)}ev('ir',h);if(de)ev('puerta',h);
-  if(!gente.length&&!H.sabe){Juego.aviso('Aquí no hay nadie. Trae a alguien arrastrándolo hasta una puerta.');H.vacio=(H.vacio||0)+1;if(H.vacio>3)H.sabe=1}guarda()}
+  if(!gente.length&&!H.sabe&&vest.viven().length){Juego.aviso('Aquí no hay nadie. Trae a alguien arrastrándolo hasta una puerta.');H.vacio=(H.vacio||0)+1;if(H.vacio>3)H.sabe=1}guarda()}
 // Puerta que hay debajo del dedo mientras se arrastra algo
 const puertaEn=p=>Object.keys(MUEBLES).find(k=>MUEBLES[k].pta&&mio(k)&&!H.m[k].g&&Math.abs(p.x-H.m[k].x)<84*tam(k)&&p.y>H.m[k].y-400*tam(k)&&p.y<H.m[k].y+6);
 function pasa(pu){const a=arr;if(!a)return;clearTimeout(a.pt);cancelAnimationFrame(a.raf);arr=null;const de=hab();Son.toca('puerta');ir(MUEBLES[pu].pta,de,a.k)}
@@ -438,11 +438,26 @@ const ayudaMini={guarda,vuelve(){pinta()},perro:()=>perroDir(vest.perro()),datos
   // Uno de la familia (0 a 4; sin número, cualquiera con voz) dice en voz alta una de las frases. No repite la frase anterior. Devuelve [lo que dice, cuánto esperar]. Sin grabación habla la voz del aparato
   anima(i,ks){const l=(i==null?[0,1,3,4]:[i]).flatMap(j=>{const k='p'+j,v=CORTE[k];return ks.map(f=>A_SU_MODO[k]?.[f]||f).filter(f=>v?v[f]:f!=='orgullo').map(f=>[k,f])}),
     nuevas=l.filter(x=>x[1]!==this.ult),[k,f]=any(nuevas.length?nuevas:l),t=texto(k,f),d=Son.di(k,f,.3);this.ult=f;if(!d)Son.habla(k,t);return[t,Math.max(1500,(d||1.8)*1000+250)]}};
+// Los de siempre tienen sitio en todas las casas; donde no viven están FUERA, un cuarto que no existe
+const DE_SIEMPRE=['p0','p1','p2','p3','p4','perro'], FUERA='fuera';
+// Alguien llega a esta casa, creado o de mudanza
+function llega(k,x){if(!DE_SIEMPRE.includes(k))return alta(k,x);if(k!=='perro'){if(!PERS.includes(k))PERS.push(k);NOMP[k]=dat(k).nom||NOM0[k]}if(!H.q[k]||H.q[k].h===FUERA)H.q[k]={x:x??800,y:k==='perro'?975:930,h:hab()}}
+const NOM0={...NOMP};
+function carga(h,pared){
+  const nueva=!(h?.v===1&&h.m&&h.q),viven=vest.viven();H=nueva?casaNueva():h;
+  if(nueva&&pared){H.h='salon';H.pared=pared;H.hs={salon:{pared,suelo:HABS.salon.suelo}}}
+  Object.defineProperty(H,'mini',{configurable:true,enumerable:false,get:vest.mini,set:vest.ponMini}); // los minijuegos son los mismos en todas las casas y no se guardan aquí
+  PERS.splice(0,PERS.length,...DE_SIEMPRE.filter(k=>k!=='perro'&&viven.includes(k)));PERSONAS.splice(0,PERSONAS.length,...DE_SIEMPRE.slice(0,5));
+  cont();if(!HABS[H.h])H.h='dorm';for(const k of DE_SIEMPRE)if(!viven.includes(k))H.q[k]={x:0,y:0,h:FUERA};for(const k in H.q)if(/^p\d+$/.test(k)&&!viven.includes(k)&&!DE_SIEMPRE.includes(k))delete H.q[k];
+  cosasBebe();viven.forEach((k,i)=>llega(k,800+[0,-190,190,-360,360][i%5]+(i/5|0)*60));
+  H.luz.techoCocina??=true;H.luz.techoSalon??=true;H.luz.techoDesvan??=true;H.luz.farol??=true;H.luz.farolPatio??=true;H.luz.lucesDes??=true;if(H.hs?.desvan?.pared==='#f4dfc0')H.hs.desvan.pared='#ecdcf0';if(!H.cofreJ){H.cofreJ=1;Object.assign(H.m.cofre,{x:1735,y:850});delete H.m.cofre.g}H.luz.nubeJue??=true;H.luz.techoPad??=true;H.luz.farolEnt??=true;escondeLlave();H.luz.arbol??=true;if(H.olla?.length>1){H.olla.forEach(vuelve);H.olla=[]}setTimeout(()=>Son.noche(H.noche));pinta();return H}
 window.Casa={
   juega:g=>Mini.abre(H,ayudaMini,g),
-  iniciar(h,v){vest=v;setTimeout(()=>Son.noche(H.noche));H=h?.v===1&&h.m&&h.q?h:casaNueva();cont();if(!HABS[H.h])H.h='dorm';cosasBebe();vest.creados().forEach(k=>alta(k));H.luz.techoCocina??=true;H.luz.techoSalon??=true;H.luz.techoDesvan??=true;H.luz.farol??=true;H.luz.farolPatio??=true;H.luz.lucesDes??=true;if(H.hs?.desvan?.pared==='#f4dfc0')H.hs.desvan.pared='#ecdcf0';if(!H.cofreJ){H.cofreJ=1;Object.assign(H.m.cofre,{x:1735,y:850});delete H.m.cofre.g}H.luz.nubeJue??=true;H.luz.techoPad??=true;H.luz.farolEnt??=true;escondeLlave();H.luz.arbol??=true;if(H.olla?.length>1){H.olla.forEach(vuelve);H.olla=[]}pinta();return H},
-  alta(k){const nuevo=!H.q[k];alta(k,nuevo?lim((visto().reduce((a,b)=>a+b)/2||800),lados()[0]+200,lados()[1]-200)+[0,-190,190,-360,360][(+k.slice(1))%5]:undefined);guarda()},
-  baja(k){for(const q of PERS)if(H.q[q].br===k){delete H.q[q].br;H.q[q].y=950}for(const l of[PERS,PERSONAS]){const i=l.indexOf(k);if(i>=0)l.splice(i,1)}delete H.q[k];if(menu===k)menu=null;ultimo=0;guarda()},
+  iniciar(h,v,c){vest=v;return carga(h,c)},
+  // Pasa a otra casa: se deja lo que se estaba haciendo y se carga su estado (o uno nuevo, desde la plantilla)
+  cambia(h,c){Son.calla();arr=null;menu=null;sel=null;modo='jugar';cual_=false;ultimo=0;for(const q in llora)clearInterval(llora[q]);for(const e in EST)delete EST[e];for(const q in BIEN)delete BIEN[q];return carga(h,c)},
+  alta(k){const nuevo=!H.q[k]||H.q[k].h===FUERA;llega(k,nuevo?lim((visto().reduce((a,b)=>a+b)/2||800),lados()[0]+200,lados()[1]-200)+([0,-190,190,-360,360][+k.slice(1)%5]||0):undefined);guarda()},
+  baja(k){delete EST.llora?.[k];for(const q of PERS)if(H.q[q].br===k){delete H.q[q].br;H.q[q].y=950}for(const l of DE_SIEMPRE.includes(k)?[PERS]:[PERS,PERSONAS]){const i=l.indexOf(k);if(i>=0)l.splice(i,1)}if(DE_SIEMPRE.includes(k))H.q[k]={x:0,y:0,h:FUERA};else delete H.q[k];if(menu===k)menu=null;ultimo=0;guarda()},
   ir,noche:()=>!!H.noche,
   mostrar(){pinta();asoma();if(!centrado&&rol.clientWidth){centrado=true;centra(800)}},
 };
