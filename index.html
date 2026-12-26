@@ -311,46 +311,46 @@ h2{font-size:20px;font-weight:600;margin:20px 0 8px}#opts>h2:first-child{margin-
 </style>
 <section class="panel" id="panelV" aria-label="Armario"><div class="who" id="gente"></div><div class="tabs" id="tabs"></div><div id="opts"></div></section>
 </main>
-<script src="piezas.js?v=202612261600"></script>
-<script src="armario.js?v=202612261600"></script>
-<script src="armario2.js?v=202612261600"></script>
-<script src="familia.js?v=202612261600"></script>
-<script src="ladridos.js?v=202612261600"></script>
-<script src="rasgos.js?v=202612261600"></script>
-<script src="son.js?v=202612261600"></script>
-<script src="casa.js?v=202612261600"></script>
-<script src="perro.js?v=202612261600"></script>
-<script src="cocina.js?v=202612261600"></script>
-<script src="salon.js?v=202612261600"></script>
-<script src="ropero.js?v=202612261600"></script>
-<script src="juego.js?v=202612261600"></script>
-<script src="puertas.js?v=202612261600"></script>
-<script src="patio.js?v=202612261600"></script>
-<script src="tesoro.js?v=202612261600"></script>
-<script src="juegos.js?v=202612261600"></script>
-<script src="casa2.js?v=202612261600"></script>
-<script src="minijuegos.js?v=202612261600"></script>
-<script src="minijuegos2.js?v=202612261600"></script>
-<script src="voces.js?v=202612261600"></script>
-<script src="bebe-datos.js?v=202612261600"></script>
-<script src="bebe.js?v=202612261600"></script>
-<script src="bailes.js?v=202612261600"></script>
-<script src="super.js?v=202612261600"></script>
-<script src="cajas.js?v=202612261600"></script>
-<script src="panaderia.js?v=202612261600"></script>
-<script src="colegio-dibujos.js?v=202612261600"></script>
-<script src="colegio-datos.js?v=202612261600"></script>
-<script src="colegio-motores.js?v=202612261600"></script>
-<script src="colegio-juegos.js?v=202612261600"></script>
-<script src="colegio.js?v=202612261600"></script>
-<script src="gimnasio.js?v=202612261600"></script>
-<script src="farmacia.js?v=202612261600"></script>
-<script src="lago-dibujos.js?v=202612261600"></script>
-<script src="lago.js?v=202612261600"></script>
-<script src="casas.js?v=202612261600"></script>
-<script src="ciudad.js?v=202612261600"></script>
-<script src="casa-ui.js?v=202612261600"></script>
-<script src="casas-ui.js?v=202612261600"></script>
+<script src="piezas.js?v=202612262045"></script>
+<script src="armario.js?v=202612262045"></script>
+<script src="armario2.js?v=202612262045"></script>
+<script src="familia.js?v=202612262045"></script>
+<script src="ladridos.js?v=202612262045"></script>
+<script src="rasgos.js?v=202612262045"></script>
+<script src="son.js?v=202612262045"></script>
+<script src="casa.js?v=202612262045"></script>
+<script src="perro.js?v=202612262045"></script>
+<script src="cocina.js?v=202612262045"></script>
+<script src="salon.js?v=202612262045"></script>
+<script src="ropero.js?v=202612262045"></script>
+<script src="juego.js?v=202612262045"></script>
+<script src="puertas.js?v=202612262045"></script>
+<script src="patio.js?v=202612262045"></script>
+<script src="tesoro.js?v=202612262045"></script>
+<script src="juegos.js?v=202612262045"></script>
+<script src="casa2.js?v=202612262045"></script>
+<script src="minijuegos.js?v=202612262045"></script>
+<script src="minijuegos2.js?v=202612262045"></script>
+<script src="voces.js?v=202612262045"></script>
+<script src="bebe-datos.js?v=202612262045"></script>
+<script src="bebe.js?v=202612262045"></script>
+<script src="bailes.js?v=202612262045"></script>
+<script src="super.js?v=202612262045"></script>
+<script src="cajas.js?v=202612262045"></script>
+<script src="panaderia.js?v=202612262045"></script>
+<script src="colegio-dibujos.js?v=202612262045"></script>
+<script src="colegio-datos.js?v=202612262045"></script>
+<script src="colegio-motores.js?v=202612262045"></script>
+<script src="colegio-juegos.js?v=202612262045"></script>
+<script src="colegio.js?v=202612262045"></script>
+<script src="gimnasio.js?v=202612262045"></script>
+<script src="farmacia.js?v=202612262045"></script>
+<script src="lago-dibujos.js?v=202612262045"></script>
+<script src="lago.js?v=202612262045"></script>
+<script src="casas.js?v=202612262045"></script>
+<script src="ciudad.js?v=202612262045"></script>
+<script src="casa-ui.js?v=202612262045"></script>
+<script src="casas-ui.js?v=202612262045"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -380,19 +380,20 @@ function ponerAlDia(d){
   // La hermana salió primero morena: si no la han peinado aún, pasa a su aspecto definitivo
   if(d.p[4]?.pelo?.[0]==='rizos'&&d.p[4].pelo[1]==='#4f3632'){d.p[4].pelo=[...START.p[4].pelo];if(d.p[4].cara[1]==='#c4515a')d.p[4].cara=[d.p[4].cara[0],'#38a0ff'];if(d.p[4].arriba+''==='sudadera,#f7c531')d.p[4].arriba=['sudadera','#ff8f8f'];if(d.p[4].abajo+''==='falda,#8a5cc2')d.p[4].abajo=['falda','#3f6fc4']}
   for(const i of[2,3,4])d.p[i]??=structuredClone(START.p[i]);
-  d.p.forEach((c,i)=>{
+  const completa=(c,i)=>{
     c.nom=Viviendas.limpia(c.nom,14);if(i>4){c.cr=1;if(!EDADES[c.edad])c.edad='nene';if(c.edad==='bebe')ponBB(c);if(!ROLES[c.rol]?.edades.includes(c.edad))c.rol=''}
     for(const r in RASGOS)if(c[r]&&!RASGOS[r][1][c[r]])delete c[r];
     if(c.extra?.[0]==='gafas'){c.gafas=['redondas',c.extra[1]];c.extra=['nada',c.extra[1]]}
     for(const k in PIEZAS)if(!Array.isArray(c[k])||!PIEZAS[k][c[k][0]])c[k]=[...((START.p[i]||START.p[c.chico?1:0])[k]||BASE[k])];
     c.piel||='#fcdcc3';c.num??=10;c.c2||='#ffffff';
-  });
+  };
+  d.p.forEach(completa);const antes=d.p.length;
   for(const i of[1,3]){const c=d.p[i];if(PIEZAS.abajo[c.abajo[0]].soloNina)c.abajo[0]='corto';if(PIEZAS.zapatos[c.zapatos[0]].soloNina)c.zapatos[0]='zapatillas';c.vestido[0]='nada'}
   for(const i of[0,1,2,4])d.p[i].barba[0]='nada';
   d.perro={...structuredClone(PERRO0),...d.perro};for(const k in PERRO)if(!Array.isArray(d.perro[k])||!PERRO[k][d.perro[k][0]])d.perro[k]=[...PERRO0[k]];
   if(!DTABS.some(t=>t[0]===d.dtab))d.dtab='dpelo';
   if(!TABS.some(t=>t[0]===d.tab)||((d.who===1||d.who===4)&&d.tab==='vestido')||(d.who>5&&(!d.p[d.who-1]||d.p[d.who-1].fuera)&&!(d.who=0)))d.tab='pelo';
-  Viviendas.prepara(d);
+  Viviendas.prepara(d);d.p.forEach((c,i)=>i>=antes&&completa(c,i)); // las familias de VECINAS llegan aquí
   return d;
 }
 let s;
