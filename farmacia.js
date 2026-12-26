@@ -168,6 +168,6 @@ const VASO=P('M-22-62H22L16 0H-16Z','#eaf7fd')+F('M-18-44H18L14-4H-14Z','#7cc8ee
 function agua(c){const v=c.querySelector('#vaso');if(!v||v.innerHTML)return;Son.toca('agua');v.innerHTML=G('translate(356 452) scale(.55)',VASO);
   espera(()=>{const[t]=anima(0,['fresca','yuju']);v.innerHTML=G('translate(596 560) scale(.55)',VASO)+R(440,360,196,44,18,'#fff',3.5,'#43203a')+`<text x="538" y="388" text-anchor="middle" font-size="19" font-weight="600" fill="#43203a">¡Qué fresquita!</text>`},1500);espera(()=>v.innerHTML='',4300)}
 function alAbrir(c){SUPERMERCADO.alAbrir(c);const z=c.querySelector('[data-agua]');z.onclick=()=>agua(c);z.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();agua(c)}}}
-return{n:'Farmacia',juegos,hub,alAbrir,ZONAS,BONO};
+return{ut:{tanda,pag,reloj,conReloj,para,TARDE},n:'Farmacia',juegos,hub,alAbrir,ZONAS,BONO};
 })();
 RETOS.splice(16,0,{id:'farmacia',t:'En la ciudad: juega a una misión de la farmacia',m:15,ev:'far',ok:()=>1},{id:'farcuatro',t:'Prueba las cuatro misiones de la farmacia',m:25,ev:'far',dist:4,n:4});
