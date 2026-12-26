@@ -36,7 +36,9 @@ const NIV_ANI=[
 [{n:5,otros:0,asoma:.8,z:.96},{n:5,otros:2,asoma:.76,z:.93,pistas:1},{n:5,otros:5,asoma:.72,z:.9,pistas:1}],
 [{pide:[3,2,2],pares:3,asoma:.74,z:.92,s:70},{pide:[3,3,2],pares:4,asoma:.71,z:.9,s:65},{pide:[3,3,2],pares:4,asoma:.69,z:.88,s:65,cuenta:1}],
 ];
-const escondido=([x,Y,s,,tapa],k,i,N)=>{const z=max(s,tapa?.5:.4)*N.z,cu='lk'+(++uid),hueco=Array.isArray(tapa),libre=!tapa||tapa==='lila',baja=libre?0:tapa==='agua'?8:hueco?(1-N.asoma)*30:(1-N.asoma)*78,vuela=!tapa&&'fp'.includes(ANI[k][2]);
+// Los más bajitos se ponen un poco más arriba para que la mata no los tape del todo
+const BAJITO={tortuga:26,patito:10,pollo:10,rana:10,sapo:10};
+const escondido=([x,Y,s,,tapa],k,i,N)=>{const z=max(s,tapa?.5:.4)*N.z,cu='lk'+(++uid),hueco=Array.isArray(tapa),libre=!tapa||tapa==='lila',baja=libre?0:tapa==='agua'?8:hueco?(1-N.asoma)*30:(1-N.asoma)*78-(BAJITO[k]||0),vuela=!tapa&&'fp'.includes(ANI[k][2]);
   const g=ANI[k][1],mov=`<g class="bicho${vuela?' vuelab':''}" style="animation-delay:-${(i*.7%3).toFixed(1)}s">${g}</g>`;
   const dentro=hueco?E(0,-tapa[1]/z*.82,tapa[0]/z,tapa[1]/z,'#5b3a28',3)+`<clipPath id="${cu}"><ellipse cx="0" cy="${-tapa[1]/z*.82}" rx="${tapa[0]/z-2}" ry="${tapa[1]/z-2}"/></clipPath><g clip-path="url(#${cu})">${G(`translate(0 ${baja}) scale(${min(1,tapa[0]/z/34).toFixed(2)})`,mov)}</g>`
    :libre?(tapa?G('scale(.95)',LILA):'')+G(`translate(0 ${tapa?-1:0})`,mov):`<clipPath id="${cu}"><rect x="-80" y="-130" width="160" height="${130+3}"/></clipPath><g clip-path="url(#${cu})">${G(`translate(0 ${baja})`,mov)}</g>`+TAPA[tapa];
@@ -253,6 +255,6 @@ const ROT={ani:[136,300],pes:[448,540],bar:[690,430],pic:[170,532]};
 function hub(){return`${edades()}<div class="hubS"><div class="pasv"><svg viewBox="0 0 1232 644" role="group" aria-label="El lago"><image href="lago.jpg" width="1232" height="644"/><text x="616" y="131" text-anchor="middle" font-size="52" font-weight="600" fill="#43203a">El lago</text><g pointer-events="none">${ayuda().mu(0,1040,626,.2)+ayuda().mu(1,1130,632,.2)}</g>
 ${Object.values(ZONAS).map(o=>`<rect data-g="lag_${o.juego}" class="rothub" x="${o.x}" y="${o.y}" width="${o.w}" height="${o.h}" fill="#0000"/>`).join('')}${juegos.map(g=>{const[a,b]=ROT[g.id.slice(4)],W=g.n.length*10.5+28;return`<g data-g="${g.id}" class="rothub">${R(a-W/2,b-18,W,36,18,'#e5396f',3,'#fff')}<text x="${a}" y="${b+7}" text-anchor="middle" font-size="19" font-weight="600" fill="#fff">${g.n}</text></g>`}).join('')}</svg></div></div>
 <div class="hubB hubG">${juegos.map(g=>`<button data-g="${g.id}" style="background:${g.c}">${pon('',g.ico,g.vb)}<b>${g.n}</b></button>`).join('')}</div>`}
-return{n:'El lago',juegos,hub,alAbrir:SUPERMERCADO.alAbrir,ZONAS,BONO,NIVELES:{lag_ani:NIV_ANI,lag_pes:NIV_PES,lag_bar:NIV_BAR,lag_pic:NIV_PIC}};
+return{escondido,n:'El lago',juegos,hub,alAbrir:SUPERMERCADO.alAbrir,ZONAS,BONO,NIVELES:{lag_ani:NIV_ANI,lag_pes:NIV_PES,lag_bar:NIV_BAR,lag_pic:NIV_PIC}};
 })();
 RETOS.splice(18,0,{id:'lago',t:'En la ciudad: juega a una misión del lago',m:15,ev:'lag',ok:()=>1},{id:'lagocuatro',t:'Prueba las cuatro misiones del lago',m:25,ev:'lag',dist:4,n:4});
