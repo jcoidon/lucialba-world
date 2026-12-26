@@ -14,11 +14,17 @@ amarilla:{n:'Casa amarilla',pared:'#fbd9bd',ideas:['Villa Sol','Casa de las Amig
 verde:{n:'Casa verde',pared:'#cfeae6',ideas:['Villa Menta','Casa de los Primos']},
 roja:{n:'Casa roja',pared:'#fbd3de',ideas:['Villa Arcoíris','Casa de los Vecinos']},
 };
-// Casas de amigas que ya vienen con nombre en todos los móviles, sin nadie dentro. busca: si alguna casa ya se llama así,
-// no se repite; sitios: se queda con el primero que esté vacío, para no quitarle la casa a nadie
+// Casas de amigas que ya vienen con nombre en todos los móviles. busca: si alguna casa ya se llama así, no se repite;
+// sitios: se queda con el primero que esté vacío, para no quitarle la casa a nadie; familia: quien vive ya dentro (si no
+// se pone, sale sin nadie). De cada uno solo hace falta lo que lo distingue: lo demás lo completa ponerAlDia()
 const VECINAS=[
 {n:'Casa de Candela',busca:'candela',sitios:['amarilla','verde','morada','roja']},
 {n:'Casa de Sofía',busca:'sofi',sitios:['roja','morada','verde','amarilla']},
+{n:'Casa de Marta',busca:'marta',sitios:['verde','morada','amarilla','roja'],familia:[
+  {nom:'Marta',rol:'hija',edad:'nene',chico:0,piel:'#ffe9da',pelo:['ondas','#f5d272'],flequillo:['recto',''],cara:['risa','#3a7fc4'],gafas:['redondas','#e5396f'],arriba:['camiseta','#8a5cc2'],abajo:['falda','#3f77ae'],zapatos:['zapatillas','#f57fae'],extra:['nada','#f7c531']},
+  {nom:'',rol:'madre',edad:'mayor',chico:0,piel:'#ffe9da',pelo:['larga','#e8b95a'],flequillo:['lado',''],cara:['pestanas','#3f8f5a'],arriba:['blusa','#45b0b8'],abajo:['vaqueroLargo','#3f5fae'],zapatos:['bailarinas','#f4efe8'],extra:['nada','#f7c531'],pendiente:['bolita','#f7c531']},
+  {nom:'',rol:'madre',edad:'mayor',chico:1,piel:'#fcdcc3',forma:'cuadrada',pelo:['raya','#4a2c26'],cara:['sencilla','#4a2f28'],barba:['corta','#4a2c26'],arriba:['lisa','#3f9fe0'],abajo:['largo','#3b3546'],zapatos:['zapatillas','#f4efe8'],extra:['nada','#f7c531'],pulsera:['reloj','#3b3546']},
+]},
 ];
 // Papel en la familia: nombre en chica y en chico, y edades que le van (la primera es con la que se crea)
 const ROLES={
@@ -44,11 +50,14 @@ const Viviendas={
   // Pone a alguien a vivir en una casa; si vivía en otra, se muda
   asigna(s,k,id){const h=Viviendas.busca(s,id);if(!h||!h.characters.includes(k)&&h.characters.length>=TOPE_FAMILIA)return false;if(!h.characters.includes(k)){Viviendas.quita(s,k);h.characters.push(k)}return true},
   quita(s,k){for(const h of s.houses)h.characters=h.characters.filter(q=>q!==k)},
-  // Pone su nombre a las casas de las amigas que falten. No toca ninguna casa que ya esté estrenada
+  // Pone su nombre a las casas de las amigas que falten, con su familia. No toca ninguna casa que ya esté estrenada, salvo
+  // para meter a la familia si ya se llamaba así y no vivía nadie
   vecinas(s){
     const llano=t=>t.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase(),dadas=Array.isArray(s.vecinas)?s.vecinas:[];
     for(const v of VECINAS){if(dadas.includes(v.busca))continue;
-      if(!s.houses.some(h=>llano(h.name).includes(v.busca))){const id=v.sitios.find(i=>!Viviendas.busca(s,i));if(id)Viviendas.crea(s,id,v.n)}
+      let h=s.houses.find(h=>llano(h.name).includes(v.busca));
+      if(!h){const id=v.sitios.find(i=>!Viviendas.busca(s,i));if(id)h=Viviendas.crea(s,id,v.n)}
+      if(h&&!h.characters.length)for(const c of v.familia||[])h.characters.push('p'+(s.p.push(structuredClone(c))-1));
       dadas.push(v.busca)}
     s.vecinas=dadas},
   // Revisa lo guardado. Las partidas de antes tenían una sola casa en s.casa: pasa a ser la primera, tal como estaba
@@ -61,7 +70,7 @@ const Viviendas={
     Viviendas.vecinas(s);
     // Nadie se queda sin casa
     const todos=[...FAMILIA0,...s.p.map((_,i)=>'p'+i).filter(k=>!FAMILIA0.includes(k)&&vale(k))];
-    Viviendas.busca(s,CASA0).characters.push(...todos.filter(k=>!vistos.has(k)));
+    Viviendas.busca(s,CASA0).characters.push(...todos.filter(k=>!Viviendas.de(s,k)));
     if(!Viviendas.actual(s))s.houseId=CASA0;
     // s.casa es siempre el estado de la casa en la que se está; no se guarda dos veces
     Object.defineProperty(s,'casa',{configurable:true,get:()=>Viviendas.actual(s).estado});
