@@ -434,7 +434,7 @@ $('modo').onclick=()=>{const[a,b]=visto();modo=modo==='jugar'?'decorar':'jugar';
 $('irvest').onclick=()=>vest.abrir(ultimo);
 rol.addEventListener('keydown',e=>{const d={ArrowLeft:-120,ArrowRight:120}[e.key];if(d){rol.scrollLeft+=d;e.preventDefault()}});
 let centrado=false;
-const ayudaMini={guarda,vuelve(){pinta()},perro:()=>perroDir(vest.perro()),datosPerro:()=>vest.perro(),mu:(i,x,y,k)=>G(`translate(${x} ${y}) scale(${k}) translate(-448 -1062)`,capas({...vest.persona(i),cara:['risa',vest.persona(i).cara[1]]},false)),dice:f=>{const q=any(CON_VOZ);if(!Son.di(q,A_SU_MODO[q]?.[f]||f,.35)&&f==='yuju')Son.yuju(q,.4)},
+const ayudaMini={guarda,vuelve(){pinta()},perro:()=>perroDir(vest.perro()),datosPerro:()=>vest.perro(),mu:(i,x,y,k,ex)=>G(`translate(${x} ${y}) scale(${k}) translate(-448 -1062)`,capas({...vest.persona(i),cara:[ex?.gesto||'risa',vest.persona(i).cara[1]],...ex},false)),dice:f=>{const q=any(CON_VOZ);if(!Son.di(q,A_SU_MODO[q]?.[f]||f,.35)&&f==='yuju')Son.yuju(q,.4)},
   // Uno de la familia (0 a 4; sin número, cualquiera con voz) dice en voz alta una de las frases. No repite la frase anterior. Devuelve [lo que dice, cuánto esperar]. Sin grabación habla la voz del aparato
   anima(i,ks){const l=(i==null?[0,1,3,4]:[i]).flatMap(j=>{const k='p'+j,v=CORTE[k];return ks.map(f=>A_SU_MODO[k]?.[f]||f).filter(f=>v?v[f]:f!=='orgullo').map(f=>[k,f])}),
     nuevas=l.filter(x=>x[1]!==this.ult),[k,f]=any(nuevas.length?nuevas:l),t=texto(k,f),d=Son.di(k,f,.3);this.ult=f;if(!d)Son.habla(k,t);return[t,Math.max(1500,(d||1.8)*1000+250)]}};
