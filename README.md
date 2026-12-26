@@ -15,3 +15,7 @@ Todas las casas usan las mismas habitaciones y muebles (`HABS`, `MUEBLES` y `cas
 ## Juegos por edades
 
 Un minijuego con `edades:1` (ver `farmacia.js`) lleva selector de edad: Pequeños (5 a 7), Medio (8 y 9) y Reto (10 a 12). Dentro de cada edad hay tres niveles, que suben solos al acertar tres retos seguidos sin fallar, aunque sean de partidas distintas. El juego recibe `(edad, caja, fin, reto)`: lee la dificultad en `reto.nivel` y, al terminar cada reto, llama a `reto.acaba(sinFallos)`. `t` es una lista con la explicación de cada edad. Todo está en `minijuegos.js`.
+
+## El lago
+
+`lago.js` lleva las cuatro misiones y sus niveles (`NIV_…`), y `lago-dibujos.js`, los animales, los peces y lo demás. Las escenas de cerca (`lago-arbol`, `lago-orilla`, `lago-puente`, `lago-muelle` y `lago-barca`) son trozos ampliados de `lago.jpg`; en las dos últimas se han borrado las barcas para poder moverlas. Para esconder animales en otro sitio basta con añadir una línea a `ESCENAS`.

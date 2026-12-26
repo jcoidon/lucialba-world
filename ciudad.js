@@ -4,7 +4,7 @@ const MAPA=[1344,756];
 const LUGARES=[
 {id:'cole',n:'Colegio',x:35,y:92,w:490,h:246,r:[290,112],abre(){Casa.juega(COLEGIO)}},
 {id:'super',n:'Supermercado',x:585,y:82,w:312,h:176,r:[768,100],abre(){Casa.juega(SUPERMERCADO)}},
-{id:'lago',n:'Lago',x:965,y:92,w:335,h:205,r:[1125,190],t:'Podréis dar de comer a los patos y buscar animales escondidos.'},
+{id:'lago',n:'Lago',x:965,y:92,w:335,h:205,r:[1125,190],abre(){Casa.juega(LAGO)}},
 {id:'parque',n:'Parque',x:338,y:236,w:384,h:256,r:[535,300],t:'Podréis recoger flores y jugar junto a la fuente.'},
 {id:'piscina',n:'Piscina municipal',x:768,y:270,w:372,h:186,r:[950,375],t:'Habrá que atrapar flotadores y estrellas.'},
 {id:'panaderia',n:'Panadería',x:636,y:396,w:236,h:166,r:[712,452],abre(){Casa.juega(PANADERIA)}},
