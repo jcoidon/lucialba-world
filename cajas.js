@@ -2,10 +2,10 @@
 const SUPERMERCADO=(()=>{
 const{espera,pon,uno,az,ayuda}=Mini.ut,VB='-54 -90 108 96',al=(a,b)=>a+(Math.random()*(b-a+1)|0);
 const eu=v=>(v%1?v.toFixed(2).replace('.',','):v)+' €', dib=k=>pon('',PROD[k][1],VB);
-const NOTA={5:'#b9cfc4',10:'#f0a59a',20:'#9cc4ee'};
+const NOTA={5:'#b9cfc4',10:'#f0a59a',20:'#9cc4ee',50:'#f3b66d'};
 const din=v=>v>=5?`<svg viewBox="-46 -28 92 56" class="bil" aria-hidden="true">${R(-43,-25,86,50,6,NOTA[v],4)+C(0,0,18,'#fff',3)}<text y="7" text-anchor="middle" font-size="20" font-weight="600" fill="#43203a">${v}</text><text x="-32" y="-10" text-anchor="middle" font-size="12" font-weight="600" fill="#43203a">€</text></svg>`
- :`<svg viewBox="-32 -32 64 64" aria-hidden="true">${C(0,0,v<1?25:28,v===1?'#f7d25c':v===2?'#d9dce4':'#f2c14e',4)+(v>=1?C(0,0,18,v===1?'#e3e6ec':'#f7d25c',0):'')}<text y="7" text-anchor="middle" font-size="${v<1?15:19}" font-weight="600" fill="#43203a">${v<1?'50 c':v+' €'}</text></svg>`;
-const nomDin=v=>v>=5?`Billete de ${v} euros`:v<1?'Moneda de 50 céntimos':`Moneda de ${v} euro${v>1?'s':''}`;
+ :`<svg viewBox="-32 -32 64 64" aria-hidden="true">${C(0,0,v<1?25:28,v===1?'#f7d25c':v===2?'#d9dce4':'#f2c14e',4)+(v>=1?C(0,0,18,v===1?'#e3e6ec':'#f7d25c',0):'')}<text y="7" text-anchor="middle" font-size="${v<1?15:19}" font-weight="600" fill="#43203a">${v<1?Math.round(v*100)+' c':v+' €'}</text></svg>`;
+const nomDin=v=>v>=5?`Billete de ${v} euros`:v<1?`Moneda de ${Math.round(v*100)} céntimos`:`Moneda de ${v} euro${v>1?'s':''}`;
 const marcoC=(c,arriba,abajo,sitio='')=>{c.classList.add('ancho');c.innerHTML=`<div class="tpv ${sitio}"><p class="cartel" id="mt" role="status"></p><div class="cj"><div class="cjA">${arriba}</div><div class="cjB" id="cb">${abajo}</div></div></div>`;const $=i=>c.querySelector('#'+i);return{$,di:t=>$('mt').innerHTML=t}};
 const no=el=>{Son.toca('no');if(!el)return;el.classList.remove('uy');el.getBoundingClientRect();el.classList.add('uy')};
 // Arrastrar [data-d] hasta [data-z]. Un toque sin arrastrar vale igual: va a la zona `facil`, o a la primera
