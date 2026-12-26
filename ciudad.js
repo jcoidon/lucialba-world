@@ -10,7 +10,7 @@ const LUGARES=[
 {id:'panaderia',n:'Panadería',x:636,y:396,w:236,h:166,r:[712,452],abre(){Casa.juega(PANADERIA)}},
 {id:'gimnasio',n:'Gimnasio',x:1058,y:405,w:282,h:200,r:[1180,440],abre(){Casa.juega(GIMNASIO)}},
 {id:'cafeteria',n:'Cafetería',x:780,y:496,w:226,h:166,r:[905,532],t:'Prepararéis batidos tocando los ingredientes en orden.'},
-{id:'farmacia',n:'Farmacia',x:984,y:540,w:152,h:146,r:[1062,580],t:'Cuidaréis a un peluche malito y prepararéis el botiquín.'},
+{id:'farmacia',n:'Farmacia',x:984,y:540,w:152,h:146,r:[1062,580],abre(){Casa.juega(FARMACIA)}},
 {id:'morada',n:'Casa del tejado morado',x:0,y:280,w:150,h:142,r:[84,284],casa:1},
 {id:'amarilla',n:'Casa amarilla',x:180,y:358,w:180,h:158,r:[262,366],casa:1},
 {id:'verde',n:'Casa verde',x:0,y:420,w:180,h:176,r:[104,440],casa:1},
