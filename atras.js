@@ -12,7 +12,7 @@ function vuelve(){
   if(ve('portada')&&!$('portada').classList.contains('va'))return;
   const d=document.querySelector('dialog[open]');
   if(d)return d.close();
-  if(ve('mini'))return $('matras')?.click();
+  if(ve('mini'))return PARQUE.atras()||$('matras')?.click(); // en el parque, primero a la zona de la que se venía
   if(ve('ciudad'))return $('catras').click();
   if(ve('tienda'))return $('tvolver').click();
   if(ve('vestidor'))return $('volver').click();
