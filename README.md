@@ -29,3 +29,7 @@ Un minijuego con `edades:1` (ver `farmacia.js`) lleva selector de edad: Pequeño
 ## El lago
 
 `lago.js` lleva las cuatro misiones y sus niveles (`NIV_…`), y `lago-dibujos.js`, los animales, los peces y lo demás. Las escenas de cerca (`lago-arbol`, `lago-orilla`, `lago-puente`, `lago-muelle` y `lago-barca`) son trozos ampliados de `lago.jpg`; en las dos últimas se han borrado las barcas para poder moverlas. Para esconder animales en otro sitio basta con añadir una línea a `ESCENAS`.
+
+## El parque
+
+`parque.js` une cuatro zonas (columpios, deportes, monopatín y lago) con carteles de madera. En `ZONAS` están los enlaces (`leftTarget`, `rightTarget`), el sitio de cada cartel y lo que se toca. `parque-juegos.js` lleva los minijuegos y sus niveles (`NIV_…`), y `parque-dibujos.js`, los dibujos. El lago sigue en `lago.js`: el parque le pone la escena y los carteles. Cada zona tiene un reto del día que da `PREMIO` monedas más, dentro del tope diario. El botón Atrás vuelve primero a la zona de la que se venía (`PARQUE.atras()`).
