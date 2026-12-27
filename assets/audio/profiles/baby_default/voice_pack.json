@@ -23,7 +23,7 @@
    "sfxHint": "babble",
    "file": "baby_babble_1.mp3",
    "cooldownMs": 2500,
-   "ms": 853
+   "ms": 902
   },
   {
    "id": "baby_cheer",
@@ -33,7 +33,7 @@
    "sfxHint": "giggle",
    "file": "baby_cheer.mp3",
    "cooldownMs": 2000,
-   "ms": 649
+   "ms": 910
   },
   {
    "id": "baby_win",
@@ -43,7 +43,7 @@
    "sfxHint": "clap_happy",
    "file": "baby_win.mp3",
    "cooldownMs": 2500,
-   "ms": 1069
+   "ms": 426
   },
   {
    "id": "baby_yummy",
@@ -53,7 +53,7 @@
    "sfxHint": "yum",
    "file": "baby_yummy.mp3",
    "cooldownMs": 2500,
-   "ms": 650
+   "ms": 765
   },
   {
    "id": "baby_hungry",
@@ -63,7 +63,7 @@
    "sfxHint": "soft_whine",
    "file": "baby_hungry.mp3",
    "cooldownMs": 4000,
-   "ms": 1509
+   "ms": 1036
   },
   {
    "id": "baby_sleepy",
@@ -73,7 +73,7 @@
    "sfxHint": "yawn",
    "file": "baby_sleepy.mp3",
    "cooldownMs": 4000,
-   "ms": 1009
+   "ms": 1362
   },
   {
    "id": "baby_goodnight",
@@ -83,7 +83,7 @@
    "sfxHint": "hum_lullaby",
    "file": "baby_goodnight.mp3",
    "cooldownMs": 5000,
-   "ms": 1869
+   "ms": 831
   },
   {
    "id": "baby_laugh",
@@ -93,7 +93,7 @@
    "sfxHint": "giggle",
    "file": "baby_laugh.mp3",
    "cooldownMs": 2500,
-   "ms": 819
+   "ms": 935
   }
  ]
 }

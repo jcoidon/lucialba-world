@@ -38,4 +38,6 @@ Para cambiar un sonido, se pone otro mp3 con el mismo nombre y se corrige `ms`. 
 
 ## De dónde salen
 
-Las frases de niños, adultos y bebé están hechas con Piper y la voz «sharvard» (es_ES), entrenada con el Sharvard Corpus de la Universidad de Edimburgo, con licencia [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Se han cambiado el tono y el tamaño de la voz para cada personaje. Los ladridos salen de las grabaciones CC0 de `ladridos.js`. Los jadeos, quejidos y palmas están hechos con código. La melodía de la canción es la tradicional «Twinkle, Twinkle, Little Star».
+**Son voces artificiales**, menos las que se dicen abajo: las frases de niños, adultos y bebé están hechas por ordenador con [Supertonic 3](https://huggingface.co/Supertone/supertonic-3) (modelo con licencia OpenRAIL-M). No son la voz de ninguna persona de la familia.
+
+Grabadas por la familia (de `voces.js`): la canción de la niña, el niño y el hombre, y las risas del niño y el hombre. Los ladridos salen de las grabaciones CC0 de `ladridos.js`. Los jadeos y quejidos del perro y la caja de música de la mujer están hechos con código. La melodía de la canción es la tradicional «Twinkle, Twinkle, Little Star».

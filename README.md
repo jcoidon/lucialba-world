@@ -4,7 +4,7 @@ Un juego de casa de muñecas para el navegador.
 
 Los ladridos son grabaciones de dominio público (CC0) de freesound.org: Jace, fabiopx y UnderlinedDesigns.
 
-Las voces genéricas están hechas a partir del Sharvard Corpus (CC BY 3.0); más en `assets/audio/README.md`.
+Las voces genéricas son artificiales, hechas por ordenador con Supertonic 3; más en `assets/audio/README.md`.
 
 ## Voces
 

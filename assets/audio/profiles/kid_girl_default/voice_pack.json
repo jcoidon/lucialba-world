@@ -22,7 +22,7 @@
    "text": "¡Hola! ¿Jugamos juntas?",
    "file": "girl_greet_play.mp3",
    "cooldownMs": 2500,
-   "ms": 1474
+   "ms": 1163
   },
   {
    "id": "girl_house_cool",
@@ -31,7 +31,7 @@
    "text": "¡Qué chula esta casa!",
    "file": "girl_house_cool.mp3",
    "cooldownMs": 4000,
-   "ms": 1306
+   "ms": 1023
   },
   {
    "id": "girl_idea",
@@ -40,7 +40,7 @@
    "text": "¡Se me ha ocurrido algo!",
    "file": "girl_idea.mp3",
    "cooldownMs": 3500,
-   "ms": 1316
+   "ms": 1120
   },
   {
    "id": "girl_team",
@@ -49,7 +49,7 @@
    "text": "¡Somos un equipazo!",
    "file": "girl_team.mp3",
    "cooldownMs": 3500,
-   "ms": 1136
+   "ms": 1046
   },
   {
    "id": "girl_cheer",
@@ -58,7 +58,7 @@
    "text": "¡Yujuuuu!",
    "file": "girl_cheer.mp3",
    "cooldownMs": 2000,
-   "ms": 1072
+   "ms": 643
   },
   {
    "id": "girl_again",
@@ -67,7 +67,7 @@
    "text": "¡Otra vez, otra vez!",
    "file": "girl_again.mp3",
    "cooldownMs": 2500,
-   "ms": 1121
+   "ms": 1049
   },
   {
    "id": "girl_win",
@@ -76,7 +76,7 @@
    "text": "¡Siii, lo logramos!",
    "file": "girl_win.mp3",
    "cooldownMs": 2500,
-   "ms": 1245
+   "ms": 917
   },
   {
    "id": "girl_almost",
@@ -85,7 +85,7 @@
    "text": "¡Uy, casi!",
    "file": "girl_almost.mp3",
    "cooldownMs": 2000,
-   "ms": 645
+   "ms": 799
   },
   {
    "id": "girl_key_found",
@@ -94,7 +94,7 @@
    "text": "¡Mira, una llave!",
    "file": "girl_key_found.mp3",
    "cooldownMs": 3000,
-   "ms": 974
+   "ms": 973
   },
   {
    "id": "girl_outfit_good",
@@ -103,7 +103,7 @@
    "text": "¡Qué mona voy!",
    "file": "girl_outfit_good.mp3",
    "cooldownMs": 3000,
-   "ms": 749
+   "ms": 743
   },
   {
    "id": "girl_outfit_bad",
@@ -112,7 +112,7 @@
    "text": "¡Este no me gusta!",
    "file": "girl_outfit_bad.mp3",
    "cooldownMs": 3000,
-   "ms": 953
+   "ms": 904
   },
   {
    "id": "girl_yummy",
@@ -121,7 +121,7 @@
    "text": "¡Mmm, qué rico!",
    "file": "girl_yummy.mp3",
    "cooldownMs": 2500,
-   "ms": 1130
+   "ms": 782
   },
   {
    "id": "girl_hungry",
@@ -130,7 +130,7 @@
    "text": "¡Tengo hambre!",
    "file": "girl_hungry.mp3",
    "cooldownMs": 4000,
-   "ms": 603
+   "ms": 581
   },
   {
    "id": "girl_sleepy",
@@ -140,7 +140,7 @@
    "sfxHint": "yawn",
    "file": "girl_sleepy.mp3",
    "cooldownMs": 4000,
-   "ms": 1496
+   "ms": 1053
   },
   {
    "id": "girl_goodnight",
@@ -149,7 +149,7 @@
    "text": "¡Dulces sueños!",
    "file": "girl_goodnight.mp3",
    "cooldownMs": 5000,
-   "ms": 1200
+   "ms": 973
   },
   {
    "id": "girl_goodmorning",
@@ -158,7 +158,7 @@
    "text": "¡Buenos días!",
    "file": "girl_goodmorning.mp3",
    "cooldownMs": 5000,
-   "ms": 780
+   "ms": 803
   },
   {
    "id": "girl_call_dog",
@@ -167,7 +167,7 @@
    "text": "¡Ven aquí, perrito!",
    "file": "girl_call_dog.mp3",
    "cooldownMs": 3000,
-   "ms": 1307
+   "ms": 930
   },
   {
    "id": "girl_laugh",
@@ -177,7 +177,7 @@
    "sfxHint": "laugh",
    "file": "girl_laugh.mp3",
    "cooldownMs": 2500,
-   "ms": 819
+   "ms": 958
   },
   {
    "id": "girl_what_today",
@@ -186,7 +186,7 @@
    "text": "¿Qué hacemos hoy?",
    "file": "girl_what_today.mp3",
    "cooldownMs": 4000,
-   "ms": 895
+   "ms": 719
   },
   {
    "id": "girl_catch_me",
@@ -195,7 +195,7 @@
    "text": "¡A que no me pillas!",
    "file": "girl_catch_me.mp3",
    "cooldownMs": 3000,
-   "ms": 1143
+   "ms": 913
   },
   {
    "id": "girl_faster",
@@ -204,7 +204,7 @@
    "text": "¡Más rápido!",
    "file": "girl_faster.mp3",
    "cooldownMs": 2500,
-   "ms": 777
+   "ms": 778
   },
   {
    "id": "girl_splash",
@@ -213,7 +213,7 @@
    "text": "¡Al agua, patos!",
    "file": "girl_splash.mp3",
    "cooldownMs": 3000,
-   "ms": 1352
+   "ms": 872
   },
   {
    "id": "girl_cold_water",
@@ -222,7 +222,7 @@
    "text": "¡Qué fría está!",
    "file": "girl_cold_water.mp3",
    "cooldownMs": 3000,
-   "ms": 878
+   "ms": 764
   },
   {
    "id": "girl_good_dog",
@@ -231,7 +231,7 @@
    "text": "¡Qué perrito más bueno!",
    "file": "girl_good_dog.mp3",
    "cooldownMs": 3000,
-   "ms": 1296
+   "ms": 1037
   },
   {
    "id": "girl_look_at_me",
@@ -240,7 +240,7 @@
    "text": "¡Mirad lo que hago!",
    "file": "girl_look_at_me.mp3",
    "cooldownMs": 3000,
-   "ms": 892
+   "ms": 753
   },
   {
    "id": "girl_come_all",
@@ -249,7 +249,7 @@
    "text": "¡Venid todas!",
    "file": "girl_come_all.mp3",
    "cooldownMs": 3500,
-   "ms": 1073
+   "ms": 762
   },
   {
    "id": "girl_team_win",
@@ -258,7 +258,7 @@
    "text": "¡Bien, ganamos!",
    "file": "girl_team_win.mp3",
    "cooldownMs": 3000,
-   "ms": 1024
+   "ms": 897
   },
   {
    "id": "girl_goal",
@@ -267,7 +267,7 @@
    "text": "¡Gooool!",
    "file": "girl_goal.mp3",
    "cooldownMs": 2500,
-   "ms": 1481
+   "ms": 755
   },
   {
    "id": "girl_penalty",
@@ -276,7 +276,7 @@
    "text": "¡Penalti, árbitro!",
    "file": "girl_penalty.mp3",
    "cooldownMs": 4000,
-   "ms": 1206
+   "ms": 1019
   },
   {
    "id": "girl_near_fall",
@@ -285,7 +285,7 @@
    "text": "¡Huy, casi me caigo!",
    "file": "girl_near_fall.mp3",
    "cooldownMs": 3000,
-   "ms": 1316
+   "ms": 1007
   },
   {
    "id": "girl_strong",
@@ -294,7 +294,7 @@
    "text": "¡Qué fuerte estoy!",
    "file": "girl_strong.mp3",
    "cooldownMs": 3000,
-   "ms": 996
+   "ms": 925
   },
   {
    "id": "girl_tired",
@@ -303,7 +303,7 @@
    "text": "¡Uf, qué cansada estoy!",
    "file": "girl_tired.mp3",
    "cooldownMs": 4000,
-   "ms": 1431
+   "ms": 1165
   },
   {
    "id": "girl_bathroom",
@@ -312,7 +312,7 @@
    "text": "Señorita, ¿puedo ir al baño?",
    "file": "girl_bathroom.mp3",
    "cooldownMs": 6000,
-   "ms": 1742
+   "ms": 1358
   },
   {
    "id": "girl_ten",
@@ -321,7 +321,7 @@
    "text": "¡Qué bien, he sacado un diez!",
    "file": "girl_ten.mp3",
    "cooldownMs": 4000,
-   "ms": 1428
+   "ms": 1276
   },
   {
    "id": "girl_know_it",
@@ -330,7 +330,7 @@
    "text": "¡Esa me la sé!",
    "file": "girl_know_it.mp3",
    "cooldownMs": 3000,
-   "ms": 825
+   "ms": 693
   },
   {
    "id": "girl_break_time",
@@ -339,7 +339,7 @@
    "text": "¡Bien, al recreo!",
    "file": "girl_break_time.mp3",
    "cooldownMs": 4000,
-   "ms": 1042
+   "ms": 873
   },
   {
    "id": "girl_happy",
@@ -348,7 +348,7 @@
    "text": "¡Qué contenta estoy!",
    "file": "girl_happy.mp3",
    "cooldownMs": 3000,
-   "ms": 1156
+   "ms": 966
   },
   {
    "id": "girl_love",
@@ -357,7 +357,7 @@
    "text": "¡Te quiero mucho!",
    "file": "girl_love.mp3",
    "cooldownMs": 3000,
-   "ms": 823
+   "ms": 746
   },
   {
    "id": "girl_oops",
@@ -366,7 +366,7 @@
    "text": "¡Ay, perdón!",
    "file": "girl_oops.mp3",
    "cooldownMs": 2500,
-   "ms": 741
+   "ms": 681
   },
   {
    "id": "girl_go",
@@ -375,7 +375,7 @@
    "text": "¡Vamos, vamos!",
    "file": "girl_go.mp3",
    "cooldownMs": 2500,
-   "ms": 876
+   "ms": 871
   },
   {
    "id": "girl_dance",
@@ -384,7 +384,7 @@
    "text": "¡A bailar!",
    "file": "girl_dance.mp3",
    "cooldownMs": 3000,
-   "ms": 632
+   "ms": 517
   },
   {
    "id": "girl_cart",
@@ -393,7 +393,7 @@
    "text": "¡Al carrito!",
    "file": "girl_cart.mp3",
    "cooldownMs": 2500,
-   "ms": 789
+   "ms": 719
   },
   {
    "id": "girl_all_bought",
@@ -402,7 +402,7 @@
    "text": "¡Ya lo tenemos todo!",
    "file": "girl_all_bought.mp3",
    "cooldownMs": 3000,
-   "ms": 1095
+   "ms": 993
   },
   {
    "id": "girl_pay",
@@ -411,7 +411,7 @@
    "text": "¿Cuánto es, por favor?",
    "file": "girl_pay.mp3",
    "cooldownMs": 4000,
-   "ms": 1199
+   "ms": 971
   },
   {
    "id": "girl_thanks",
@@ -420,7 +420,7 @@
    "text": "¡Muchas gracias!",
    "file": "girl_thanks.mp3",
    "cooldownMs": 3000,
-   "ms": 1036
+   "ms": 1004
   },
   {
    "id": "girl_smells",
@@ -429,7 +429,7 @@
    "text": "¡Qué bien huele!",
    "file": "girl_smells.mp3",
    "cooldownMs": 3000,
-   "ms": 734
+   "ms": 720
   },
   {
    "id": "girl_better",
@@ -438,7 +438,7 @@
    "text": "¡Ya me encuentro mejor!",
    "file": "girl_better.mp3",
    "cooldownMs": 4000,
-   "ms": 1257
+   "ms": 951
   },
   {
    "id": "girl_found_you",
@@ -447,7 +447,7 @@
    "text": "¡Te encontré!",
    "file": "girl_found_you.mp3",
    "cooldownMs": 2500,
-   "ms": 688
+   "ms": 690
   },
   {
    "id": "girl_fish",
@@ -456,7 +456,7 @@
    "text": "¡Ha picado uno!",
    "file": "girl_fish.mp3",
    "cooldownMs": 3000,
-   "ms": 1037
+   "ms": 831
   },
   {
    "id": "girl_champions",
@@ -465,7 +465,7 @@
    "text": "¡Campeones, campeones, oé, oé, oé!",
    "file": "girl_champions.mp3",
    "cooldownMs": 9000,
-   "ms": 4454
+   "ms": 2155
   },
   {
    "id": "girl_song_sea",
@@ -483,7 +483,7 @@
    "file": "girl_song_sea.mp3",
    "cooldownMs": 15000,
    "interruptible": true,
-   "ms": 17488
+   "ms": 21609
   }
  ]
 }
