@@ -255,6 +255,6 @@ const ROT={ani:[136,300],pes:[448,540],bar:[690,430],pic:[170,532]};
 function hub(){return`${edades()}<div class="hubS"><div class="pasv"><svg viewBox="0 0 1232 644" role="group" aria-label="El lago"><image href="lago.jpg" width="1232" height="644"/><text x="616" y="131" text-anchor="middle" font-size="52" font-weight="600" fill="#43203a">El lago</text><g pointer-events="none">${ayuda().mu(0,1040,626,.2)+ayuda().mu(1,1130,632,.2)}</g>
 ${Object.values(ZONAS).map(o=>`<rect data-g="lag_${o.juego}" class="rothub" x="${o.x}" y="${o.y}" width="${o.w}" height="${o.h}" fill="#0000"/>`).join('')}${juegos.map(g=>{const[a,b]=ROT[g.id.slice(4)],W=g.n.length*10.5+28;return`<g data-g="${g.id}" class="rothub">${R(a-W/2,b-18,W,36,18,'#e5396f',3,'#fff')}<text x="${a}" y="${b+7}" text-anchor="middle" font-size="19" font-weight="600" fill="#fff">${g.n}</text></g>`}).join('')}</svg></div></div>
 <div class="hubB hubG">${juegos.map(g=>`<button data-g="${g.id}" style="background:${g.c}">${pon('',g.ico,g.vb)}<b>${g.n}</b></button>`).join('')}</div>`}
-return{escondido,n:'El lago',juegos,hub,alAbrir:SUPERMERCADO.alAbrir,ZONAS,BONO,NIVELES:{lag_ani:NIV_ANI,lag_pes:NIV_PES,lag_bar:NIV_BAR,lag_pic:NIV_PIC}};
+return{ut:{bucle,mayus},ROT,escondido,n:'El lago',juegos,hub,alAbrir:SUPERMERCADO.alAbrir,ZONAS,BONO,NIVELES:{lag_ani:NIV_ANI,lag_pes:NIV_PES,lag_bar:NIV_BAR,lag_pic:NIV_PIC}};
 })();
 RETOS.splice(18,0,{id:'lago',t:'En la ciudad: juega a una misión del lago',m:15,ev:'lag',ok:()=>1},{id:'lagocuatro',t:'Prueba las cuatro misiones del lago',m:25,ev:'lag',dist:4,n:4});
