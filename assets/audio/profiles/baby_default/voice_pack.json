@@ -1,0 +1,99 @@
+{
+ "voiceProfileId": "baby_default",
+ "archetype": "baby",
+ "genderHint": "neutral",
+ "language": "es-ES",
+ "fallbackOrder": [
+  "custom",
+  "generic",
+  "sfx",
+  "soft_blip"
+ ],
+ "ttsDefaults": {
+  "rate": 1.15,
+  "pitch": 1.85,
+  "volume": 0.65
+ },
+ "lines": [
+  {
+   "id": "baby_babble_1",
+   "category": "talk",
+   "intent": "greet_play",
+   "text": "¡Ajá! ¡Gugu!",
+   "sfxHint": "babble",
+   "file": "baby_babble_1.mp3",
+   "cooldownMs": 2500,
+   "ms": 853
+  },
+  {
+   "id": "baby_cheer",
+   "category": "play",
+   "intent": "cheer",
+   "text": "¡Jiiji!",
+   "sfxHint": "giggle",
+   "file": "baby_cheer.mp3",
+   "cooldownMs": 2000,
+   "ms": 649
+  },
+  {
+   "id": "baby_win",
+   "category": "play",
+   "intent": "win",
+   "text": "¡Tatá!",
+   "sfxHint": "clap_happy",
+   "file": "baby_win.mp3",
+   "cooldownMs": 2500,
+   "ms": 1069
+  },
+  {
+   "id": "baby_yummy",
+   "category": "care",
+   "intent": "eat_yummy",
+   "text": "¡Ñam, ñam!",
+   "sfxHint": "yum",
+   "file": "baby_yummy.mp3",
+   "cooldownMs": 2500,
+   "ms": 650
+  },
+  {
+   "id": "baby_hungry",
+   "category": "care",
+   "intent": "hungry",
+   "text": "¡Buaaa...!",
+   "sfxHint": "soft_whine",
+   "file": "baby_hungry.mp3",
+   "cooldownMs": 4000,
+   "ms": 1509
+  },
+  {
+   "id": "baby_sleepy",
+   "category": "care",
+   "intent": "sleepy",
+   "text": "¡Aaaah...!",
+   "sfxHint": "yawn",
+   "file": "baby_sleepy.mp3",
+   "cooldownMs": 4000,
+   "ms": 1009
+  },
+  {
+   "id": "baby_goodnight",
+   "category": "care",
+   "intent": "goodnight",
+   "text": "¡Mmm...",
+   "sfxHint": "hum_lullaby",
+   "file": "baby_goodnight.mp3",
+   "cooldownMs": 5000,
+   "ms": 1869
+  },
+  {
+   "id": "baby_laugh",
+   "category": "social",
+   "intent": "laugh",
+   "text": "¡Jejeje!",
+   "sfxHint": "giggle",
+   "file": "baby_laugh.mp3",
+   "cooldownMs": 2500,
+   "ms": 819
+  }
+ ]
+}

@@ -102,7 +102,7 @@ function pesca(e,c,fin,reto){const quien=uno([0,1,4]);
     const verCubo=()=>$('cu').innerHTML=cubo.slice(-5).map((p,i)=>G(`translate(${CUBETA[0]-10+i*5} ${CUBETA[1]-3}) rotate(-90) scale(.2)`,pez(COLP[p.c][1],p.raro))).join('');
     const lanza=()=>{if(!cola.length)cola=llena();est='vuela';t=0;boya=[al(225,330),al(250,350)];Son.toca('viste');boton('Espera…');di('Espera a que la boya se hunda…')};
     const escapa=(txt)=>{est='pausa';mal=true;cola.push(cola.shift());Son.toca('salpica');di(txt);aprieta=false;$('ten')?.setAttribute('visibility','hidden');espera(()=>{est='libre';boton('¡Lanzar!')},1100)};
-    const sube=()=>{cap=cola.shift();est='sale';t=0;Son.toca('salpica');$('ten')?.setAttribute('visibility','hidden');di(e===3?`¡${cap.raro?'Un pez raro':'Pescado'}! Pesa ${cap.kg} kilos.`:`¡${nomPez(cap)}!`)};
+    const sube=()=>{cap=cola.shift();est='sale';t=0;Son.toca('salpica');ayuda().dice('fish','libre');$('ten')?.setAttribute('visibility','hidden');di(e===3?`¡${cap.raro?'Un pez raro':'Pescado'}! Pesa ${cap.kg} kilos.`:`¡${nomPez(cap)}!`)};
     const pulsa=()=>{if(hecho)return;if(est==='libre')return lanza();
       if(est==='espera'){Son.toca('tic');return di('Todavía no. Espera a que se hunda del todo.')}
       if(est==='pica'){if(e<3)return sube();est='tira';t=0;mar=.35;vm=0;zo=.5;fuerza=.35;aprieta=true;$('ten').setAttribute('visibility','visible');boton('¡Mantén y suelta!');return di('Mantén pulsado para subir y suelta para bajar. ¡Que el pez siga en lo verde!')}

@@ -87,7 +87,7 @@ function carrera(n,c,fin){const q=uno(NINOS),META=[26,38,50][n-1],DUR=20;let fal
     const pe=$('pe'),bs=[...c.querySelectorAll('[data-p]')],b=p=>bs[p==='i'?0:1],guia=()=>bs.forEach(x=>x.classList.toggle('toca',n<3&&!fuera&&x.dataset.p===(pie==='i'?'d':'i')));
     di(pagina(bici?1:0,2,bici?'¡A pedalear! Un pie y luego el otro.':'¡A correr! Un pie y luego el otro, sin parar.'));guia();
     toque(bs,x=>{const p=x.dataset.p;if(fuera)return;x.classList.add('dale');espera(()=>x.classList.remove('dale'),110);
-      if(p===pie){fallos++;trop=.45;pasos=max(0,pasos-1);Son.toca('no');return di('¡Ese pie ya ha pisado! Toca el otro.')}
+      if(p===pie){fallos++;trop=.45;pasos=max(0,pasos-1);Son.toca('no');ayuda().dice('near_fall','libre');return di('¡Ese pie ya ha pisado! Toca el otro.')}
       empieza=true;pie=p;pasos++;sube[p]=1;Son.toca(bici?'tic':'suelta');guia();if(pasos===META>>1)di('¡Ya vas por la mitad!');
       if(pasos>=META){fuera=true;llega++;hecho+=1;Son.toca('magia');acaba('¡Meta!')}});
     const acaba=t=>{guia();const[v,ms]=t==='¡Meta!'?anima(q):['',1000];di(t+' '+v);espera(()=>bici?fin(llega===2?(fallos<=3?3:2):hecho>=1?1:0):tramo(true),max(1300,ms))};

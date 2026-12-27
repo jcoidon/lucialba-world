@@ -158,7 +158,7 @@ J.comba=(n,c,fin)=>{const TOT=[14,18,24][n-1],mio=vivo(),PER=[1.5,1.2,1][n-1];le
   $('co').onpointerdown=e=>{e.preventDefault();salta()};$('go').onpointerdown=e=>{e.preventDefault();salta()};$('go').onclick=e=>{if(!e.detail)salta()};$('co').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();salta()}};
   const DU=.52;
   const f=t=>{if(mio!==vivo()||!$('co'))return;const dt=Math.min(.05,(t-(ult||t))/1000);ult=t;if(salto>=0){salto+=dt/DU;alt=Math.sin(Math.min(1,salto)*Math.PI)*62;if(salto>=1){salto=-1;alt=0}}
-    if(para>0)para-=dt;else{const per=PER*(1-.18*hechos/TOT),an=fa;fa+=dt*2*Math.PI/per;if(an<2*Math.PI&&fa>=2*Math.PI){fa-=2*Math.PI;hechos++;$('qu').textContent=TOT-hechos;if(alt>12){ok++;$('pt').textContent=ok;Son.nota(ok%8);if(ok%5===0)di(`¡${ok} saltos! ¡Sigue así!`)}else{Son.toca('no');di('¡Uy! La cuerda se ha enganchado.');fa=.02;para=.75;if(hechos<TOT)espera(()=>{fa=Math.PI*.6},600)}
+    if(para>0)para-=dt;else{const per=PER*(1-.18*hechos/TOT),an=fa;fa+=dt*2*Math.PI/per;if(an<2*Math.PI&&fa>=2*Math.PI){fa-=2*Math.PI;hechos++;$('qu').textContent=TOT-hechos;if(alt>12){ok++;$('pt').textContent=ok;Son.nota(ok%8);if(ok%5===0)di(`¡${ok} saltos! ¡Sigue así!`)}else{Son.toca('no');ayuda().dice('near_fall','libre');di('¡Uy! La cuerda se ha enganchado.');fa=.02;para=.75;if(hechos<TOT)espera(()=>{fa=Math.PI*.6},600)}
         if(hechos>=TOT){const r=ok/TOT;espera(()=>fin(r>=.85?3:r>=.6?2:r>=.3?1:0),900);para=9e9}}}
     // La cuerda gira: abajo pasa por los pies y arriba, por encima de la cabeza
     const y=235+Math.cos(fa)*245,cuerda=L(`M112 235Q200 ${y*2-235} 288 235`,'#8a3a5a',9)+L(`M112 235Q200 ${y*2-235} 288 235`,'#f58ab0',5)+C(112,235,8,'#ffd84d',3)+C(288,235,8,'#ffd84d',3),del=Math.sin(fa)<0;

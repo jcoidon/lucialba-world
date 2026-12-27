@@ -43,7 +43,7 @@ function foto(l,extra=''){const W=270,H=170,k=Math.max(W/l.w,H/l.h),q=(c,z,t)=>-
 function pronto(l){Son.toca('timbre');
   Juego.abre(`${foto(l,CANDADO)}<h2>${l.n}</h2><p><b>¡Próximamente!</b></p><p>${l.t}</p><div class="bts"><button class="g" data-cierra>¡Vale!</button></div>`)}
 window.Ciudad={placas,foto:(id,extra)=>foto(LUGARES.find(l=>l.id===id),extra),
-  abre(){if(!$('ciudad').innerHTML)monta();const c=$('ciudad'),m=$('cmapa'),z=LUGARES.find(l=>l.id===Casas.donde());Son.toca('puerta');c.hidden=false;$('casa').inert=true;c.classList.toggle('noche',Casa.noche());
+  abre(){if(!$('ciudad').innerHTML)monta();const c=$('ciudad'),m=$('cmapa'),z=LUGARES.find(l=>l.id===Casas.donde());Habla.cambiaEscena();Son.toca('puerta');c.hidden=false;$('casa').inert=true;c.classList.toggle('noche',Casa.noche());
     m.scrollLeft=(z.x+z.w/2)/MAPA[0]*m.scrollWidth-m.clientWidth/2;m.scrollTop=(z.y+z.h/2)/MAPA[1]*m.scrollHeight-m.clientHeight/2;m.focus({preventScroll:true});
     c.style.pointerEvents='none';setTimeout(()=>c.style.pointerEvents='',350)}, // el toque que abre no debe pulsar nada dentro
   cierra(){$('ciudad').hidden=true;$('casa').inert=false},

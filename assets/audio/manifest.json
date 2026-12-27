@@ -1,0 +1,502 @@
+{
+ "version": 1,
+ "language": "es-ES",
+ "profiles": [
+  "kid_boy_default",
+  "kid_girl_default",
+  "adult_woman_default",
+  "adult_man_default",
+  "baby_default",
+  "dog_default"
+ ],
+ "similar": {
+  "win": [
+   "cheer"
+  ],
+  "team_win": [
+   "win",
+   "cheer"
+  ],
+  "champions": [
+   "win",
+   "cheer"
+  ],
+  "goal": [
+   "cheer"
+  ],
+  "again": [
+   "cheer"
+  ],
+  "faster": [
+   "go",
+   "cheer"
+  ],
+  "splash": [
+   "cheer"
+  ],
+  "catch_me": [
+   "go",
+   "laugh"
+  ],
+  "come_all": [
+   "go"
+  ],
+  "team": [
+   "go"
+  ],
+  "cart": [
+   "go"
+  ],
+  "break_time": [
+   "cheer"
+  ],
+  "dance": [
+   "cheer"
+  ],
+  "ten": [
+   "win"
+  ],
+  "know_it": [
+   "win"
+  ],
+  "all_bought": [
+   "win"
+  ],
+  "key_found": [
+   "win"
+  ],
+  "found_you": [
+   "win"
+  ],
+  "fish": [
+   "cheer"
+  ],
+  "strong": [
+   "go"
+  ],
+  "cold_water": [
+   "oops"
+  ],
+  "almost": [
+   "oops"
+  ],
+  "near_fall": [
+   "oops"
+  ],
+  "penalty": [
+   "oops"
+  ],
+  "outfit_bad": [
+   "oops"
+  ],
+  "smells": [
+   "eat_yummy"
+  ],
+  "hungry": [
+   "eat_yummy"
+  ],
+  "outfit_good": [
+   "love",
+   "laugh"
+  ],
+  "good_dog": [
+   "love",
+   "greet_play"
+  ],
+  "happy": [
+   "cheer"
+  ],
+  "better": [
+   "win"
+  ],
+  "love": [
+   "laugh"
+  ],
+  "thanks": [
+   "love",
+   "laugh"
+  ],
+  "go": [
+   "cheer"
+  ],
+  "oops": [
+   "hungry"
+  ],
+  "goodnight": [
+   "sleepy"
+  ],
+  "tired": [
+   "sleepy"
+  ],
+  "goodmorning": [
+   "greet_play"
+  ],
+  "house_cool": [
+   "cheer"
+  ],
+  "what_today": [
+   "greet_play"
+  ],
+  "idea": [
+   "cheer"
+  ],
+  "look_at_me": [
+   "cheer"
+  ],
+  "call_dog": [
+   "greet_play"
+  ]
+ },
+ "generics": {
+  "kid": {
+   "greet_play": [
+    {
+     "file": "greet_play_01.mp3",
+     "text": "¡Hola!",
+     "ms": 353
+    },
+    {
+     "file": "greet_play_02.mp3",
+     "text": "¡Eh, hola!",
+     "ms": 660
+    }
+   ],
+   "cheer": [
+    {
+     "file": "cheer_01.mp3",
+     "text": "¡Yujuuu!",
+     "ms": 1053
+    },
+    {
+     "file": "cheer_02.mp3",
+     "text": "¡Yupi!",
+     "ms": 443
+    }
+   ],
+   "win": [
+    {
+     "file": "win_01.mp3",
+     "text": "¡Bieeen!",
+     "ms": 508
+    },
+    {
+     "file": "win_02.mp3",
+     "text": "¡Toma!",
+     "ms": 368
+    }
+   ],
+   "oops": [
+    {
+     "file": "oops_01.mp3",
+     "text": "¡Uy!",
+     "ms": 344
+    },
+    {
+     "file": "oops_02.mp3",
+     "text": "¡Ay, ay!",
+     "ms": 485
+    }
+   ],
+   "laugh": [
+    {
+     "file": "laugh_01.mp3",
+     "text": "¡Ja, ja!",
+     "ms": 479
+    },
+    {
+     "file": "laugh_02.mp3",
+     "text": "¡Je, je, je!",
+     "ms": 649
+    }
+   ],
+   "eat_yummy": [
+    {
+     "file": "eat_yummy_01.mp3",
+     "text": "¡Mmm!",
+     "ms": 609
+    },
+    {
+     "file": "eat_yummy_02.mp3",
+     "text": "¡Ñam, ñam!",
+     "ms": 715
+    }
+   ],
+   "sleepy": [
+    {
+     "file": "sleepy_01.mp3",
+     "sfxHint": "yawn",
+     "ms": 1009
+    }
+   ],
+   "tired": [
+    {
+     "file": "tired_01.mp3",
+     "text": "¡Uf!",
+     "ms": 310
+    }
+   ],
+   "go": [
+    {
+     "file": "go_01.mp3",
+     "text": "¡Vamos!",
+     "ms": 490
+    },
+    {
+     "file": "go_02.mp3",
+     "text": "¡Venga!",
+     "ms": 460
+    }
+   ],
+   "love": [
+    {
+     "file": "love_01.mp3",
+     "text": "¡Oooh!",
+     "ms": 329
+    }
+   ]
+  },
+  "adult": {
+   "greet_play": [
+    {
+     "file": "greet_play_01.mp3",
+     "text": "¡Hola!",
+     "genderHint": "girl",
+     "ms": 389
+    },
+    {
+     "file": "greet_play_02.mp3",
+     "text": "¡Hola!",
+     "genderHint": "boy",
+     "ms": 322
+    }
+   ],
+   "cheer": [
+    {
+     "file": "cheer_01.mp3",
+     "text": "¡Yujuuu!",
+     "genderHint": "girl",
+     "ms": 1064
+    },
+    {
+     "file": "cheer_02.mp3",
+     "text": "¡Yujuuu!",
+     "genderHint": "boy",
+     "ms": 1150
+    }
+   ],
+   "win": [
+    {
+     "file": "win_01.mp3",
+     "text": "¡Bieeen!",
+     "genderHint": "girl",
+     "ms": 485
+    },
+    {
+     "file": "win_02.mp3",
+     "text": "¡Bieeen!",
+     "genderHint": "boy",
+     "ms": 503
+    }
+   ],
+   "oops": [
+    {
+     "file": "oops_01.mp3",
+     "text": "¡Uy!",
+     "genderHint": "girl",
+     "ms": 346
+    },
+    {
+     "file": "oops_02.mp3",
+     "text": "¡Uy!",
+     "genderHint": "boy",
+     "ms": 299
+    }
+   ],
+   "laugh": [
+    {
+     "file": "laugh_01.mp3",
+     "text": "¡Ja, ja!",
+     "genderHint": "girl",
+     "ms": 479
+    },
+    {
+     "file": "laugh_02.mp3",
+     "text": "¡Ja, ja!",
+     "genderHint": "boy",
+     "ms": 649
+    }
+   ],
+   "eat_yummy": [
+    {
+     "file": "eat_yummy_01.mp3",
+     "text": "¡Mmm!",
+     "genderHint": "girl",
+     "ms": 609
+    },
+    {
+     "file": "eat_yummy_02.mp3",
+     "text": "¡Mmm!",
+     "genderHint": "boy",
+     "ms": 609
+    }
+   ],
+   "sleepy": [
+    {
+     "file": "sleepy_01.mp3",
+     "sfxHint": "yawn",
+     "genderHint": "girl",
+     "ms": 1009
+    },
+    {
+     "file": "sleepy_02.mp3",
+     "sfxHint": "yawn",
+     "genderHint": "boy",
+     "ms": 1009
+    }
+   ],
+   "tired": [
+    {
+     "file": "tired_01.mp3",
+     "text": "¡Uf!",
+     "genderHint": "girl",
+     "ms": 331
+    },
+    {
+     "file": "tired_02.mp3",
+     "text": "¡Uf!",
+     "genderHint": "boy",
+     "ms": 249
+    }
+   ],
+   "go": [
+    {
+     "file": "go_01.mp3",
+     "text": "¡Vamos!",
+     "genderHint": "girl",
+     "ms": 484
+    },
+    {
+     "file": "go_02.mp3",
+     "text": "¡Vamos!",
+     "genderHint": "boy",
+     "ms": 433
+    }
+   ],
+   "love": [
+    {
+     "file": "love_01.mp3",
+     "text": "¡Oooh!",
+     "genderHint": "girl",
+     "ms": 323
+    },
+    {
+     "file": "love_02.mp3",
+     "text": "¡Oooh!",
+     "genderHint": "boy",
+     "ms": 315
+    }
+   ]
+  },
+  "baby": {
+   "greet_play": [
+    {
+     "file": "greet_play_01.mp3",
+     "text": "¡Agugú!",
+     "ms": 422
+    },
+    {
+     "file": "greet_play_02.mp3",
+     "text": "¡Ta, ta!",
+     "ms": 482
+    }
+   ],
+   "cheer": [
+    {
+     "file": "cheer_01.mp3",
+     "text": "¡Ji, ji!",
+     "ms": 595
+    },
+    {
+     "file": "cheer_02.mp3",
+     "text": "¡Uiii!",
+     "ms": 362
+    }
+   ],
+   "laugh": [
+    {
+     "file": "laugh_01.mp3",
+     "text": "¡Je, je!",
+     "ms": 479
+    },
+    {
+     "file": "laugh_02.mp3",
+     "text": "¡Ji, ji, ji!",
+     "ms": 649
+    }
+   ],
+   "eat_yummy": [
+    {
+     "file": "eat_yummy_01.mp3",
+     "text": "¡Ñam!",
+     "ms": 476
+    }
+   ],
+   "hungry": [
+    {
+     "file": "hungry_01.mp3",
+     "sfxHint": "whine",
+     "ms": 1509
+    }
+   ],
+   "sleepy": [
+    {
+     "file": "sleepy_01.mp3",
+     "sfxHint": "yawn",
+     "ms": 1009
+    }
+   ]
+  },
+  "dog": {
+   "greet_play": [
+    {
+     "file": "greet_play_01.mp3",
+     "sfxHint": "bark1",
+     "ms": 309
+    },
+    {
+     "file": "greet_play_02.mp3",
+     "sfxHint": "bark2",
+     "ms": 293
+    }
+   ],
+   "cheer": [
+    {
+     "file": "cheer_01.mp3",
+     "sfxHint": "yip",
+     "ms": 202
+    }
+   ],
+   "laugh": [
+    {
+     "file": "laugh_01.mp3",
+     "sfxHint": "pant",
+     "ms": 945
+    }
+   ],
+   "hungry": [
+    {
+     "file": "hungry_01.mp3",
+     "sfxHint": "whine",
+     "ms": 809
+    }
+   ],
+   "sleepy": [
+    {
+     "file": "sleepy_01.mp3",
+     "sfxHint": "sigh",
+     "ms": 896
+    }
+   ]
+  }
+ }
+}

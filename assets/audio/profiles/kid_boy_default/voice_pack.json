@@ -1,0 +1,489 @@
+{
+ "voiceProfileId": "kid_boy_default",
+ "archetype": "kid",
+ "genderHint": "boy",
+ "language": "es-ES",
+ "fallbackOrder": [
+  "custom",
+  "generic",
+  "tts",
+  "soft_blip"
+ ],
+ "ttsDefaults": {
+  "rate": 1.08,
+  "pitch": 1.25,
+  "volume": 0.85
+ },
+ "lines": [
+  {
+   "id": "talk_greet_play",
+   "category": "talk",
+   "intent": "greet_play",
+   "text": "¡Hola! ¿Jugamos?",
+   "file": "talk_greet_play.mp3",
+   "cooldownMs": 2500,
+   "ms": 1095
+  },
+  {
+   "id": "talk_house_cool",
+   "category": "talk",
+   "intent": "house_cool",
+   "text": "¡Cómo mola esta casa!",
+   "file": "talk_house_cool.mp3",
+   "cooldownMs": 4000,
+   "ms": 1269
+  },
+  {
+   "id": "talk_what_today",
+   "category": "talk",
+   "intent": "what_today",
+   "text": "¿Qué hacemos hoy?",
+   "file": "talk_what_today.mp3",
+   "cooldownMs": 4000,
+   "ms": 892
+  },
+  {
+   "id": "talk_idea",
+   "category": "talk",
+   "intent": "idea",
+   "text": "¡Tengo una idea!",
+   "file": "talk_idea.mp3",
+   "cooldownMs": 3500,
+   "ms": 804
+  },
+  {
+   "id": "talk_team",
+   "category": "talk",
+   "intent": "team",
+   "text": "¡Somos un equipazo!",
+   "file": "talk_team.mp3",
+   "cooldownMs": 3500,
+   "ms": 1203
+  },
+  {
+   "id": "talk_catch_me",
+   "category": "talk",
+   "intent": "catch_me",
+   "text": "¡A que no me pillas!",
+   "file": "talk_catch_me.mp3",
+   "cooldownMs": 3000,
+   "ms": 1091
+  },
+  {
+   "id": "play_yuju",
+   "category": "play",
+   "intent": "cheer",
+   "text": "¡Yujuuuu!",
+   "file": "play_yuju.mp3",
+   "cooldownMs": 2000,
+   "ms": 1059
+  },
+  {
+   "id": "play_again",
+   "category": "play",
+   "intent": "again",
+   "text": "¡Otra vez, otra vez!",
+   "file": "play_again.mp3",
+   "cooldownMs": 2500,
+   "ms": 1118
+  },
+  {
+   "id": "play_faster",
+   "category": "play",
+   "intent": "faster",
+   "text": "¡Más rápido!",
+   "file": "play_faster.mp3",
+   "cooldownMs": 2500,
+   "ms": 773
+  },
+  {
+   "id": "play_splash",
+   "category": "play",
+   "intent": "splash",
+   "text": "¡Al agua, patos!",
+   "file": "play_splash.mp3",
+   "cooldownMs": 3000,
+   "ms": 1109
+  },
+  {
+   "id": "play_cold_water",
+   "category": "play",
+   "intent": "cold_water",
+   "text": "¡Qué fría está!",
+   "file": "play_cold_water.mp3",
+   "cooldownMs": 3000,
+   "ms": 983
+  },
+  {
+   "id": "play_win",
+   "category": "play",
+   "intent": "win",
+   "text": "¡Toma, lo conseguí!",
+   "file": "play_win.mp3",
+   "cooldownMs": 2500,
+   "ms": 1110
+  },
+  {
+   "id": "play_almost",
+   "category": "play",
+   "intent": "almost",
+   "text": "¡Uy, casi!",
+   "file": "play_almost.mp3",
+   "cooldownMs": 2000,
+   "ms": 723
+  },
+  {
+   "id": "play_key_found",
+   "category": "play",
+   "intent": "key_found",
+   "text": "¡He encontrado la llave!",
+   "file": "play_key_found.mp3",
+   "cooldownMs": 3000,
+   "ms": 1289
+  },
+  {
+   "id": "care_outfit_good",
+   "category": "care",
+   "intent": "outfit_good",
+   "text": "¡Qué guapo estoy!",
+   "file": "care_outfit_good.mp3",
+   "cooldownMs": 3000,
+   "ms": 850
+  },
+  {
+   "id": "care_outfit_bad",
+   "category": "care",
+   "intent": "outfit_bad",
+   "text": "¡Eso no me va!",
+   "file": "care_outfit_bad.mp3",
+   "cooldownMs": 3000,
+   "ms": 743
+  },
+  {
+   "id": "care_yummy",
+   "category": "care",
+   "intent": "eat_yummy",
+   "text": "¡Mmm, qué rico!",
+   "file": "care_yummy.mp3",
+   "cooldownMs": 2500,
+   "ms": 1081
+  },
+  {
+   "id": "care_hungry",
+   "category": "care",
+   "intent": "hungry",
+   "text": "¡Tengo hambre!",
+   "file": "care_hungry.mp3",
+   "cooldownMs": 4000,
+   "ms": 569
+  },
+  {
+   "id": "care_sleepy_yawn",
+   "category": "care",
+   "intent": "sleepy",
+   "text": "¡Qué sueño tengo!",
+   "sfxHint": "yawn",
+   "file": "care_sleepy_yawn.mp3",
+   "cooldownMs": 4000,
+   "ms": 1850
+  },
+  {
+   "id": "care_goodnight",
+   "category": "care",
+   "intent": "goodnight",
+   "text": "¡Buenas noches!",
+   "file": "care_goodnight.mp3",
+   "cooldownMs": 5000,
+   "ms": 909
+  },
+  {
+   "id": "care_goodmorning",
+   "category": "care",
+   "intent": "goodmorning",
+   "text": "¡Buenos días!",
+   "file": "care_goodmorning.mp3",
+   "cooldownMs": 5000,
+   "ms": 758
+  },
+  {
+   "id": "social_call_dog",
+   "category": "social",
+   "intent": "call_dog",
+   "text": "¡Ven aquí, perrito!",
+   "file": "social_call_dog.mp3",
+   "cooldownMs": 3000,
+   "ms": 1358
+  },
+  {
+   "id": "social_good_boy",
+   "category": "social",
+   "intent": "good_dog",
+   "text": "¡Buen chico!",
+   "file": "social_good_boy.mp3",
+   "cooldownMs": 3000,
+   "ms": 696
+  },
+  {
+   "id": "social_look_at_me",
+   "category": "social",
+   "intent": "look_at_me",
+   "text": "¡Mirad lo que hago!",
+   "file": "social_look_at_me.mp3",
+   "cooldownMs": 3000,
+   "ms": 923
+  },
+  {
+   "id": "social_come_all",
+   "category": "social",
+   "intent": "come_all",
+   "text": "¡Venid todos!",
+   "file": "social_come_all.mp3",
+   "cooldownMs": 3500,
+   "ms": 951
+  },
+  {
+   "id": "social_laugh",
+   "category": "social",
+   "intent": "laugh",
+   "text": "¡Ja, ja, ja!",
+   "sfxHint": "laugh",
+   "file": "social_laugh.mp3",
+   "cooldownMs": 2500,
+   "ms": 819
+  },
+  {
+   "id": "boy_team_win",
+   "category": "sport",
+   "intent": "team_win",
+   "text": "¡Bien, ganamos!",
+   "file": "boy_team_win.mp3",
+   "cooldownMs": 3000,
+   "ms": 1002
+  },
+  {
+   "id": "boy_goal",
+   "category": "sport",
+   "intent": "goal",
+   "text": "¡Gooool!",
+   "file": "boy_goal.mp3",
+   "cooldownMs": 2500,
+   "ms": 1464
+  },
+  {
+   "id": "boy_penalty",
+   "category": "sport",
+   "intent": "penalty",
+   "text": "¡Penalti, árbitro!",
+   "file": "boy_penalty.mp3",
+   "cooldownMs": 4000,
+   "ms": 1197
+  },
+  {
+   "id": "boy_near_fall",
+   "category": "sport",
+   "intent": "near_fall",
+   "text": "¡Huy, casi me caigo!",
+   "file": "boy_near_fall.mp3",
+   "cooldownMs": 3000,
+   "ms": 1178
+  },
+  {
+   "id": "boy_strong",
+   "category": "sport",
+   "intent": "strong",
+   "text": "¡Qué fuerte estoy!",
+   "file": "boy_strong.mp3",
+   "cooldownMs": 3000,
+   "ms": 1010
+  },
+  {
+   "id": "boy_tired",
+   "category": "sport",
+   "intent": "tired",
+   "text": "¡Uf, qué cansado estoy!",
+   "file": "boy_tired.mp3",
+   "cooldownMs": 4000,
+   "ms": 1396
+  },
+  {
+   "id": "boy_bathroom",
+   "category": "school",
+   "intent": "bathroom",
+   "text": "Señorita, ¿puedo ir al baño?",
+   "file": "boy_bathroom.mp3",
+   "cooldownMs": 6000,
+   "ms": 1744
+  },
+  {
+   "id": "boy_ten",
+   "category": "school",
+   "intent": "ten",
+   "text": "¡Qué bien, he sacado un diez!",
+   "file": "boy_ten.mp3",
+   "cooldownMs": 4000,
+   "ms": 1491
+  },
+  {
+   "id": "boy_know_it",
+   "category": "school",
+   "intent": "know_it",
+   "text": "¡Esa me la sé!",
+   "file": "boy_know_it.mp3",
+   "cooldownMs": 3000,
+   "ms": 857
+  },
+  {
+   "id": "boy_break_time",
+   "category": "school",
+   "intent": "break_time",
+   "text": "¡Bien, al recreo!",
+   "file": "boy_break_time.mp3",
+   "cooldownMs": 4000,
+   "ms": 1185
+  },
+  {
+   "id": "boy_happy",
+   "category": "feel",
+   "intent": "happy",
+   "text": "¡Qué contento estoy!",
+   "file": "boy_happy.mp3",
+   "cooldownMs": 3000,
+   "ms": 1145
+  },
+  {
+   "id": "boy_love",
+   "category": "feel",
+   "intent": "love",
+   "text": "¡Te quiero mucho!",
+   "file": "boy_love.mp3",
+   "cooldownMs": 3000,
+   "ms": 830
+  },
+  {
+   "id": "boy_oops",
+   "category": "feel",
+   "intent": "oops",
+   "text": "¡Ay, perdón!",
+   "file": "boy_oops.mp3",
+   "cooldownMs": 2500,
+   "ms": 745
+  },
+  {
+   "id": "boy_go",
+   "category": "feel",
+   "intent": "go",
+   "text": "¡Vamos, vamos!",
+   "file": "boy_go.mp3",
+   "cooldownMs": 2500,
+   "ms": 880
+  },
+  {
+   "id": "boy_dance",
+   "category": "feel",
+   "intent": "dance",
+   "text": "¡A bailar!",
+   "file": "boy_dance.mp3",
+   "cooldownMs": 3000,
+   "ms": 576
+  },
+  {
+   "id": "boy_cart",
+   "category": "shop",
+   "intent": "cart",
+   "text": "¡Al carrito!",
+   "file": "boy_cart.mp3",
+   "cooldownMs": 2500,
+   "ms": 849
+  },
+  {
+   "id": "boy_all_bought",
+   "category": "shop",
+   "intent": "all_bought",
+   "text": "¡Ya lo tenemos todo!",
+   "file": "boy_all_bought.mp3",
+   "cooldownMs": 3000,
+   "ms": 1116
+  },
+  {
+   "id": "boy_pay",
+   "category": "shop",
+   "intent": "pay",
+   "text": "¿Cuánto es, por favor?",
+   "file": "boy_pay.mp3",
+   "cooldownMs": 4000,
+   "ms": 1116
+  },
+  {
+   "id": "boy_thanks",
+   "category": "shop",
+   "intent": "thanks",
+   "text": "¡Muchas gracias!",
+   "file": "boy_thanks.mp3",
+   "cooldownMs": 3000,
+   "ms": 1010
+  },
+  {
+   "id": "boy_smells",
+   "category": "shop",
+   "intent": "smells",
+   "text": "¡Qué bien huele!",
+   "file": "boy_smells.mp3",
+   "cooldownMs": 3000,
+   "ms": 770
+  },
+  {
+   "id": "boy_better",
+   "category": "shop",
+   "intent": "better",
+   "text": "¡Ya me encuentro mejor!",
+   "file": "boy_better.mp3",
+   "cooldownMs": 4000,
+   "ms": 1311
+  },
+  {
+   "id": "boy_found_you",
+   "category": "nature",
+   "intent": "found_you",
+   "text": "¡Te encontré!",
+   "file": "boy_found_you.mp3",
+   "cooldownMs": 2500,
+   "ms": 753
+  },
+  {
+   "id": "boy_fish",
+   "category": "nature",
+   "intent": "fish",
+   "text": "¡Ha picado uno!",
+   "file": "boy_fish.mp3",
+   "cooldownMs": 3000,
+   "ms": 849
+  },
+  {
+   "id": "boy_champions",
+   "category": "sport",
+   "intent": "champions",
+   "text": "¡Campeones, campeones, oé, oé, oé!",
+   "file": "boy_champions.mp3",
+   "cooldownMs": 9000,
+   "ms": 4439
+  },
+  {
+   "id": "song_sea_twinkle",
+   "category": "song",
+   "intent": "sing_sea",
+   "melodyRef": "twinkle_twinkle_little_star",
+   "lyrics": [
+    "Salto, corro sin parar,",
+    "con mi perro voy al mar.",
+    "Una ola me mojó",
+    "y mi gorra se llevó.",
+    "Salto, corro sin parar,",
+    "¡y mañana a jugar más!"
+   ],
+   "file": "song_sea_twinkle.mp3",
+   "cooldownMs": 15000,
+   "interruptible": true,
+   "ms": 17499
+  }
+ ]
+}

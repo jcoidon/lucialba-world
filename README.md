@@ -4,6 +4,12 @@ Un juego de casa de muñecas para el navegador.
 
 Los ladridos son grabaciones de dominio público (CC0) de freesound.org: Jace, fabiopx y UnderlinedDesigns.
 
+Las voces genéricas están hechas a partir del Sharvard Corpus (CC BY 3.0); más en `assets/audio/README.md`.
+
+## Voces
+
+`audio.js` decide qué suena cuando un personaje dice algo: `Habla.playIntent(quién, intención)`. Un minijuego no lo llama directamente: usa `anima()` al acertar un reto y `ayuda().dice('near_fall')` para una frase suelta. Las frases de cada sitio están en `VOCES_SITIO`. Los archivos y sus formatos, en `assets/audio/README.md`.
+
 ## Publicar
 
 Cada vez que se publique un cambio hay que subir el número `?v=` de los scripts en `index.html` (año, mes, día, hora y minuto). `actualiza.js` lo usa para saber que hay una versión nueva y recargar el juego en los móviles que lo tengan abierto.

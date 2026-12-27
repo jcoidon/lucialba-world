@@ -255,7 +255,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr)}
 .bande{position:relative;width:100%;max-width:460px;min-height:128px;background:#fff;border:4px dashed #e6c79c;border-radius:20px;padding:8px 8px 38px;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;align-items:center;gap:2px}.bande button{padding:0;min-height:0}.bande svg{height:46px;display:block}.bande .tot{position:absolute;right:14px;bottom:6px;font-size:22px;font-weight:600}
 .mond{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:420px}.mond button{padding:2px 4px;min-width:52px}.mond svg{height:60px;display:block}
 </style>
-<dialog id="dlg"></dialog><div id="aviso" role="status"></div>
+<div id="bocadillo" aria-hidden="true"></div><style>#bocadillo{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,24px);z-index:45;max-width:86vw;padding:10px 20px;background:#fff;border:4px solid #43203a;border-radius:26px;font-weight:600;font-size:20px;text-align:center;pointer-events:none;opacity:0;transition:opacity .2s,transform .2s}#bocadillo.ve{opacity:1;transform:translate(-50%,0)}@media(prefers-reduced-motion:reduce){#bocadillo{transition:none}}</style><dialog id="dlg"></dialog><div id="aviso" role="status"></div>
 <main id="vestidor" hidden>
 <style>
 .stage{position:sticky;top:0;z-index:1;background:#ffd35c;overflow:hidden;height:min(54vh,560px);min-height:300px}
@@ -277,6 +277,7 @@ h1{position:absolute;left:16px;top:12px;margin:0;font-size:24px;font-weight:600;
 .who button[aria-pressed=true]{border-color:var(--hot);box-shadow:0 0 0 3px var(--hot)}#dlg h3{margin:16px 0 0}#dlg .vans svg{height:100%}
 .act{position:absolute;right:12px;bottom:14px;display:grid;gap:8px}
 .act .g{background:var(--hot);color:#fff}
+#dicev{min-height:1.4em;margin:8px 0 0;font-weight:600}
 #panal{position:absolute;left:12px;top:100px;background:#fff8ef;border-radius:22px;padding:0 16px;box-shadow:0 3px 0 #0002}
 </style>
 <section class="stage" aria-label="Personaje">
@@ -311,47 +312,48 @@ h2{font-size:20px;font-weight:600;margin:20px 0 8px}#opts>h2:first-child{margin-
 </style>
 <section class="panel" id="panelV" aria-label="Armario"><div class="who" id="gente"></div><div class="tabs" id="tabs"></div><div id="opts"></div></section>
 </main>
-<script src="piezas.js?v=202612262150"></script>
-<script src="armario.js?v=202612262150"></script>
-<script src="armario2.js?v=202612262150"></script>
-<script src="familia.js?v=202612262150"></script>
-<script src="ladridos.js?v=202612262150"></script>
-<script src="rasgos.js?v=202612262150"></script>
-<script src="son.js?v=202612262150"></script>
-<script src="casa.js?v=202612262150"></script>
-<script src="perro.js?v=202612262150"></script>
-<script src="cocina.js?v=202612262150"></script>
-<script src="salon.js?v=202612262150"></script>
-<script src="ropero.js?v=202612262150"></script>
-<script src="juego.js?v=202612262150"></script>
-<script src="puertas.js?v=202612262150"></script>
-<script src="patio.js?v=202612262150"></script>
-<script src="tesoro.js?v=202612262150"></script>
-<script src="juegos.js?v=202612262150"></script>
-<script src="casa2.js?v=202612262150"></script>
-<script src="minijuegos.js?v=202612262150"></script>
-<script src="minijuegos2.js?v=202612262150"></script>
-<script src="voces.js?v=202612262150"></script>
-<script src="bebe-datos.js?v=202612262150"></script>
-<script src="bebe.js?v=202612262150"></script>
-<script src="bailes.js?v=202612262150"></script>
-<script src="super.js?v=202612262150"></script>
-<script src="cajas.js?v=202612262150"></script>
-<script src="panaderia.js?v=202612262150"></script>
-<script src="colegio-dibujos.js?v=202612262150"></script>
-<script src="colegio-datos.js?v=202612262150"></script>
-<script src="colegio-motores.js?v=202612262150"></script>
-<script src="colegio-juegos.js?v=202612262150"></script>
-<script src="colegio.js?v=202612262150"></script>
-<script src="gimnasio.js?v=202612262150"></script>
-<script src="farmacia.js?v=202612262150"></script>
-<script src="lago-dibujos.js?v=202612262150"></script>
-<script src="lago.js?v=202612262150"></script>
-<script src="casas.js?v=202612262150"></script>
-<script src="ciudad.js?v=202612262150"></script>
-<script src="casa-ui.js?v=202612262150"></script>
-<script src="casas-ui.js?v=202612262150"></script>
-<script src="atras.js?v=202612262150"></script>
+<script src="piezas.js?v=202612271130"></script>
+<script src="armario.js?v=202612271130"></script>
+<script src="armario2.js?v=202612271130"></script>
+<script src="familia.js?v=202612271130"></script>
+<script src="ladridos.js?v=202612271130"></script>
+<script src="rasgos.js?v=202612271130"></script>
+<script src="son.js?v=202612271130"></script>
+<script src="casa.js?v=202612271130"></script>
+<script src="perro.js?v=202612271130"></script>
+<script src="cocina.js?v=202612271130"></script>
+<script src="salon.js?v=202612271130"></script>
+<script src="ropero.js?v=202612271130"></script>
+<script src="juego.js?v=202612271130"></script>
+<script src="puertas.js?v=202612271130"></script>
+<script src="patio.js?v=202612271130"></script>
+<script src="tesoro.js?v=202612271130"></script>
+<script src="juegos.js?v=202612271130"></script>
+<script src="casa2.js?v=202612271130"></script>
+<script src="minijuegos.js?v=202612271130"></script>
+<script src="minijuegos2.js?v=202612271130"></script>
+<script src="voces.js?v=202612271130"></script>
+<script src="audio.js?v=202612271130"></script>
+<script src="bebe-datos.js?v=202612271130"></script>
+<script src="bebe.js?v=202612271130"></script>
+<script src="bailes.js?v=202612271130"></script>
+<script src="super.js?v=202612271130"></script>
+<script src="cajas.js?v=202612271130"></script>
+<script src="panaderia.js?v=202612271130"></script>
+<script src="colegio-dibujos.js?v=202612271130"></script>
+<script src="colegio-datos.js?v=202612271130"></script>
+<script src="colegio-motores.js?v=202612271130"></script>
+<script src="colegio-juegos.js?v=202612271130"></script>
+<script src="colegio.js?v=202612271130"></script>
+<script src="gimnasio.js?v=202612271130"></script>
+<script src="farmacia.js?v=202612271130"></script>
+<script src="lago-dibujos.js?v=202612271130"></script>
+<script src="lago.js?v=202612271130"></script>
+<script src="casas.js?v=202612271130"></script>
+<script src="ciudad.js?v=202612271130"></script>
+<script src="casa-ui.js?v=202612271130"></script>
+<script src="casas-ui.js?v=202612271130"></script>
+<script src="atras.js?v=202612271130"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -386,7 +388,7 @@ function ponerAlDia(d){
     for(const r in RASGOS)if(c[r]&&!RASGOS[r][1][c[r]])delete c[r];
     if(c.extra?.[0]==='gafas'){c.gafas=['redondas',c.extra[1]];c.extra=['nada',c.extra[1]]}
     for(const k in PIEZAS)if(!Array.isArray(c[k])||!PIEZAS[k][c[k][0]])c[k]=[...((START.p[i]||START.p[c.chico?1:0])[k]||BASE[k])];
-    c.piel||='#fcdcc3';c.num??=10;c.c2||='#ffffff';
+    if(i>4)Habla.asigna(c);c.piel||='#fcdcc3';c.num??=10;c.c2||='#ffffff';
   };
   d.p.forEach(completa);const antes=d.p.length;
   for(const i of[1,3]){const c=d.p[i];if(PIEZAS.abajo[c.abajo[0]].soloNina)c.abajo[0]='corto';if(PIEZAS.zapatos[c.zapatos[0]].soloNina)c.zapatos[0]='zapatillas';c.vestido[0]='nada'}
@@ -401,7 +403,7 @@ let s;
 function start(d){
   let l;try{const t=localStorage.getItem('vestidor');l=JSON.parse(t);if(l&&!l.houses)localStorage.setItem('vestidor_una_casa',t)}catch{} // copia de la partida de antes de haber varias casas
   s=ponerAlDia(d)||ponerAlDia(l)||ponerAlDia(structuredClone(START));
-  Son.voz(()=>s.perro.voz);
+  Son.voz(()=>s.perro.voz);Habla.iniciar(k=>k==='perro'?s.perro:s.p[+k.slice(1)]);
   Juego.iniciar(s,{guardar,ver,cat:k=>nombre(k,CAT[k][0])});
   Viviendas.actual(s).estado=Casa.iniciar(s.casa,{persona:i=>s.p[i],viven,mini:()=>s.mini,ponMini:m=>s.mini=m,perro:()=>s.perro,cara:busto,guardar,abrir:i=>{if(!viven().length)return Casas.nuevo();s.who=i;s.back=false;elige();ver('vestidor')}},SOLARES[s.houseId].pared);
   Casas.iniciar(s,{guardar,cara:busto,muestra,crear:nuevoP,editar:k=>{s.who=numero(k);s.back=false;if(k!=='perro')s.tab='quien';ver('vestidor')},
@@ -409,7 +411,7 @@ function start(d){
   // Portada: los niños y el perro tal como estén vestidos. Al tocar Jugar ya puede sonar la música
   const po=$('portada'),mu=(c,x)=>G(`translate(${x} 0) scale(.4) translate(-448 -1062)`,capas({...c,cara:['risa',c.cara[1]]},false));
   po.querySelector('.grupo').innerHTML=mu(s.p[0],-225)+mu(s.p[1],145)+mu(s.p[4],-40)+G('translate(285 10) scale(.8)',perroDir(s.perro));
-  $('jugar').onclick=()=>{Son.toca('reto');po.classList.add('va');setTimeout(()=>po.hidden=true,400)};
+  $('jugar').onclick=()=>{Son.toca('reto');Casa.saluda();po.classList.add('va');setTimeout(()=>po.hidden=true,400)};
 }
 const cur=()=>s.who===2?s.perro:s.p[s.who>2?s.who-1:s.who], idx=()=>s.who>2?s.who-1:s.who, chica=()=>s.who===0||s.who===3||s.who===5||(s.who>5&&!cur().chico), hombre=()=>s.who===4||(s.who>5&&cur().chico&&/mayor|abu/.test(cur().edad));
 const PESTB=/^b(pelo|gorro|boca|ropa|panal|pies|manta)$/;
@@ -470,7 +472,10 @@ const ojosBP=()=>['ojo','ceja','nariz','marca'].map(r=>{const[t,l,def]=RASGOS[r]
 const facciones=()=>Object.entries(RASGOS).map(([r,[t,l,def]])=>`<h2>${t}</h2><div class="items">${Object.entries(l).map(([v,o])=>`<button data-ras="${r}:${v}" aria-pressed="${(cur()[r]||def)===v}">${carita({...cur(),[r]:v},r==='forma')}${o[0]}</button>`).join('')}</div>`+(r==='ojo'?`<h3>Color de ojos</h3>`+sw(EYE,cur().cara[1],'col','Color','cara'):'')).join('');
 const regla=(k,t,a,b,min,max)=>`<div class="reg"><label for="r_${k}">${t}</label><input type="range" id="r_${k}" data-reg="${k}" min="${min}" max="${max}" step=".05" value="${cur()[k]||1}"><div><span>${a}</span><span>${b}</span></div></div>`;
 const cuerpoP=()=>`<h2>A su medida</h2>`+regla('alt','Altura','Más bajo','Más alto',.85,1.15)+regla('anc','Anchura','Más delgado','Más ancho',.85,1.3)+regla('pie','Piernas','Cortas','Largas',.75,1.25)+`<button class="quita" data-normal="1">Como al principio</button>`;
-const quien=()=>{const c=cur();if(s.who<6)return`<h2><label for="nomP">¿Cómo se llama?</label></h2><input id="nomP" maxlength="14" autocomplete="off" placeholder="Escribe un nombre" value="${c.nom||''}">`;return`<h2><label for="nomP">¿Cómo se llama?</label></h2><input id="nomP" maxlength="14" autocomplete="off" placeholder="Escribe un nombre" value="${c.nom||''}"><h2>¿Quién es en la familia?</h2><div class="vz">${Object.entries(ROLES).map(([k,r])=>`<button data-rol="${k}" aria-pressed="${k===c.rol}">${r.n[c.chico?1:0]}</button>`).join('')}</div><h2>¿Es chico o chica?</h2><div class="vz"><button data-chico="0" aria-pressed="${!c.chico}">Chica</button><button data-chico="1" aria-pressed="${!!c.chico}">Chico</button></div><h2>¿Qué edad tiene?</h2><div class="vz">${Object.entries(EDADES).map(([k,e])=>`<button data-edad="${k}" aria-pressed="${k===c.edad}">${e[c.chico?0:1]}</button>`).join('')}</div>${c.edad==='bebe'?'<p>Su cuna está en el cuarto de papá y mamá, y su trona y su biberón, en la cocina. Llévalo a brazos soltándolo encima de alguien.</p>':''}<h2>¿No te convence?</h2><div class="vz"><button data-otra="1">Otra cara al azar</button><button data-borra="1">Borrar personaje</button></div>`};
+// Qué voz tiene: la de alguien de la familia que haya grabado la suya, la de los archivos del juego o la suave del aparato
+const vozP=()=>{const c=cur(),v=c.voz||Habla.asigna(c),l=Habla.familia(c),b=(k,t)=>`<button data-vp="${k}" aria-pressed="${k===v.voicePresetId}">${t}</button>`;
+  return`<h2>¿Qué voz tiene?</h2><div class="vz">${l.length?b('familia','Voz de familia'):''}${b('generica','Voz genérica')}${b('suave','Voz suave')}<button data-oye="1">Escuchar</button></div>${v.voicePresetId==='familia'&&l.length>1?`<h3>¿La de quién?</h3><div class="vz">${l.map(k=>`<button data-vd="${k}" aria-pressed="${k===v.customVoicePack}">${Casas.nombre(k)}</button>`).join('')}</div>`:''}<p id="dicev" role="status"></p>`};
+const quien=()=>{const c=cur();if(s.who<6)return`<h2><label for="nomP">¿Cómo se llama?</label></h2><input id="nomP" maxlength="14" autocomplete="off" placeholder="Escribe un nombre" value="${c.nom||''}">`;return`<h2><label for="nomP">¿Cómo se llama?</label></h2><input id="nomP" maxlength="14" autocomplete="off" placeholder="Escribe un nombre" value="${c.nom||''}"><h2>¿Quién es en la familia?</h2><div class="vz">${Object.entries(ROLES).map(([k,r])=>`<button data-rol="${k}" aria-pressed="${k===c.rol}">${r.n[c.chico?1:0]}</button>`).join('')}</div><h2>¿Es chico o chica?</h2><div class="vz"><button data-chico="0" aria-pressed="${!c.chico}">Chica</button><button data-chico="1" aria-pressed="${!!c.chico}">Chico</button></div><h2>¿Qué edad tiene?</h2><div class="vz">${Object.entries(EDADES).map(([k,e])=>`<button data-edad="${k}" aria-pressed="${k===c.edad}">${e[c.chico?0:1]}</button>`).join('')}</div>${c.edad==='bebe'?'<p>Su cuna está en el cuarto de papá y mamá, y su trona y su biberón, en la cocina. Llévalo a brazos soltándolo encima de alguien.</p>':''}${vozP()}<h2>¿No te convence?</h2><div class="vz"><button data-otra="1">Otra cara al azar</button><button data-borra="1">Borrar personaje</button></div>`};
 // Quita lo que no le corresponde al cambiar de chica a chico o de edad
 function ajusta(c){for(const k in PIEZAS)if(c.chico&&PIEZAS[k][c[k][0]]?.soloNina)c[k][0]={abajo:'corto',zapatos:'zapatillas',pelo:'corto',arriba:'camiseta'}[k]||BASE[k]?.[0]||'nada';if(c.chico)c.vestido[0]='nada';if(!c.chico||!/mayor|abu/.test(c.edad))c.barba[0]='nada';delete c.dia}
 function azarCara(c){for(const r in RASGOS){const l=Object.keys(RASGOS[r][1]).filter(v=>v!=='arrugas');c[r]=r==='marca'&&Math.random()<.6?'nada':any(l)}if(c.edad==='abu')c.marca='arrugas';c.piel=any(SKIN);c.cara=[any(['pestanas','sencilla','risa','dientes','timida']),any(EYE)];if(c.chico&&c.cara[0]==='pestanas')c.cara[0]='sencilla';
@@ -482,18 +487,19 @@ function ponEdad(c,e){c.edad=e;ajusta(c);if(e==='bebe'&&!c.bb){ponBB(c);c.piel=B
 const PEINA={hija:['coletas','#e8b95a'],hermana:['larga','#c9502e'],prima:['rizosLargos','#4a2c26'],amiga:['larga','#2b222c'],tia:['mama','#e8b95a'],vecina:['mama','#4a2c26']};
 function muestra(rol,chico){const e=ROLES[rol].edades[0],c=structuredClone(START.p[(e==='nene'||e==='bebe'?0:2)+(chico?1:0)]);for(const k in PIEZAS)c[k]??=[...BASE[k]];Object.assign(c,{cr:1,chico,rol,num:10,c2:'#ffffff'});if(PEINA[rol])c.pelo=[chico?c.pelo[0]:PELO[PEINA[rol][0]]?PEINA[rol][0]:c.pelo[0],PEINA[rol][1]];if(chico&&e!=='nene'&&rol!=='madre')c.barba=['nada','#8a5540'];ponEdad(c,e);return dibBusto(c)}
 function nuevoP(rol,chico){const c={cr:1,nom:'',rol,edad:'nene',chico:rol==='bebe'?+(Math.random()<.5):chico,num:10,c2:'#ffffff'};for(const k in PIEZAS)c[k]=[...((START.p[c.chico?1:0])[k]||BASE[k])];azarCara(c);const libre=t=>Object.entries(PIEZAS[t]).filter(([i,p])=>!p.oculta&&!p.nada&&!PRECIO[t]?.[i]&&(!c.chico||!p.soloNina)&&!/pijama|conejitos|fut/.test(i)).map(([i])=>i);for(const t of['arriba','abajo','zapatos'])c[t]=[any(libre(t)),any(PAL.filter(x=>x!==ARCO))];c.extra=['nada','#f7c531'];
-  ponEdad(c,ROLES[rol].edades[0]);if(c.edad==='bebe')azarBB(c);
+  ponEdad(c,ROLES[rol].edades[0]);if(c.edad==='bebe')azarBB(c);Habla.asigna(c);
   let i=s.p.findIndex((x,n)=>n>4&&x.fuera);if(i<0)i=s.p.length;s.p[i]=c;if(!Viviendas.asigna(s,'p'+i,s.houseId))return void(c.fuera=1);s.who=i+1;s.tab='quien';s.back=false;Casa.alta('p'+i);Son.toca('magia');ver('vestidor');draw(true);$('gente').scrollLeft=1e4;Juego.ev('crea')}
 $('panelV').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,c=cur(),k='p'+idx(),t=$('tabs').scrollLeft;let y;
   if(d.nuevo)return Casas.nuevo();
+  if(d.vp||d.vd||d.oye){if(d.vp)c.voz.voicePresetId=d.vp;if(d.vd)c.voz.customVoicePack=d.vd;Habla.asigna(c);draw();Habla.prepara([k]);const q=Object.keys(d)[0];document.querySelector(`#opts [data-${q}="${d[q]}"]`)?.focus({preventScroll:true});const r=Habla.deLista(k,['hola','casa','risa','yuju'],{ya:1});$('dicev').textContent=r?.text||'';return}
   if(d.ras){const[r,v]=d.ras.split(':');c[r]=v;s.back=false;y=1}else if(d.normal){delete c.alt;delete c.anc;delete c.pie;y=1}
   else if(d.bb){const[r,i,v]=d.bb.split(':');c.bb[r][i]=v;s.back=false;if(r!=='blanket_back')duerme=false;y=1}else if(d.panal){panalNuevo();s.back=false;y=1}else if(d.duerme){duerme=d.duerme==='1';s.back=false;y=1}
   else if(d.chico){if(+d.chico!==+!!c.chico){c.chico=+d.chico;peina(c)}ajusta(c);if(c.chico&&c.cara[0]==='pestanas')c.cara[0]='sencilla';y=1}else if(d.edad){ponEdad(c,d.edad);y=1}else if(d.rol){const e=ROLES[d.rol].edades;c.rol=d.rol;if(!e.includes(c.edad))ponEdad(c,e[0]);y=1}else if(d.otra){azarCara(c);if(bebe())azarBB(c);y=1}
   else if(d.borra)return Casas.borrar(k);
-  if(!y)return;if(s.who>5)Casa.alta(k);draw(true);$('tabs').scrollLeft=t;const pz=d.panal||d.bb?.startsWith('diaper');if(pz)Juego.ev('panal');Son.toca(pz?'panal':d.duerme==='1'?'duerme':'viste');const q=Object.keys(d)[0];document.querySelector(`#opts [data-${q}="${d[q]}"]`)?.focus({preventScroll:true})});
+  if(!y)return;if(s.who>5){Habla.asigna(c);Casa.alta(k)}draw(true);$('tabs').scrollLeft=t;const pz=d.panal||d.bb?.startsWith('diaper');if(pz)Juego.ev('panal');Son.toca(pz?'panal':d.duerme==='1'?'duerme':'viste');const q=Object.keys(d)[0];document.querySelector(`#opts [data-${q}="${d[q]}"]`)?.focus({preventScroll:true})});
 $('panelV').addEventListener('input',e=>{const r=e.target.dataset?.reg;if(r){cur()[r]=+e.target.value;$('doll').innerHTML=retrato();guardar();return}if(e.target.id==='nomP'){cur().nom=Viviendas.limpia(e.target.value,14);guardar();Casa.alta('p'+idx())}});
 function guardar(){try{localStorage.setItem('vestidor',JSON.stringify(s))}catch{}}
-function ver(v){duerme=false;for(const i of['casa','vestidor','tienda'])$(i).hidden=v!==i;scrollTo(0,0);v==='casa'?Casa.mostrar():v==='vestidor'&&draw()}
+function ver(v){duerme=false;Habla.cambiaEscena();for(const i of['casa','vestidor','tienda'])$(i).hidden=v!==i;scrollTo(0,0);v==='casa'?Casa.mostrar():v==='vestidor'&&draw()}
 $('volver').onclick=()=>ver('casa');
 function poner(k,i){
   cur()[k][0]=i;if(s.who===2)return;
@@ -512,7 +518,7 @@ document.addEventListener('click',e=>{
   if(d.item&&!Juego.tiene(d.cat,d.item)){const w=s.who;return Juego.compra(d.cat,d.item,()=>{s.who=w;poner(d.cat,d.item);draw(true);Juego.ev('viste')})}
   if(d.who)s.who=+d.who;else if(d.tab)s[s.who===2?'dtab':'tab']=d.tab;else if(d.item)poner(d.cat,d.item);
   else if(d.col)cur()[d.cat][1]=d.col;else if(d.piel)cur().piel=d.piel;else if(d.c2)cur().c2=d.c2;else if(d.num)cur().num=Math.max(0,Math.min(99,+cur().num+ +d.num));else return;
-  draw(!!d.item);$('tabs').scrollLeft=t;Son.toca(d.who?({2:'guau',3:'p2',4:'p3',5:'p0'}[d.who]||(+d.who>5?(hombre()?'p3':/mayor|abu/.test(cur().edad)?'p2':cur().chico?'p1':'p0'):'p'+d.who)):d.item||d.col||d.c2||d.piel?'viste':'tic');if(d.item||d.col||d.c2||d.num)Juego.ev('viste');
+  draw(!!d.item);$('tabs').scrollLeft=t;Son.toca(d.who?({2:'guau',3:'p2',4:'p3',5:'p0'}[d.who]||(+d.who>5?(hombre()?'p3':/mayor|abu/.test(cur().edad)?'p2':cur().chico?'p1':'p0'):'p'+d.who)):d.item||d.col||d.c2||d.piel?'viste':'tic');if(d.item||d.col||d.c2||d.num)Juego.ev('viste');if(d.item&&s.who!==2&&Math.random()<.4)Habla.deLista(clave(s.who),['guapa'],{a:.2,modo:'libre'});
   const a=['who','tab','item','col','piel','c2','num'].find(k=>d[k]);document.querySelector(`[data-${a}="${d[a]}"]`+(d.cat?`[data-cat="${d.cat}"]`:''))?.focus({preventScroll:true});
 });
 $('opts').addEventListener('input',e=>{if(e.target.id!=='num')return;const v=e.target.value.replace(/\D/g,'').slice(0,2);e.target.value=v;if(v==='')return;cur().num=+v;$('doll').innerHTML=retrato();guardar();Juego.ev('viste')});
