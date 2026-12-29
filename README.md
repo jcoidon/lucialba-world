@@ -18,7 +18,7 @@ Todas las casas usan las mismas habitaciones y muebles (`HABS`, `MUEBLES` y `cas
 
 ## Dónde está cada personaje
 
-`quien.js` guarda en `s.sitios` quién está de visita en un sitio de la ciudad; los demás están en su casa. Pone las caras en el mapa, la ficha para mandar a alguien a otro sitio y, en la portada de cada sitio, la tira «Han venido». Vale solo con que el sitio tenga `abre` en `LUGARES`. Quien ha salido no se ve en su casa hasta que vuelve.
+`quien.js` guarda en `s.sitios` quién está de visita en un sitio de la ciudad; los demás están en su casa. Pone las caras en el mapa, el modo de elegir destino tocando el mapa, la cuadrícula «Ver todos», la franja «¿Dónde están?» y, en la portada de cada sitio, la tira «Han venido». Vale solo con que el sitio tenga `abre` en `LUGARES`. Quien ha salido no se ve en su casa hasta que vuelve.
 
 ## Juegos por edades
 

@@ -13,7 +13,7 @@ function vuelve(){
   const d=document.querySelector('dialog[open]');
   if(d)return d.close();
   if(ve('mini'))return PARQUE.atras()||CAFETERIA.atras()||$('matras')?.click(); // en el parque y la cafetería, primero a la zona de la que se venía
-  if(ve('ciudad'))return $('catras').click();
+  if(ve('ciudad'))return Quien.atras()||$('catras').click();
   if(ve('tienda'))return $('tvolver').click();
   if(ve('vestidor'))return $('volver').click();
   if(Casa.cierraMenu())return;
