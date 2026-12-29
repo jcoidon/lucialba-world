@@ -166,6 +166,6 @@ function hub(){return`<div class="hubS"><div class="pasv"><svg viewBox="0 0 1232
 ${Object.values(OBJETOS).map(o=>`<rect data-g="gim_${o.juego}" class="rothub" x="${o.x}" y="${o.y}" width="${o.w}" height="${o.h}" fill="#0000"/>`).join('')}${juegos.map(g=>{const[a,b]=ROT[g.id.slice(4)],W=g.n.length*10.5+28;return`<g data-g="${g.id}" class="rothub">${R(a-W/2,b-18,W,36,18,'#e5396f',3,'#fff')}<text x="${a}" y="${b+7}" text-anchor="middle" font-size="19" font-weight="600" fill="#fff">${g.n}</text></g>`}).join('')}
 ${sed()?`<g data-g="gim_agu" class="rothub">${P('M668 330H800Q812 330 812 342V398Q812 410 800 410H700L668 440L676 410H668Q656 410 656 398V342Q656 330 668 330Z','#fff',4,{l:'#43203a'})}<text x="734" y="364" text-anchor="middle" font-size="21" font-weight="600" fill="#43203a">¡Qué sed!</text><text x="734" y="392" text-anchor="middle" font-size="18" font-weight="600" fill="#e5396f">+${SED} monedas</text></g>`:''}</svg></div></div>
 <div class="hubB hubG">${juegos.map(g=>`<button data-g="${g.id}" style="background:${g.c}">${pon('',g.ico,g.vb)}<b>${g.n}</b></button>`).join('')}</div>`}
-return{ut:{atleta,manos,tubo,toque},n:'Gimnasio',juegos,hub,alAbrir:SUPERMERCADO.alAbrir,OBJETOS,SED};
+return{ut:{atleta,manos,tubo,toque},n:'Gimnasio',juegos,hub,alAbrir:SUPERMERCADO.alAbrir,OBJETOS,SED,manc,rusa};
 })();
 RETOS.splice(14,0,{id:'gimnasio',t:'En la ciudad: entrena en el gimnasio',m:15,ev:'gim',ok:()=>1},{id:'gimcuatro',t:'Prueba los cuatro minijuegos del gimnasio',m:25,ev:'gim',dist:4,n:4});
