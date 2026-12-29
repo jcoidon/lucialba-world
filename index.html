@@ -96,7 +96,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr)}
 #dlg .gr svg{height:190px;max-width:100%}#dlg .peq svg{height:110px;opacity:.6}#dlg .moneda svg{height:130px;width:130px}
 .bts{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap}.bts button{border-radius:22px;padding:0 20px;background:#f7e3d1}.bts .g{background:var(--hot);color:#fff}
 .re{list-style:none;margin:12px 0;padding:0;display:grid;gap:10px;text-align:left}.re li{display:flex;gap:10px;justify-content:space-between;align-items:center;background:#fff;border:3px solid var(--line);border-radius:16px;padding:10px 12px}.pz{flex:none;font-weight:600}
-#aviso{position:fixed;z-index:9;left:50%;bottom:92px;transform:translate(-50%,240px);background:var(--ink);color:#fff;border-radius:24px;padding:12px 20px;width:max-content;max-width:90vw;text-align:center;transition:transform .3s;pointer-events:none}#aviso.ver{transform:translate(-50%,0)}#aviso b{font-weight:600}
+#aviso{position:fixed;z-index:60;left:50%;bottom:92px;transform:translate(-50%,240px);background:var(--ink);color:#fff;border-radius:24px;padding:12px 20px;width:max-content;max-width:90vw;text-align:center;transition:transform .3s;pointer-events:none}#aviso.ver{transform:translate(-50%,0)}#aviso b{font-weight:600}
 </style>
 <section id="tienda" hidden aria-label="Tienda"><div class="tol"><div><h1>Tienda</h1><span class="mon"></span></div><button id="tvolver">Volver a casa</button></div><div class="tcu"><div id="tgru"></div><div class="tabs" id="ttabs"></div><div id="tlista"></div></div></section>
 <section id="ciudad" hidden aria-label="Ciudad"></section>
@@ -232,6 +232,15 @@ main{display:grid;grid-template-columns:minmax(0,1fr)}
 #placas .placa{position:absolute;z-index:1;transform:translate(-50%,-50%);display:flex;align-items:center;width:max-content;max-width:150px;background:var(--hot);color:#fff;border:3px solid #fff;border-radius:16px;box-shadow:0 4px 0 #0003}
 #placas .estoy{background:var(--ink)}#placas .libre{background:#e6b588;color:var(--ink);border-color:#8a5a35;border-radius:10px;transform:translate(-50%,-50%) rotate(-3deg)}
 #placas .placa button{position:relative;min-height:44px;border-radius:14px}#placas .entra{flex:1;padding:3px 4px 3px 12px;font-weight:600;font-size:15px;line-height:1.1;text-align:center;overflow-wrap:break-word}#placas .libre .entra{padding:3px 16px;font-size:17px}#placas .lapiz{flex:none;width:42px;padding:7px}.lapiz svg{display:block;width:28px;height:28px;padding:4px;background:#fff8ef;border-radius:50%}
+/* Objetos, mochila y sorpresas (objetos.js) */
+.objs .ob{cursor:grab;touch-action:none}.objs .ob:focus-visible{outline:4px solid #43203a}.objs .cu,.sorp .cu{transform-box:fill-box;transform-origin:50% 100%}.objs .coge{filter:drop-shadow(0 12px 5px #43203a55)}.alegre{animation:alegre .5s ease-out 2}@keyframes alegre{50%{transform:translateY(-14px)}}
+.mochi{position:absolute;z-index:3;top:8px;right:8px;width:64px;height:64px;border-radius:50%;background:#fffaf0ee;border:3px solid var(--line);padding:4px;touch-action:none}.mochi svg{display:block;width:100%;height:100%}.mochi span{position:absolute;right:-5px;bottom:-5px;min-width:25px;height:25px;line-height:25px;border-radius:13px;background:var(--hot);color:#fff;font-size:15px;font-weight:600}.mochi span:empty{display:none}.mochi.sobre{background:#fff3a8;transform:scale(1.2)}
+#casa>.mochi{top:auto;bottom:104px}#casa[data-modo=decorar]>.mochi{display:none}
+.bandm{position:absolute;z-index:4;top:78px;right:8px;width:min(340px,calc(100% - 16px));max-height:calc(100% - 84px);overflow:auto;background:#fffaf0;border:3px solid var(--line);border-radius:22px;padding:10px;box-shadow:0 8px 24px #0003}#casa>.bandm{top:auto;bottom:176px;max-height:calc(100% - 260px)}.hm{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.hm button{touch-action:none;background:#fff;border:2px solid var(--line);border-radius:14px;padding:4px 2px;min-width:0}.hm svg{display:block;width:100%;height:50px;pointer-events:none}.hm b{display:block;font-size:12px;font-weight:500;line-height:1.1;overflow-wrap:anywhere}.hm p{grid-column:1/-1;margin:4px;font-size:16px}.bandm .pie{margin:8px 4px 0;font-size:14px}
+.lleva{position:fixed;z-index:70;width:96px;height:100px;margin:-60px 0 0 -48px;pointer-events:none}.lleva svg{width:100%;height:100%;filter:drop-shadow(0 8px 4px #43203a55)}
+.sorp{position:absolute;z-index:3;width:clamp(54px,7%,84px);transform:translate(-50%,-100%);background:none;padding:0}.sorp svg{display:block;width:100%}.bote{animation:bote 1.8s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}@keyframes bote{0%,60%,100%{transform:none}70%{transform:scale(1.07,.92)}80%{transform:translateY(-12px) scale(.96,1.05)}90%{transform:scale(1.04,.97)}}.chispa{animation:chispa 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 50%}@keyframes chispa{50%{transform:scale(.35);opacity:.3}}.luz_{animation:luz_ 1.8s ease-in-out infinite}@keyframes luz_{50%{opacity:.45}}
+#dlg .packs{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}#dlg .packs svg{height:130px;width:min(30%,130px)}#dlg .packs svg:only-child{width:170px;height:180px}
+@media(max-height:500px){.mochi{width:52px;height:52px;top:4px;right:4px}.bandm{top:60px}#casa>.mochi{bottom:auto;top:66px}#casa>.bandm{bottom:auto;top:66px;right:64px;max-height:calc(100dvh - 74px)}}@media(prefers-reduced-motion:reduce){.bote,.chispa,.luz_,.alegre{animation:none}}
 .rotulo{display:flex;gap:8px;justify-content:center;flex:1}.barra .rotulo button{display:flex;align-items:center;gap:6px;padding:0 12px;font-weight:600}.rotulo svg{width:22px;height:22px;flex:none}#nomcasa span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#casa[data-modo=decorar] .rotulo{visibility:hidden}
 @media(max-width:700px){.barra{flex-wrap:wrap}.rotulo{order:3;flex:0 0 100%;justify-content:space-between}}
 #nomC{width:100%;max-width:300px;height:50px;padding:0 14px;font:500 20px Fredoka,sans-serif;color:var(--ink);background:#fff;border:3px solid var(--line);border-radius:14px}.cuenta{display:flex;justify-content:space-between;max-width:300px;margin:4px auto 0;padding:0 6px;font-size:14px}#malC{color:#b3174f;font-weight:600}
@@ -380,6 +389,8 @@ h2{font-size:20px;font-weight:600;margin:20px 0 8px}#opts>h2:first-child{margin-
 <script src="parque.js?v=202612291600"></script>
 <script src="casas.js?v=202612291600"></script>
 <script src="ciudad.js?v=202612291600"></script>
+<script src="objetos-datos.js?v=202612291600"></script>
+<script src="objetos.js?v=202612291600"></script>
 <script src="casa-ui.js?v=202612291600"></script>
 <script src="casas-ui.js?v=202612291600"></script>
 <script src="quien.js?v=202612291600"></script>
@@ -436,9 +447,10 @@ function start(d){
   s=ponerAlDia(d)||ponerAlDia(l)||ponerAlDia(structuredClone(START));
   Son.voz(()=>(Viviendas.perro(s,ladra)||s.perro).voz);
   Juego.iniciar(s,{guardar,ver,cat:k=>nombre(k,CAT[k][0])});
-  Viviendas.actual(s).estado=Casa.iniciar(s.casa,{persona:i=>s.p[i],viven:()=>viven().filter(k=>!s.sitios[k]),mini:()=>s.mini,ponMini:m=>s.mini=m,perro:k=>Viviendas.perro(s,k),ladra:k=>ladra=k,cara:busto,guardar,abrir:i=>{if(!viven().length)return Casas.nuevo();s.who=esPerro(i)?numero(i):i;s.back=false;elige();ver('vestidor')}},SOLARES[s.houseId].pared);
+  Objetos.prepara(s,{guardar});
+  Viviendas.actual(s).estado=Casa.iniciar(s.casa,{persona:i=>s.p[i],casa:()=>s.houseId,viven:()=>viven().filter(k=>!s.sitios[k]),mini:()=>s.mini,ponMini:m=>s.mini=m,perro:k=>Viviendas.perro(s,k),ladra:k=>ladra=k,cara:busto,guardar,abrir:i=>{if(!viven().length)return Casas.nuevo();s.who=esPerro(i)?numero(i):i;s.back=false;elige();ver('vestidor')}},SOLARES[s.houseId].pared);
   Casas.iniciar(s,{guardar,cara:busto,muestra,crear:nuevoP,editar:k=>{s.who=numero(k);s.back=false;if(esPerro(k))s.dtab='dnombre';else s.tab='quien';ver('vestidor')},
-    mudado(){elige();guardar();if($('vestidor').hidden)return Casa.mostrar();viven().length?draw():ver('casa')}});ver('casa');guardar();
+    mudado(){elige();guardar();if($('vestidor').hidden)return Casa.mostrar();viven().length?draw():ver('casa')}});ver('casa');Objetos.iniciar();guardar();
   // Portada: los niños y el perro tal como estén vestidos. Al tocar Jugar ya puede sonar la música
   const po=$('portada'),mu=(c,x)=>G(`translate(${x} 0) scale(.4) translate(-448 -1062)`,capas({...c,cara:['risa',c.cara[1]]},false));
   po.querySelector('.grupo').innerHTML=mu(s.p[0],-225)+mu(s.p[1],145)+mu(s.p[4],-40)+G('translate(285 10) scale(.8)',perroDir(s.perro));

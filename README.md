@@ -31,3 +31,11 @@ Un minijuego con `edades:1` (ver `farmacia.js`) lleva selector de edad: Pequeño
 ## El parque
 
 `parque.js` une cuatro zonas (columpios, deportes, monopatín y lago) con carteles de madera. En `ZONAS` están los enlaces (`leftTarget`, `rightTarget`), el sitio de cada cartel y lo que se toca. `parque-juegos.js` lleva los minijuegos y sus niveles (`NIV_…`), y `parque-dibujos.js`, los dibujos. El lago sigue en `lago.js`: el parque le pone la escena y los carteles. Cada zona tiene un reto del día que da `PREMIO` monedas más, dentro del tope diario. El botón Atrás vuelve primero a la zona de la que se venía (`PARQUE.atras()`).
+
+## Objetos, mochila y sorpresas
+
+`objetos-datos.js` tiene los datos: `OBJ` (nombre, dibujo y tipo de cada objeto: `c` se come, `x` es de sorpresa), `SCENE_ITEMS` (qué hay en cada sitio y dónde), `openableContainers` (las cajas que se abren y lo que guardan), `APOYOS` (mesas, estantes y suelo donde se posan las cosas), `surpriseCatalog` y `dropTimer`. `objetos.js` tiene el motor, que se engancha solo a la portada de cada sitio por el nombre de su imagen. En la casa, las cajas son muebles y los objetos funcionan como los juguetes (`casa-ui.js`).
+
+- Para un sitio nuevo basta con añadirlo a `SCENE_ITEMS`, `openableContainers` y `APOYOS` con el nombre de su imagen, sin `.jpg`. Los personajes de la portada deben dibujarse con `ayuda().mu`.
+- Añadir objetos siempre al final de cada lista: su número es su nombre en las partidas guardadas.
+- Se guarda en `s.obj` (posiciones, cajas abiertas y mochila) y `s.sorp` (sorpresas y cuándo sale la próxima). Al abrir el juego, `repara()` devuelve a su sitio lo que se haya perdido.
