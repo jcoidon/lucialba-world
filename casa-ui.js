@@ -445,8 +445,8 @@ const ayudaMini={sitio:'',guarda,vuelve(){this.sitio='';Habla.calla();pinta()},p
   // Alguien de la casa (o el que se diga: 0 a 4) dice en voz alta una de las frases, más las del sitio donde se juega. No repite la frase anterior. Devuelve [lo que dice, cuánto esperar]
   anima(i,ks){ks=[...ks,...(VOCES_SITIO[this.sitio]?.bien||[])];const l=(i==null?hablan():['p'+i]).flatMap(k=>ks.map(c=>[k,A_SU_MODO[Habla.perfil(k).customVoicePack]?.[c]||c])).filter(([k,c])=>Habla.tiene(k,c)),
     l1=l.filter(([k,c])=>!Habla.fria(k,c)&&Habla.intencion(c)!==this.ult),[k,c]=any(l1.length?l1:l.length?l:[['p0','logro']]),r=Habla.playIntent(k,c,{a:.3,ya:1});this.ult=Habla.intencion(c);return[r?.text||texto('p0','logro'),Math.max(1500,(r?.ms||1800)+250)]}};
-// Quién habla en los juegos: los que viven en esta casa, menos los bebés; si no vive nadie, los de siempre
-const hablan=()=>{const l=PERS.filter(k=>!esBebe(k));return l.length?l:['p0','p1','p3','p4']},az_=l=>l.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+// Quién habla en los juegos: los que han venido al sitio; si no, los que están en esta casa, y si no hay nadie, los de siempre. Los bebés y los perros no
+const hablan=()=>{const habla=k=>!esPerro(k)&&!esBebe(k),v=(ayudaMini.sitio?Quien.visitas():[]).filter(habla),l=v.length?v:PERS.filter(habla);return l.length?l:['p0','p1','p3','p4']},az_=l=>l.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
 // Los de siempre tienen sitio en todas las casas; donde no viven están FUERA, un cuarto que no existe
 const DE_SIEMPRE=['p0','p1','p2','p3','p4','perro'], FUERA='fuera';
 // Alguien llega a esta casa, creado o de mudanza
@@ -465,7 +465,7 @@ window.Casa={
   iniciar(h,v,c){vest=v;return carga(h,c)},
   // Pasa a otra casa: se deja lo que se estaba haciendo y se carga su estado (o uno nuevo, desde la plantilla)
   cambia(h,c){Habla.calla();arr=null;menu=null;sel=null;modo='jugar';cual_=false;ultimo=0;for(const q in llora)clearInterval(llora[q]);for(const e in EST)delete EST[e];for(const q in BIEN)delete BIEN[q];return carga(h,c)},
-  alta(k){const nuevo=!H.q[k]||H.q[k].h===FUERA;llega(k,nuevo?lim((visto().reduce((a,b)=>a+b)/2||800),lados()[0]+200,lados()[1]-200)+([0,-190,190,-360,360][+k.match(/\d+/)%5]||0):undefined);guarda()},
+  alta(k){if(!vest.viven().includes(k))return;const nuevo=!H.q[k]||H.q[k].h===FUERA;llega(k,nuevo?lim((visto().reduce((a,b)=>a+b)/2||800),lados()[0]+200,lados()[1]-200)+([0,-190,190,-360,360][+k.match(/\d+/)%5]||0):undefined);guarda()},
   baja(k){delete EST.llora?.[k];for(const q of PERS)if(H.q[q].br===k){delete H.q[q].br;H.q[q].y=950}for(const l of DE_SIEMPRE.includes(k)?[PERS]:[PERS,PERSONAS]){const i=l.indexOf(k);if(i>=0)l.splice(i,1)}if(DE_SIEMPRE.includes(k))H.q[k]={x:0,y:0,h:FUERA};else delete H.q[k];if(menu===k)menu=null;ultimo=0;guarda()},
   // Al llegar a casa saluda alguien de los que están en la habitación
   saluda(){setTimeout(()=>{const l=PERS.filter(k=>aqui(k)&&!DORMIR[H.q[k].en]);if(l.length&&!arr&&!$('casa').hidden)frase(any(l),H.noche?['hola','casa']:['hola','casa','dias'],0,0,'libre')},900)},

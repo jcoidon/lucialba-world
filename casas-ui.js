@@ -26,13 +26,13 @@ function estrenar(id){Son.toca('timbre');
 function entra(id){
   if(!Viviendas.busca(s,id))return estrenar(id);
   const primera=!Viviendas.busca(s,id).estado;
-  if(s.houseId!==id){s.houseId=id;const h=aqui();h.estado=Casa.cambia(h.estado,SOLARES[id].pared);if(primera)for(const k of h.characters)h.estado.q[k].x+=1330} // si ya vive alguien, espera junto a la puerta
+  if(s.houseId!==id){s.houseId=id;const h=aqui();h.estado=Casa.cambia(h.estado,SOLARES[id].pared);if(primera)for(const k of h.characters)if(!Quien.fuera(k))h.estado.q[k].x+=1330} // si ya vive alguien, espera junto a la puerta
   Ciudad.cierra();pinta();Casa.ir('salon','entrada');Casa.saluda();api.guardar();if(id===CASA0)Juego.ev('ciudad');
   if(!aqui().characters.length)nuevo();
   if(primera)Juego.ev('estrena')}
 /* ---------- familia ---------- */
 function familia(){const l=aqui().characters;if(!l.length)return nuevo();Son.toca('tic');
-  Juego.abre(`<h2>${aqui().name}</h2><p>${l.length===1?'Vive 1':`Viven ${l.length}`} en esta casa.</p><ul class="fam">${l.map(k=>`<li>${cara(k)}<span><b>${nombre(k)}</b>${papel(k)&&papel(k)!==nombre(k)?`<small>${papel(k)}</small>`:''}</span><button data-f="editar:${k}">Editar</button><button data-f="mudar:${k}">Mudar</button>${FIJOS[k]?'':`<button data-f="borrar:${k}" aria-label="Borrar a ${nombre(k)}">Borrar</button>`}</li>`).join('')}</ul><div class="bts fijo"><button data-cierra>Cerrar</button><button class="g" data-f="nuevo">Añadir a alguien</button></div>`)}
+  Juego.abre(`<h2>${aqui().name}</h2><p>${l.length===1?'Vive 1':`Viven ${l.length}`} en esta casa.</p><ul class="fam">${l.map(k=>`<li>${cara(k)}<span><b>${nombre(k)}</b>${papel(k)&&papel(k)!==nombre(k)?`<small>${papel(k)}</small>`:''}${Quien.fuera(k)?`<small class="vis">Está en ${Quien.sitio(Quien.fuera(k))}</small>`:''}</span>${Quien.fuera(k)?`<button class="trae" data-w="lleva:${k}:">Que vuelva a casa</button>`:''}<button data-f="editar:${k}">Editar</button><button data-f="mudar:${k}">Mudar</button>${FIJOS[k]?'':`<button data-f="borrar:${k}" aria-label="Borrar a ${nombre(k)}">Borrar</button>`}</li>`).join('')}</ul><div class="bts fijo"><button data-cierra>Cerrar</button><button class="g" data-f="nuevo">Añadir a alguien</button></div>`)}
 const lleno=()=>aqui().characters.length>=TOPE_FAMILIA&&(Son.toca('no'),Juego.abre(`<h2>¡Casa llena!</h2><p>Aquí ya viven ${TOPE_FAMILIA}. Alguien tendría que mudarse antes.</p><div class="bts"><button data-cierra>Vale</button></div>`),true);
 function nuevo(){if(lleno())return;Son.toca('tic');const vacia=!aqui().characters.length;
   Juego.abre(`<h2>${vacia?`¿Quién vive en ${aqui().name}?`:'¿A quién añadimos?'}</h2><p>Elige y luego ponle nombre y cámbiale todo lo que quieras.</p><div class="roles">${Object.keys(ROLES).flatMap(r=>(r==='bebe'?[0]:[0,1]).map(c=>`<button data-f="crear:${r}:${c}"><i class="busto">${api.muestra(r,c)}</i>${rol(r,c)}</button>`).concat(r==='bebe'?`<button data-f="crear:perro:0"><i class="busto">${api.muestra('perro')}</i>Perro</button>`:[])).join('')}</div><div class="bts fijo"><button data-cierra>Ahora no</button><button data-f="traer">Traer de otra casa</button></div>`);$('dlg').scrollTop=0}
@@ -55,5 +55,5 @@ $('dlg').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b
 /* ---------- carteles ---------- */
 function pinta(){const h=aqui();$('nomcasa').innerHTML=`<span>${h.name}</span>${LAPIZ}`;$('nomcasa').setAttribute('aria-label',`${h.name}. Cambiar nombre`);Ciudad.placas();const v=!h.characters.length;$('irfam').classList.toggle('llama0',v);$('irfam').querySelector('span').textContent=v?'Crear familia':'Familia'}
 $('nomcasa').onclick=()=>renombrar(s.houseId);$('irfam').onclick=familia;
-window.Casas={iniciar(e,a){s=e;api=a;pinta()},entra,renombrar,nuevo,otro,borrar:F.borrar,pinta,nombre,de:id=>Viviendas.busca(s,id),donde:()=>s.houseId};
+window.Casas={iniciar(e,a){s=e;api=a;Quien.iniciar(s,a);pinta()},entra,renombrar,nuevo,otro,borrar:F.borrar,pinta,nombre,de:id=>Viviendas.busca(s,id),donde:()=>s.houseId};
 }
