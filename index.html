@@ -240,6 +240,17 @@ main{display:grid;grid-template-columns:minmax(0,1fr)}
 .roles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.roles button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;background:#fff;border:3px solid var(--line);border-radius:18px;font-size:15px;line-height:1.1}.roles .busto{width:62px;height:62px}
 .fam{list-style:none;margin:12px 0;padding:0;display:grid;gap:8px;text-align:left}.fam li{display:grid;grid-template-columns:54px repeat(3,1fr);align-items:center;gap:6px 8px;background:#fff;border:3px solid var(--line);border-radius:16px;padding:8px}.fam .busto{width:54px;height:54px}.fam span{grid-column:2/-1;line-height:1.15;font-size:18px}.fam b{font-weight:600}.fam small{display:block;font-size:14px}.fam button{background:#f7e3d1;border-radius:18px;font-size:15px;padding:0 6px}.fam button:first-of-type{grid-column:2}
 #dlg .foto .vacia{position:absolute;left:50%;top:12px;transform:translateX(-50%) rotate(-3deg);background:#e6b588;border:3px solid #8a5a35;border-radius:10px;padding:2px 16px;font-size:20px;font-weight:600}
+/* quién está en cada sitio */
+.gente{position:absolute;z-index:1;display:flex;gap:1px;transform:translate(-50%,20px)}.gente.encasa{transform:translate(-50%,26px)}
+.plano .gente button{position:relative;width:54px;padding:0;display:flex;flex-direction:column;align-items:center;border-radius:14px;background:none}
+.gente .busto{width:42px;height:42px;border:3px solid #fff;box-shadow:0 2px 0 #0004;box-sizing:border-box}.gente .busto svg,#visitas .busto svg{display:block;width:100%;height:100%}.gente .mas{display:grid;place-content:center;background:var(--ink);color:#fff;font-style:normal;font-weight:600;font-size:15px}
+.gente span{max-width:62px;box-sizing:border-box;margin-top:-5px;padding:0 4px;border-radius:9px;background:#fffdf8;font-size:12px;font-weight:600;line-height:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;position:relative}
+.gente .foco{z-index:1;animation:bota .5s ease-in-out 6 alternate}.gente .foco .busto{border-color:var(--hot)}
+#cquien{position:absolute;z-index:2;right:12px;top:calc(12px + env(safe-area-inset-top));background:#fff8ef;border-radius:22px;padding:0 18px;box-shadow:0 3px 0 #0002}
+#dlg .lugs li{display:block;padding:0}#dlg .lugs button{display:grid;grid-template-columns:54px 1fr;gap:10px;align-items:center;width:100%;padding:8px;background:none;text-align:left}#dlg .lugs span{grid-column:2}
+.fam .vis{color:var(--hot);font-weight:600}#dlg .fam .trae{grid-column:2/-1;background:var(--hot);color:#fff}#dlg .fam .trae~button{grid-column:auto}#dlg .fam .trae+button{grid-column:2}
+#visitas{flex:none;display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;padding:6px 12px;background:#fbe3d0;font-size:15px}#visitas>b{flex:none;font-weight:600}
+#visitas button{flex:none;display:flex;align-items:center;gap:5px;min-height:44px;padding:0 12px 0 4px;border-radius:22px;background:#fffdf8;font-size:15px;font-weight:600}#visitas .busto{width:36px;height:36px}@media(max-height:500px){#visitas{padding:2px 12px}}#visitas .trae{position:sticky;right:0;padding:0 14px;background:var(--hot);color:#fff}
 #catras{position:absolute;z-index:2;left:12px;top:calc(12px + env(safe-area-inset-top));background:#fff8ef;border-radius:22px;padding:0 18px;box-shadow:0 3px 0 #0002}
 #dlg .foto{width:270px;max-width:100%;height:170px;margin:0 auto 12px;border-radius:20px;border:4px solid #fff;background:#a9d58c url(mapa.jpg) no-repeat;position:relative}#dlg .foto svg{position:absolute;right:-10px;bottom:-10px;width:56px;height:56px}
 </style>
@@ -327,50 +338,51 @@ h2{font-size:20px;font-weight:600;margin:20px 0 8px}#opts>h2:first-child{margin-
 </style>
 <section class="panel" id="panelV" aria-label="Armario"><div class="who" id="gente"></div><div class="tabs" id="tabs"></div><div id="opts"></div></section>
 </main>
-<script src="piezas.js?v=202612271000"></script>
-<script src="armario.js?v=202612271000"></script>
-<script src="armario2.js?v=202612271000"></script>
-<script src="familia.js?v=202612271000"></script>
-<script src="ladridos.js?v=202612271000"></script>
-<script src="rasgos.js?v=202612271000"></script>
-<script src="son.js?v=202612271000"></script>
-<script src="casa.js?v=202612271000"></script>
-<script src="perro.js?v=202612271000"></script>
-<script src="cocina.js?v=202612271000"></script>
-<script src="salon.js?v=202612271000"></script>
-<script src="ropero.js?v=202612271000"></script>
-<script src="juego.js?v=202612271000"></script>
-<script src="puertas.js?v=202612271000"></script>
-<script src="patio.js?v=202612271000"></script>
-<script src="tesoro.js?v=202612271000"></script>
-<script src="juegos.js?v=202612271000"></script>
-<script src="casa2.js?v=202612271000"></script>
-<script src="minijuegos.js?v=202612271000"></script>
-<script src="minijuegos2.js?v=202612271000"></script>
-<script src="voces.js?v=202612271000"></script>
-<script src="bebe-datos.js?v=202612271000"></script>
-<script src="bebe.js?v=202612271000"></script>
-<script src="bailes.js?v=202612271000"></script>
-<script src="super.js?v=202612271000"></script>
-<script src="cajas.js?v=202612271000"></script>
-<script src="panaderia.js?v=202612271000"></script>
-<script src="colegio-dibujos.js?v=202612271000"></script>
-<script src="colegio-datos.js?v=202612271000"></script>
-<script src="colegio-motores.js?v=202612271000"></script>
-<script src="colegio-juegos.js?v=202612271000"></script>
-<script src="colegio.js?v=202612271000"></script>
-<script src="gimnasio.js?v=202612271000"></script>
-<script src="farmacia.js?v=202612271000"></script>
-<script src="lago-dibujos.js?v=202612271000"></script>
-<script src="lago.js?v=202612271000"></script>
-<script src="parque-dibujos.js?v=202612271000"></script>
-<script src="parque-juegos.js?v=202612271000"></script>
-<script src="parque.js?v=202612271000"></script>
-<script src="casas.js?v=202612271000"></script>
-<script src="ciudad.js?v=202612271000"></script>
-<script src="casa-ui.js?v=202612271000"></script>
-<script src="casas-ui.js?v=202612271000"></script>
-<script src="atras.js?v=202612271000"></script>
+<script src="piezas.js?v=202612291500"></script>
+<script src="armario.js?v=202612291500"></script>
+<script src="armario2.js?v=202612291500"></script>
+<script src="familia.js?v=202612291500"></script>
+<script src="ladridos.js?v=202612291500"></script>
+<script src="rasgos.js?v=202612291500"></script>
+<script src="son.js?v=202612291500"></script>
+<script src="casa.js?v=202612291500"></script>
+<script src="perro.js?v=202612291500"></script>
+<script src="cocina.js?v=202612291500"></script>
+<script src="salon.js?v=202612291500"></script>
+<script src="ropero.js?v=202612291500"></script>
+<script src="juego.js?v=202612291500"></script>
+<script src="puertas.js?v=202612291500"></script>
+<script src="patio.js?v=202612291500"></script>
+<script src="tesoro.js?v=202612291500"></script>
+<script src="juegos.js?v=202612291500"></script>
+<script src="casa2.js?v=202612291500"></script>
+<script src="minijuegos.js?v=202612291500"></script>
+<script src="minijuegos2.js?v=202612291500"></script>
+<script src="voces.js?v=202612291500"></script>
+<script src="bebe-datos.js?v=202612291500"></script>
+<script src="bebe.js?v=202612291500"></script>
+<script src="bailes.js?v=202612291500"></script>
+<script src="super.js?v=202612291500"></script>
+<script src="cajas.js?v=202612291500"></script>
+<script src="panaderia.js?v=202612291500"></script>
+<script src="colegio-dibujos.js?v=202612291500"></script>
+<script src="colegio-datos.js?v=202612291500"></script>
+<script src="colegio-motores.js?v=202612291500"></script>
+<script src="colegio-juegos.js?v=202612291500"></script>
+<script src="colegio.js?v=202612291500"></script>
+<script src="gimnasio.js?v=202612291500"></script>
+<script src="farmacia.js?v=202612291500"></script>
+<script src="lago-dibujos.js?v=202612291500"></script>
+<script src="lago.js?v=202612291500"></script>
+<script src="parque-dibujos.js?v=202612291500"></script>
+<script src="parque-juegos.js?v=202612291500"></script>
+<script src="parque.js?v=202612291500"></script>
+<script src="casas.js?v=202612291500"></script>
+<script src="ciudad.js?v=202612291500"></script>
+<script src="casa-ui.js?v=202612291500"></script>
+<script src="casas-ui.js?v=202612291500"></script>
+<script src="quien.js?v=202612291500"></script>
+<script src="atras.js?v=202612291500"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -422,7 +434,7 @@ function start(d){
   s=ponerAlDia(d)||ponerAlDia(l)||ponerAlDia(structuredClone(START));
   Son.voz(()=>s.perro.voz);
   Juego.iniciar(s,{guardar,ver,cat:k=>nombre(k,CAT[k][0])});
-  Viviendas.actual(s).estado=Casa.iniciar(s.casa,{persona:i=>s.p[i],viven,mini:()=>s.mini,ponMini:m=>s.mini=m,perro:()=>s.perro,cara:busto,guardar,abrir:i=>{if(!viven().length)return Casas.nuevo();s.who=i;s.back=false;elige();ver('vestidor')}},SOLARES[s.houseId].pared);
+  Viviendas.actual(s).estado=Casa.iniciar(s.casa,{persona:i=>s.p[i],viven:()=>viven().filter(k=>!s.sitios[k]),mini:()=>s.mini,ponMini:m=>s.mini=m,perro:()=>s.perro,cara:busto,guardar,abrir:i=>{if(!viven().length)return Casas.nuevo();s.who=i;s.back=false;elige();ver('vestidor')}},SOLARES[s.houseId].pared);
   Casas.iniciar(s,{guardar,cara:busto,muestra,crear:nuevoP,editar:k=>{s.who=numero(k);s.back=false;if(k!=='perro')s.tab='quien';ver('vestidor')},
     mudado(){elige();guardar();if($('vestidor').hidden)return Casa.mostrar();viven().length?draw():ver('casa')}});ver('casa');guardar();
   // Portada: los niños y el perro tal como estén vestidos. Al tocar Jugar ya puede sonar la música

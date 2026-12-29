@@ -3,6 +3,7 @@
 //   s.houseId   casa en la que se está
 //   s.houses    [{houseId, name, characters:['p0','perro',...], estado:{...}}]; la que no está en la lista sigue vacía
 //   s.vecinas   nombres de VECINAS que ya se han repartido: se hace una sola vez y luego ellas pueden cambiarlos
+//   s.sitios    quién está de visita en un sitio de la ciudad: {personaje: sitio}; los demás están en su casa
 //   s.p         los personajes; el que se llama 'p7' es s.p[7]
 //   s.mini      niveles y monedas de los minijuegos, iguales en todas las casas
 const NOMBRE_CASA=20, TOPE_FAMILIA=15, CASA0='casa', FAMILIA0=['p0','p1','p2','p3','p4','perro'];
@@ -49,7 +50,7 @@ const Viviendas={
   renombra(s,id,name){const h=Viviendas.busca(s,id);name=Viviendas.limpia(name).trim();if(!h||!name)return false;h.name=name;return true},
   // Pone a alguien a vivir en una casa; si vivía en otra, se muda
   asigna(s,k,id){const h=Viviendas.busca(s,id);if(!h||!h.characters.includes(k)&&h.characters.length>=TOPE_FAMILIA)return false;if(!h.characters.includes(k)){Viviendas.quita(s,k);h.characters.push(k)}return true},
-  quita(s,k){for(const h of s.houses)h.characters=h.characters.filter(q=>q!==k)},
+  quita(s,k){delete s.sitios?.[k];for(const h of s.houses)h.characters=h.characters.filter(q=>q!==k)},
   // Pone su nombre a las casas de las amigas que falten, con su familia. No toca ninguna casa que ya esté estrenada, salvo
   // para meter a la familia si ya se llamaba así y no vivía nadie
   vecinas(s){
@@ -72,6 +73,8 @@ const Viviendas={
     const todos=[...FAMILIA0,...s.p.map((_,i)=>'p'+i).filter(k=>!FAMILIA0.includes(k)&&vale(k))];
     Viviendas.busca(s,CASA0).characters.push(...todos.filter(k=>!Viviendas.de(s,k)));
     if(!Viviendas.actual(s))s.houseId=CASA0;
+    // De visita en la ciudad (quien.js): solo personajes que siguen existiendo y sitios que se pueden abrir
+    s.sitios=Object.fromEntries(Object.entries(s.sitios||{}).filter(([k,id])=>Viviendas.de(s,k)&&LUGARES.some(l=>l.id===id&&l.abre)));
     // s.casa es siempre el estado de la casa en la que se está; no se guarda dos veces
     Object.defineProperty(s,'casa',{configurable:true,get:()=>Viviendas.actual(s).estado});
     return s;

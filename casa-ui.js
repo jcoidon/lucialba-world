@@ -456,7 +456,7 @@ window.Casa={
   iniciar(h,v,c){vest=v;return carga(h,c)},
   // Pasa a otra casa: se deja lo que se estaba haciendo y se carga su estado (o uno nuevo, desde la plantilla)
   cambia(h,c){Son.calla();arr=null;menu=null;sel=null;modo='jugar';cual_=false;ultimo=0;for(const q in llora)clearInterval(llora[q]);for(const e in EST)delete EST[e];for(const q in BIEN)delete BIEN[q];return carga(h,c)},
-  alta(k){const nuevo=!H.q[k]||H.q[k].h===FUERA;llega(k,nuevo?lim((visto().reduce((a,b)=>a+b)/2||800),lados()[0]+200,lados()[1]-200)+([0,-190,190,-360,360][+k.slice(1)%5]||0):undefined);guarda()},
+  alta(k){if(!vest.viven().includes(k))return;const nuevo=!H.q[k]||H.q[k].h===FUERA;llega(k,nuevo?lim((visto().reduce((a,b)=>a+b)/2||800),lados()[0]+200,lados()[1]-200)+([0,-190,190,-360,360][+k.slice(1)%5]||0):undefined);guarda()},
   baja(k){delete EST.llora?.[k];for(const q of PERS)if(H.q[q].br===k){delete H.q[q].br;H.q[q].y=950}for(const l of DE_SIEMPRE.includes(k)?[PERS]:[PERS,PERSONAS]){const i=l.indexOf(k);if(i>=0)l.splice(i,1)}if(DE_SIEMPRE.includes(k))H.q[k]={x:0,y:0,h:FUERA};else delete H.q[k];if(menu===k)menu=null;ultimo=0;guarda()},
   ir,noche:()=>!!H.noche,
   cierraMenu(){if(!menu)return false;menu=null;cual_=false;pinta();return true},

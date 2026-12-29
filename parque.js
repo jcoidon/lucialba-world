@@ -59,7 +59,7 @@ function coloca(c){const v=c.querySelector('.parq>.pasv'),mira=()=>{const b=v.ge
   v.scrollLeft=(v.scrollWidth-v.clientWidth?v.scrollWidth*ZONAS[zona].foco-v.clientWidth/2:0);v.onscroll=mira;mira()}
 // Cambio de escena: la que se deja sale por un lado y la nueva entra por el otro
 function va(c,ir,lado,vuelta){if(!ZONAS[ir]||ir===zona)return;const antes=c.querySelector('.parq>.pasv'),x=antes.scrollLeft;if(!vuelta){if(camino.at(-1)===ir)camino.pop();else camino.push(zona)}
-  zona=ir;Son.toca('puerta');c.innerHTML=hub();const s=c.querySelector('.parq'),n=s.querySelector('.pasv');coloca(c);
+  zona=ir;Quien.entra(ir==='lago'?'lago':'parque');Son.toca('puerta');c.innerHTML=hub();const s=c.querySelector('.parq'),n=s.querySelector('.pasv');coloca(c);
   antes.onscroll=null;antes.classList.remove('entraP','entraN');antes.classList.add('fuera',lado>0?'saleI':'saleD');antes.setAttribute('aria-hidden','true');antes.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));s.prepend(antes);antes.scrollLeft=x;n.classList.add(lado>0?'entraP':'entraN');setTimeout(()=>antes.remove(),520)}
 let caja=null;
 function alAbrir(c){caja=c;c.classList.add('ancho');coloca(c);
