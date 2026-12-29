@@ -75,7 +75,7 @@ function ev(n,d){
   if(!j)return;let hay=false;
   for(const a of[...j.act]){const r=RETOS.find(r=>r.id===a.id);if(!r.ev.split(' ').includes(n))continue;
     let ok;if(r.si&&!r.si(d))continue;if(r.n){if(!r.dist||!a.v.includes(d)){a.v.push(d??1);hay=true}ok=a.v.length>=r.n}else ok=r.ok(s,s.casa,d);
-    if(ok){j.act.splice(j.act.indexOf(a),1);j.hechos.push(r.id);j.mon+=r.m;hay=true;setTimeout(()=>Son.toca('reto'),250);aviso(`<b>¡Reto conseguido!</b> +${r.m} ${MON}`)}}
+    if(ok){Objetos.reto();j.act.splice(j.act.indexOf(a),1);j.hechos.push(r.id);j.mon+=r.m;hay=true;setTimeout(()=>Son.toca('reto'),250);aviso(`<b>¡Reto conseguido!</b> +${r.m} ${MON}`)}}
   nuevos();if(hay){pinta();api.guardar()}
 }
 /* ---------- ventanas ---------- */

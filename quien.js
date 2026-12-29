@@ -40,10 +40,12 @@ function tira(){const t=$('visitas');if(!t)return;const l=en(donde_);
 function portada(){if(!donde_)return;$('mc').insertAdjacentHTML('beforebegin','<div id="visitas"></div>');tira();
   $('visitas').onclick=e=>{const b=e.target.closest('button');if(!b)return;b.dataset.trae?traer():ficha(b.dataset.quien)}}
 // En el dibujo de la portada salen los que han venido, en el hueco de los que ya estaban pintados. Si no ha venido nadie, los de siempre
+// Cada uno va marcado con quién es, dónde pisa y su tamaño, para poder darle cosas (objetos.js)
 let hueco=0;
-const enDibujo=A=>Object.assign(Object.create(A),{mu(i,x,y,k,ex){const l=en(donde_);if(!l.length)return A.mu(i,x,y,k,ex);if(!hueco)queueMicrotask(()=>hueco=0);const q=l[hueco++];if(!q)return'';
-  if(/^p\d+$/.test(q)){const p=s.p[+q.slice(1)];return A.mu(+q.slice(1),x,y,k*(p.cr?EDADES[p.edad][2]/.36:1),ex)}
-  return G(`translate(${x} ${y}) scale(${k*2.4})`,perroDir(Viviendas.perro(s,q)))}});
+const marca=(q,x,y,k,d)=>`<g data-per="${q}" data-en="${x},${y},${k}"${s.p[+q.slice(1)]?.edad==='bebe'?' data-bebe="1"':''}>${d}</g>`;
+const enDibujo=A=>Object.assign(Object.create(A),{mu(i,x,y,k,ex){const l=en(donde_);if(!l.length)return marca('p'+i,x,y,k,A.mu(i,x,y,k,ex));if(!hueco)queueMicrotask(()=>hueco=0);const q=l[hueco++];if(!q)return'';
+  if(/^p\d+$/.test(q)){const p=s.p[+q.slice(1)],e=k*(p.cr?EDADES[p.edad][2]/.36:1);return marca(q,x,y,e,A.mu(+q.slice(1),x,y,e,ex))}
+  return marca(q,x,y,k,G(`translate(${x} ${y}) scale(${k*2.4})`,perroDir(Viviendas.perro(s,q))))}});
 window.Quien={fuera,sitio,mapa,lista,ficha,portada,enDibujo,
   iniciar(e,a){s=e;api=a},
   // Sitio de la ciudad en el que se entra; vacío al volver al mapa

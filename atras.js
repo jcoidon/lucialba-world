@@ -21,5 +21,5 @@ function vuelve(){
   Juego.aviso('Ya estás en casa. Para salir, usa el botón de inicio del móvil');
 }
 for(const n of['pointerup','click'])addEventListener(n,e=>{if(e.isTrusted)repone()},true);
-addEventListener('popstate',()=>{const n=paso(),atras=n<en;en=n;if(atras)vuelve()});
+addEventListener('popstate',()=>{const n=paso(),atras=n<en;en=n;if(atras&&!Objetos.cierraBandeja())vuelve()});
 }
