@@ -5,6 +5,7 @@
 //   s.vecinas   nombres de VECINAS que ya se han repartido: se hace una sola vez y luego ellas pueden cambiarlos
 //   s.sitios    quién está de visita en un sitio de la ciudad: {personaje: sitio}; los demás están en su casa
 //   s.p         los personajes; el que se llama 'p7' es s.p[7]
+//   s.perros    los perros creados en las casas; 'perro1' es s.perros[0]. 'perro' es el de siempre, s.perro
 //   s.mini      niveles y monedas de los minijuegos, iguales en todas las casas
 const NOMBRE_CASA=20, TOPE_FAMILIA=15, CASA0='casa', FAMILIA0=['p0','p1','p2','p3','p4','perro'];
 // Casas del mapa. El id es el mismo que en LUGARES; pared: color con el que se estrena; ideas: nombres que se proponen
@@ -30,16 +31,18 @@ const VECINAS=[
 // Papel en la familia: nombre en chica y en chico, y edades que le van (la primera es con la que se crea)
 const ROLES={
 madre:{n:['Mamá','Papá'],edades:['mayor','abu']},
+bebe:{n:['Bebé','Bebé'],edades:['bebe']},
 hija:{n:['Hija','Hijo'],edades:['nene','peque','mayor']},
 hermana:{n:['Hermana','Hermano'],edades:['nene','peque','mayor']},
-bebe:{n:['Bebé','Bebé'],edades:['bebe']},
 abuela:{n:['Abuela','Abuelo'],edades:['abu']},
 tia:{n:['Tía','Tío'],edades:['mayor','abu']},
 prima:{n:['Prima','Primo'],edades:['nene','peque','mayor']},
 amiga:{n:['Amiga','Amigo'],edades:['nene','peque','mayor','abu']},
 vecina:{n:['Vecina','Vecino'],edades:['mayor','abu','nene','peque']},
 };
+const esPerro=k=>/^perro\d*$/.test(k);
 const Viviendas={
+  perro:(s,k)=>k==='perro'?s.perro:s.perros[+k.slice(5)-1],
   // Solo letras, números y signos sencillos, sin espacios de más
   limpia:(t,max=NOMBRE_CASA)=>String(t??'').replace(/[^\p{L}\p{N} .'’-]/gu,'').replace(/'/g,'’').replace(/ +/g,' ').trimStart().slice(0,max),
   busca:(s,id)=>s.houses.find(h=>h.houseId===id),
@@ -63,14 +66,14 @@ const Viviendas={
     s.vecinas=dadas},
   // Revisa lo guardado. Las partidas de antes tenían una sola casa en s.casa: pasa a ser la primera, tal como estaba
   prepara(s){
-    const vale=k=>FAMILIA0.includes(k)||/^p\d+$/.test(k)&&+k.slice(1)>4&&s.p[+k.slice(1)]&&!s.p[+k.slice(1)].fuera, vistos=new Set(), ids=new Set();
+    const vale=k=>FAMILIA0.includes(k)||/^perro[1-9]\d*$/.test(k)&&s.perros[+k.slice(5)-1]&&!s.perros[+k.slice(5)-1].fuera||/^p\d+$/.test(k)&&+k.slice(1)>4&&s.p[+k.slice(1)]&&!s.p[+k.slice(1)].fuera, vistos=new Set(), ids=new Set();
     s.houses=(Array.isArray(s.houses)?s.houses:[]).filter(h=>h&&SOLARES[h.houseId]&&!ids.has(h.houseId)&&ids.add(h.houseId));
     if(!ids.has(CASA0)){s.houses.unshift({houseId:CASA0,name:SOLARES.casa.n,characters:[...FAMILIA0],estado:s.casa||null});if(s.casa?.mini)s.mini??=s.casa.mini}
     delete s.casa;
     for(const h of s.houses){h.name=Viviendas.limpia(h.name).trim()||SOLARES[h.houseId].n;h.characters=(Array.isArray(h.characters)?h.characters:[]).filter(k=>vale(k)&&!vistos.has(k)&&vistos.add(k))}
     Viviendas.vecinas(s);
     // Nadie se queda sin casa
-    const todos=[...FAMILIA0,...s.p.map((_,i)=>'p'+i).filter(k=>!FAMILIA0.includes(k)&&vale(k))];
+    const todos=[...FAMILIA0,...s.perros.map((_,i)=>'perro'+(i+1)).filter(vale),...s.p.map((_,i)=>'p'+i).filter(k=>!FAMILIA0.includes(k)&&vale(k))];
     Viviendas.busca(s,CASA0).characters.push(...todos.filter(k=>!Viviendas.de(s,k)));
     if(!Viviendas.actual(s))s.houseId=CASA0;
     // De visita en la ciudad (quien.js): solo personajes que siguen existiendo y sitios que se pueden abrir

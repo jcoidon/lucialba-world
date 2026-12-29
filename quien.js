@@ -43,7 +43,7 @@ function portada(){if(!donde_)return;$('mc').insertAdjacentHTML('beforebegin','<
 let hueco=0;
 const enDibujo=A=>Object.assign(Object.create(A),{mu(i,x,y,k,ex){const l=en(donde_);if(!l.length)return A.mu(i,x,y,k,ex);if(!hueco)queueMicrotask(()=>hueco=0);const q=l[hueco++];if(!q)return'';
   if(/^p\d+$/.test(q)){const p=s.p[+q.slice(1)];return A.mu(+q.slice(1),x,y,k*(p.cr?EDADES[p.edad][2]/.36:1),ex)}
-  return G(`translate(${x} ${y}) scale(${k*2.4})`,perroDir(typeof Viviendas.perro==='function'?Viviendas.perro(s,q):s.perro))}});
+  return G(`translate(${x} ${y}) scale(${k*2.4})`,perroDir(Viviendas.perro(s,q)))}});
 window.Quien={fuera,sitio,mapa,lista,ficha,portada,enDibujo,
   iniciar(e,a){s=e;api=a},
   // Sitio de la ciudad en el que se entra; vacío al volver al mapa
