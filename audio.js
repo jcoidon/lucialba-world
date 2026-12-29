@@ -40,12 +40,12 @@ const Habla=(()=>{
     const p=/^(familia|generica|suave)$/.test(v?.voicePresetId)?v.voicePresetId:'generica',f=p==='familia'&&!l.length?'generica':p;
     return c.voz={archetype:a,voiceProfileId:id,voicePresetId:f,customVoicePack:f==='familia'?l.includes(v.customVoicePack)?v.customVoicePack:l[0]:null}}
   function perfil(k){
-    if(k==='perro')return{archetype:'dog',voiceProfileId:'dog_default',voicePresetId:'generica',customVoicePack:null};
+    if(esPerro(k))return{archetype:'dog',voiceProfileId:'dog_default',voicePresetId:'generica',customVoicePack:null};
     if(FIJO[k]){const[a,g,v]=FIJO[k];return{archetype:a,voiceProfileId:PERFIL[a][g],voicePresetId:v?'familia':'generica',customVoicePack:v?k:null}}
     const c=datos(k);return c?c.voz||asigna(c):{archetype:'kid',voiceProfileId:'kid_girl_default',voicePresetId:'generica',customVoicePack:null}}
   // Cada uno habla un poquito más agudo o más grave, siempre igual, y nunca dos veces exactamente igual
   function tono(k,prestada){let h=7;for(const x of k)h=(h*31+x.charCodeAt(0))%997;const c=datos(k)||{},u=(h%9-4)/100;
-    const r=k==='perro'?({peque:1.28,grande:.8}[c.voz]||1):prestada?1+(u<0?-.05:.05)+u/4:FIJO[k]?1:1+u;
+    const r=esPerro(k)?({peque:1.28,grande:.8}[c.voz]||1):prestada?1+(u<0?-.05:.05)+u/4:FIJO[k]?1:1+u;
     return r*({peque:1.09,abu:.93}[c.edad]||1)*(1+(Math.random()-.5)*.02)}
   /* ---------- carga y caché: los mp3 se guardan sin descomprimir y solo se tienen listos los últimos que han sonado ---------- */
   const bytes=new Map(),listos=new Map(),LISTOS=24;

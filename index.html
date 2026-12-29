@@ -238,6 +238,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr)}
 .ideas{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}.ideas button{padding:0 14px;border-radius:22px;background:#fff;border:3px solid var(--line);font-size:15px}.ideas.col{display:grid}.ideas.col button{min-height:52px;font-size:18px}.ideas button:disabled{opacity:.5}
 .busto{display:block;border-radius:50%;overflow:hidden;background:#ffe9c9}#dlg .busto svg{display:block;width:100%;height:100%}.uno .busto{width:110px;height:110px;margin:auto}
 .roles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.roles button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;background:#fff;border:3px solid var(--line);border-radius:18px;font-size:15px;line-height:1.1}.roles .busto{width:62px;height:62px}
+#dlg .bts.fijo{position:sticky;bottom:-22px;margin:10px -20px -22px;padding:10px 12px 14px;background:var(--panel)}.barra .rotulo .llama0{background:var(--hot);color:#fff;animation:llama0 1.2s ease-in-out infinite alternate}@keyframes llama0{to{box-shadow:0 0 0 6px #e5396f59}}
 .fam{list-style:none;margin:12px 0;padding:0;display:grid;gap:8px;text-align:left}.fam li{display:grid;grid-template-columns:54px repeat(3,1fr);align-items:center;gap:6px 8px;background:#fff;border:3px solid var(--line);border-radius:16px;padding:8px}.fam .busto{width:54px;height:54px}.fam span{grid-column:2/-1;line-height:1.15;font-size:18px}.fam b{font-weight:600}.fam small{display:block;font-size:14px}.fam button{background:#f7e3d1;border-radius:18px;font-size:15px;padding:0 6px}.fam button:first-of-type{grid-column:2}
 #dlg .foto .vacia{position:absolute;left:50%;top:12px;transform:translateX(-50%) rotate(-3deg);background:#e6b588;border:3px solid #8a5a35;border-radius:10px;padding:2px 16px;font-size:20px;font-weight:600}
 #catras{position:absolute;z-index:2;left:12px;top:calc(12px + env(safe-area-inset-top));background:#fff8ef;border-radius:22px;padding:0 18px;box-shadow:0 3px 0 #0002}
@@ -328,51 +329,51 @@ h2{font-size:20px;font-weight:600;margin:20px 0 8px}#opts>h2:first-child{margin-
 </style>
 <section class="panel" id="panelV" aria-label="Armario"><div class="who" id="gente"></div><div class="tabs" id="tabs"></div><div id="opts"></div></section>
 </main>
-<script src="piezas.js?v=202612271830"></script>
-<script src="armario.js?v=202612271830"></script>
-<script src="armario2.js?v=202612271830"></script>
-<script src="familia.js?v=202612271830"></script>
-<script src="ladridos.js?v=202612271830"></script>
-<script src="rasgos.js?v=202612271830"></script>
-<script src="son.js?v=202612271830"></script>
-<script src="casa.js?v=202612271830"></script>
-<script src="perro.js?v=202612271830"></script>
-<script src="cocina.js?v=202612271830"></script>
-<script src="salon.js?v=202612271830"></script>
-<script src="ropero.js?v=202612271830"></script>
-<script src="juego.js?v=202612271830"></script>
-<script src="puertas.js?v=202612271830"></script>
-<script src="patio.js?v=202612271830"></script>
-<script src="tesoro.js?v=202612271830"></script>
-<script src="juegos.js?v=202612271830"></script>
-<script src="casa2.js?v=202612271830"></script>
-<script src="minijuegos.js?v=202612271830"></script>
-<script src="minijuegos2.js?v=202612271830"></script>
-<script src="voces.js?v=202612271830"></script>
-<script src="audio.js?v=202612271830"></script>
-<script src="bebe-datos.js?v=202612271830"></script>
-<script src="bebe.js?v=202612271830"></script>
-<script src="bailes.js?v=202612271830"></script>
-<script src="super.js?v=202612271830"></script>
-<script src="cajas.js?v=202612271830"></script>
-<script src="panaderia.js?v=202612271830"></script>
-<script src="colegio-dibujos.js?v=202612271830"></script>
-<script src="colegio-datos.js?v=202612271830"></script>
-<script src="colegio-motores.js?v=202612271830"></script>
-<script src="colegio-juegos.js?v=202612271830"></script>
-<script src="colegio.js?v=202612271830"></script>
-<script src="gimnasio.js?v=202612271830"></script>
-<script src="farmacia.js?v=202612271830"></script>
-<script src="lago-dibujos.js?v=202612271830"></script>
-<script src="lago.js?v=202612271830"></script>
-<script src="parque-dibujos.js?v=202612271830"></script>
-<script src="parque-juegos.js?v=202612271830"></script>
-<script src="parque.js?v=202612271830"></script>
-<script src="casas.js?v=202612271830"></script>
-<script src="ciudad.js?v=202612271830"></script>
-<script src="casa-ui.js?v=202612271830"></script>
-<script src="casas-ui.js?v=202612271830"></script>
-<script src="atras.js?v=202612271830"></script>
+<script src="piezas.js?v=202612291530"></script>
+<script src="armario.js?v=202612291530"></script>
+<script src="armario2.js?v=202612291530"></script>
+<script src="familia.js?v=202612291530"></script>
+<script src="ladridos.js?v=202612291530"></script>
+<script src="rasgos.js?v=202612291530"></script>
+<script src="son.js?v=202612291530"></script>
+<script src="casa.js?v=202612291530"></script>
+<script src="perro.js?v=202612291530"></script>
+<script src="cocina.js?v=202612291530"></script>
+<script src="salon.js?v=202612291530"></script>
+<script src="ropero.js?v=202612291530"></script>
+<script src="juego.js?v=202612291530"></script>
+<script src="puertas.js?v=202612291530"></script>
+<script src="patio.js?v=202612291530"></script>
+<script src="tesoro.js?v=202612291530"></script>
+<script src="juegos.js?v=202612291530"></script>
+<script src="casa2.js?v=202612291530"></script>
+<script src="minijuegos.js?v=202612291530"></script>
+<script src="minijuegos2.js?v=202612291530"></script>
+<script src="voces.js?v=202612291530"></script>
+<script src="audio.js?v=202612291530"></script>
+<script src="bebe-datos.js?v=202612291530"></script>
+<script src="bebe.js?v=202612291530"></script>
+<script src="bailes.js?v=202612291530"></script>
+<script src="super.js?v=202612291530"></script>
+<script src="cajas.js?v=202612291530"></script>
+<script src="panaderia.js?v=202612291530"></script>
+<script src="colegio-dibujos.js?v=202612291530"></script>
+<script src="colegio-datos.js?v=202612291530"></script>
+<script src="colegio-motores.js?v=202612291530"></script>
+<script src="colegio-juegos.js?v=202612291530"></script>
+<script src="colegio.js?v=202612291530"></script>
+<script src="gimnasio.js?v=202612291530"></script>
+<script src="farmacia.js?v=202612291530"></script>
+<script src="lago-dibujos.js?v=202612291530"></script>
+<script src="lago.js?v=202612291530"></script>
+<script src="parque-dibujos.js?v=202612291530"></script>
+<script src="parque-juegos.js?v=202612291530"></script>
+<script src="parque.js?v=202612291530"></script>
+<script src="casas.js?v=202612291530"></script>
+<script src="ciudad.js?v=202612291530"></script>
+<script src="casa-ui.js?v=202612291530"></script>
+<script src="casas-ui.js?v=202612291530"></script>
+<script src="atras.js?v=202612291530"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -412,7 +413,8 @@ function ponerAlDia(d){
   d.p.forEach(completa);const antes=d.p.length;
   for(const i of[1,3]){const c=d.p[i];if(PIEZAS.abajo[c.abajo[0]].soloNina)c.abajo[0]='corto';if(PIEZAS.zapatos[c.zapatos[0]].soloNina)c.zapatos[0]='zapatillas';c.vestido[0]='nada'}
   for(const i of[0,1,2,4])d.p[i].barba[0]='nada';
-  d.perro={...structuredClone(PERRO0),...d.perro};for(const k in PERRO)if(!Array.isArray(d.perro[k])||!PERRO[k][d.perro[k][0]])d.perro[k]=[...PERRO0[k]];
+  const can=p=>{p={...structuredClone(PERRO0),...p};p.nombre=Viviendas.limpia(p.nombre,14);for(const k in PERRO)if(!Array.isArray(p[k])||!PERRO[k][p[k][0]])p[k]=[...PERRO0[k]];return p};
+  d.perro=can(d.perro);d.perros=(Array.isArray(d.perros)?d.perros:[]).map(can);if(d.who<0&&!d.perros[-d.who-1])d.who=0;
   if(!DTABS.some(t=>t[0]===d.dtab))d.dtab='dpelo';
   if(!TABS.some(t=>t[0]===d.tab)||((d.who===1||d.who===4)&&d.tab==='vestido')||(d.who>5&&(!d.p[d.who-1]||d.p[d.who-1].fuera)&&!(d.who=0)))d.tab='pelo';
   Viviendas.prepara(d);d.p.forEach((c,i)=>i>=antes&&completa(c,i)); // las familias de VECINAS llegan aquí
@@ -422,26 +424,28 @@ let s;
 function start(d){
   let l;try{const t=localStorage.getItem('vestidor');l=JSON.parse(t);if(l&&!l.houses)localStorage.setItem('vestidor_una_casa',t)}catch{} // copia de la partida de antes de haber varias casas
   s=ponerAlDia(d)||ponerAlDia(l)||ponerAlDia(structuredClone(START));
-  Son.voz(()=>s.perro.voz);Habla.iniciar(k=>k==='perro'?s.perro:s.p[+k.slice(1)]);
+  Son.voz(()=>(Viviendas.perro(s,ladra)||s.perro).voz);Habla.iniciar(k=>esPerro(k)?Viviendas.perro(s,k):s.p[+k.slice(1)]);
   Juego.iniciar(s,{guardar,ver,cat:k=>nombre(k,CAT[k][0])});
-  Viviendas.actual(s).estado=Casa.iniciar(s.casa,{persona:i=>s.p[i],viven,mini:()=>s.mini,ponMini:m=>s.mini=m,perro:()=>s.perro,cara:busto,guardar,abrir:i=>{if(!viven().length)return Casas.nuevo();s.who=i;s.back=false;elige();ver('vestidor')}},SOLARES[s.houseId].pared);
-  Casas.iniciar(s,{guardar,cara:busto,muestra,crear:nuevoP,editar:k=>{s.who=numero(k);s.back=false;if(k!=='perro')s.tab='quien';ver('vestidor')},
+  Viviendas.actual(s).estado=Casa.iniciar(s.casa,{persona:i=>s.p[i],viven,mini:()=>s.mini,ponMini:m=>s.mini=m,perro:k=>Viviendas.perro(s,k),ladra:k=>ladra=k,cara:busto,guardar,abrir:i=>{if(!viven().length)return Casas.nuevo();s.who=esPerro(i)?numero(i):i;s.back=false;elige();ver('vestidor')}},SOLARES[s.houseId].pared);
+  Casas.iniciar(s,{guardar,cara:busto,muestra,crear:nuevoP,editar:k=>{s.who=numero(k);s.back=false;if(esPerro(k))s.dtab='dnombre';else s.tab='quien';ver('vestidor')},
     mudado(){elige();guardar();if($('vestidor').hidden)return Casa.mostrar();viven().length?draw():ver('casa')}});ver('casa');guardar();
   // Portada: los niños y el perro tal como estén vestidos. Al tocar Jugar ya puede sonar la música
   const po=$('portada'),mu=(c,x)=>G(`translate(${x} 0) scale(.4) translate(-448 -1062)`,capas({...c,cara:['risa',c.cara[1]]},false));
   po.querySelector('.grupo').innerHTML=mu(s.p[0],-225)+mu(s.p[1],145)+mu(s.p[4],-40)+G('translate(285 10) scale(.8)',perroDir(s.perro));
   $('jugar').onclick=()=>{Son.toca('reto');Casa.saluda();po.classList.add('va');setTimeout(()=>po.hidden=true,400)};
 }
-const cur=()=>s.who===2?s.perro:s.p[s.who>2?s.who-1:s.who], idx=()=>s.who>2?s.who-1:s.who, chica=()=>s.who===0||s.who===3||s.who===5||(s.who>5&&!cur().chico), hombre=()=>s.who===4||(s.who>5&&cur().chico&&/mayor|abu/.test(cur().edad));
+let ladra='perro', recien=null;// perro que ladra ahora, y personaje recién creado (al volver a casa se ofrece crear a otro)
+const esCan=()=>s.who===2||s.who<0, cur=()=>esCan()?Viviendas.perro(s,clave(s.who)):s.p[s.who>2?s.who-1:s.who], idx=()=>s.who>2?s.who-1:s.who, chica=()=>s.who===0||s.who===3||s.who===5||(s.who>5&&!cur().chico), hombre=()=>s.who===4||(s.who>5&&cur().chico&&/mayor|abu/.test(cur().edad));
 const PESTB=/^b(pelo|gorro|boca|ropa|panal|pies|manta)$/;
 const bebe=()=>s.who>5&&cur().edad==='bebe', BTABS=[['quien','Quién es',[]],['piel','Piel',[]],['bpelo','Pelito',[]],['bgorro','Gorritos',[]],['rasgos','Ojos y cejas',[]],['bboca','Boca',[]],['bropa','Ropita',[]],['bpanal','Pañal',[]],['bpies','Patucos',[]],['bmanta','Mantita',[]]];
 const viven=()=>Viviendas.actual(s).characters, creados=()=>viven().filter(k=>/^p\d+$/.test(k)&&+k.slice(1)>4);
-// En el vestidor cada uno tiene un número: 2 es el perro y, a partir de ahí, van corridos uno
-const numero=k=>k==='perro'?2:+k.slice(1)+(+k.slice(1)>1), clave=w=>w===2?'perro':'p'+(w>2?w-1:w), elige=()=>{if(!viven().includes(clave(s.who))){s.who=viven().length?numero(viven()[0]):0;s.tab='pelo'}};
+// En el vestidor cada uno tiene un número: 2 es el perro y, a partir de ahí, van corridos uno; los perros creados, en negativo
+const numero=k=>k==='perro'?2:esPerro(k)?-k.slice(5):+k.slice(1)+(+k.slice(1)>1), clave=w=>w===2?'perro':w<0?'perro'+-w:'p'+(w>2?w-1:w), elige=()=>{if(!viven().includes(clave(s.who))){s.who=viven().length?numero(viven()[0]):0;s.tab='pelo'}};
 const dibBusto=c=>`<svg viewBox="190 90 516 516" aria-hidden="true">${capas({...c,pie:1,busto:1},false).replace(/^<ellipse[^>]*>/,'')}</svg>`;
-const busto=k=>k==='perro'?`<svg viewBox="-165 -245 206 206" aria-hidden="true">${perro({...s.perro,dir:1})}</svg>`:dibBusto(s.p[+k.slice(1)]);
-const retrato=sway=>s.who===2?retratoPerro(s.perro,undefined,sway?'hop':''):personaje(bebe()?{...cur(),...deBebe()}:cur(),s.back,sway);
-const mini=(k,i,c)=>PERRO[k]?miniPerro(k,i,c,s.perro):miniatura(k,i,c,cur());
+const bustoPerro=p=>`<svg viewBox="-165 -245 206 206" aria-hidden="true">${perro({...p,dir:1})}</svg>`;
+const busto=k=>esPerro(k)?bustoPerro(Viviendas.perro(s,k)):dibBusto(s.p[+k.slice(1)]);
+const retrato=sway=>esCan()?retratoPerro(cur(),undefined,sway?'hop':''):personaje(bebe()?{...cur(),...deBebe()}:cur(),s.back,sway);
+const mini=(k,i,c)=>PERRO[k]?miniPerro(k,i,c,cur()):miniatura(k,i,c,cur());
 const lista=k=>Object.entries(PZ(k)).filter(([,p])=>!p.oculta&&(chica()||!p.soloNina));
 const nombre=(k,n)=>k==='abajo'&&chica()?'Faldas y pantalones':n;
 const sw=(p,sel,a,n,cat='')=>`<div class="cols">${p.map((c,i)=>`<button data-${a}="${c}" data-cat="${cat}" style="background:${bg(c)}" aria-label="${c===ARCO?'Arcoíris':n+' '+(i+1)}" aria-pressed="${c===sel}"></button>`).join('')}</div>`;
@@ -455,13 +459,13 @@ function seccion(k){
 function draw(sway){
   if(!chica()&&s.tab==='vestido')s.tab='arriba';const cre=s.who>5;if(bebe()?!BTABS.some(t=>t[0]===s.tab):PESTB.test(s.tab))s.tab=bebe()?'bropa':'pelo';
   if(!bebe())duerme=false;$('doll').innerHTML=retrato(sway);$('panal').hidden=!bebe();
-  const can=s.who===2,TB=can?DTABS:bebe()?BTABS:[['quien',cre?'Quién es':'Nombre',[]],...TABS],tb=can?s.dtab:s.tab;
+  const can=esCan(),TB=can?DTABS:bebe()?BTABS:[['quien',cre?'Quién es':'Nombre',[]],...TABS],tb=can?s.dtab:s.tab;
   // Tira de personajes: los de siempre, los creados y el botón de crear
-  const L_=[[0,'Niña'],[5,'Hermana'],[1,'Niño'],[3,'Mamá'],[4,'Papá'],[2,'Perro']].filter(([w])=>viven().includes(clave(w))).concat(creados().map(k=>[+k.slice(1)+1,Casas.nombre(k)])),ge=$('gente'),id=L_.map(l=>l[0]).join();
+  const L_=[[0,'Niña'],[5,'Hermana'],[1,'Niño'],[3,'Mamá'],[4,'Papá'],[2,'Perro']].filter(([w])=>viven().includes(clave(w))).concat([...creados(),...viven().filter(k=>/^perro\d/.test(k))].map(k=>[numero(k),Casas.nombre(k)])),ge=$('gente'),id=L_.map(l=>l[0]).join();
   if(ge.dataset.l!==id){ge.dataset.l=id;ge.innerHTML=(viven().length<TOPE_FAMILIA?'<button class="mas" data-nuevo="1">+ Crear</button>':'')+L_.map(([w,n])=>`<button data-who="${w}" aria-label="${n}"></button>`).join('')}
-  ge.querySelectorAll('[data-who]').forEach(b=>{const w=+b.dataset.who;b.setAttribute('aria-pressed',w===s.who);if(w===s.who||!b.firstChild)b.innerHTML=busto(w===2?'perro':'p'+(w>2?w-1:w))});
-  $('tabs').innerHTML=TB.filter(t=>s.who===2||chica()||t[0]!=='vestido'||bebe()).map(([k,n])=>`<button data-tab="${k}" aria-pressed="${k===tb}">${nombre(k,n)}</button>`).join('');
-  $('opts').innerHTML=TB.find(t=>t[0]===tb)[2].map(seccion).join('')+(tb==='dnombre'?`<h2><label for="nom">¿Cómo se llama?</label></h2><input id="nom" maxlength="14" autocomplete="off" placeholder="Escribe su nombre" value="${s.perro.nombre}"><p>Los retos usarán su nombre.</p><h2>¿Cómo ladra?</h2><div class="vz">${Object.entries(VOCES).map(([k,n])=>`<button data-voz="${k}" aria-pressed="${k===s.perro.voz}">${n}</button>`).join('')}</div>`:'')+(tb==='rasgos'?bebe()?ojosBP():facciones():tb==='cuerpo'?cuerpoP():tb==='quien'?quien():PESTB.test(tb)?bebeP(tb):'')+(tb==='piel'?`<h2>Color de piel</h2>`+sw(SKIN,cur().piel,'piel','Tono')+`<h2>De fantasía</h2>`+sw(FANT,cur().piel,'piel','Fantasía'):'');
+  ge.querySelectorAll('[data-who]').forEach(b=>{const w=+b.dataset.who;b.setAttribute('aria-pressed',w===s.who);if(w===s.who||!b.firstChild)b.innerHTML=busto(clave(w))});
+  $('tabs').innerHTML=TB.filter(t=>can||chica()||t[0]!=='vestido'||bebe()).map(([k,n])=>`<button data-tab="${k}" aria-pressed="${k===tb}">${nombre(k,n)}</button>`).join('');
+  $('opts').innerHTML=TB.find(t=>t[0]===tb)[2].map(seccion).join('')+(tb==='dnombre'?`<h2><label for="nom">¿Cómo se llama?</label></h2><input id="nom" maxlength="14" autocomplete="off" placeholder="Escribe su nombre" value="${cur().nombre}"><h2>¿Cómo ladra?</h2><div class="vz">${Object.entries(VOCES).map(([k,n])=>`<button data-voz="${k}" aria-pressed="${k===cur().voz}">${n}</button>`).join('')}</div>${s.who<0?`<h2>¿No te convence?</h2><div class="vz"><button data-borra="1">Borrar perro</button></div>`:''}`:'')+(tb==='rasgos'?bebe()?ojosBP():facciones():tb==='cuerpo'?cuerpoP():tb==='quien'?quien():PESTB.test(tb)?bebeP(tb):'')+(tb==='piel'?`<h2>Color de piel</h2>`+sw(SKIN,cur().piel,'piel','Tono')+`<h2>De fantasía</h2>`+sw(FANT,cur().piel,'piel','Fantasía'):'');
   guardar();
 }
 /* ---------- creador de personajes ---------- */
@@ -504,11 +508,18 @@ function peina(c){const pelo=Object.entries(PELO).filter(([i,p])=>!p.oculta&&(!c
 function ponEdad(c,e){c.edad=e;ajusta(c);if(e==='bebe'&&!c.bb){ponBB(c);c.piel=BEBE_ESQUEMA.ejemplo.piel;c.cara[1]=BEBE_ESQUEMA.ejemplo.eyes_brows.color;c.ojo='normal';c.ceja='normal';c.nariz='normal';c.marca='nada';delete c.pie;delete c.anc;delete c.alt}if(e==='abu'){c.marca='arrugas';c.pelo[1]='#e9e4ea'}else if(c.marca==='arrugas')c.marca='nada';if(!ROLES[c.rol]?.edades.includes(e))c.rol=''}
 // Cara de ejemplo de cada papel, para elegir a quién crear
 const PEINA={hija:['coletas','#e8b95a'],hermana:['larga','#c9502e'],prima:['rizosLargos','#4a2c26'],amiga:['larga','#2b222c'],tia:['mama','#e8b95a'],vecina:['mama','#4a2c26']};
-function muestra(rol,chico){const e=ROLES[rol].edades[0],c=structuredClone(START.p[(e==='nene'||e==='bebe'?0:2)+(chico?1:0)]);for(const k in PIEZAS)c[k]??=[...BASE[k]];Object.assign(c,{cr:1,chico,rol,num:10,c2:'#ffffff'});if(PEINA[rol])c.pelo=[chico?c.pelo[0]:PELO[PEINA[rol][0]]?PEINA[rol][0]:c.pelo[0],PEINA[rol][1]];if(chico&&e!=='nene'&&rol!=='madre')c.barba=['nada','#8a5540'];ponEdad(c,e);return dibBusto(c)}
-function nuevoP(rol,chico){const c={cr:1,nom:'',rol,edad:'nene',chico:rol==='bebe'?+(Math.random()<.5):chico,num:10,c2:'#ffffff'};for(const k in PIEZAS)c[k]=[...((START.p[c.chico?1:0])[k]||BASE[k])];azarCara(c);const libre=t=>Object.entries(PIEZAS[t]).filter(([i,p])=>!p.oculta&&!p.nada&&!PRECIO[t]?.[i]&&(!c.chico||!p.soloNina)&&!/pijama|conejitos|fut/.test(i)).map(([i])=>i);for(const t of['arriba','abajo','zapatos'])c[t]=[any(libre(t)),any(PAL.filter(x=>x!==ARCO))];c.extra=['nada','#f7c531'];
+function muestra(rol,chico){if(rol==='perro')return bustoPerro(PERRO0);const e=ROLES[rol].edades[0],c=structuredClone(START.p[(e==='nene'||e==='bebe'?0:2)+(chico?1:0)]);for(const k in PIEZAS)c[k]??=[...BASE[k]];Object.assign(c,{cr:1,chico,rol,num:10,c2:'#ffffff'});if(PEINA[rol])c.pelo=[chico?c.pelo[0]:PELO[PEINA[rol][0]]?PEINA[rol][0]:c.pelo[0],PEINA[rol][1]];if(chico&&e!=='nene'&&rol!=='madre')c.barba=['nada','#8a5540'];ponEdad(c,e);return dibBusto(c)}
+// Perro nuevo, con el pelo al azar entre lo que ya se tiene
+function nuevoCan(){const c=structuredClone(PERRO0),[pe,or]=any([['#fbf0dc','#c89468'],['#e8c08a','#a56a43'],['#a56a43','#6b4632'],['#3b3546','#3b3546'],['#a9a3ad','#6b4632'],['#ffffff','#a9a3ad'],['#f2a35e','#c89468']].filter(([x],_,l)=>{const ya=viven().filter(esPerro).map(k=>Viviendas.perro(s,k).pelaje[1]);return!ya.includes(x)||l.every(y=>ya.includes(y[0]))})),l=k=>Object.keys(PERRO[k]).filter(i=>!PERRO[k][i].nada&&Juego.tiene(k,i));
+  c.pelaje=[any(l('pelaje')),pe];c.orejas=[any(l('orejas')),or];c.cola=[any(l('cola')),pe];c.dcollar[1]=any(PAL.filter(x=>x!==ARCO));c.voz=any(Object.keys(VOCES));
+  let i=s.perros.findIndex(x=>x.fuera);if(i<0)i=s.perros.length;s.perros[i]=c;const k='perro'+(i+1);if(!Viviendas.asigna(s,k,s.houseId))return void(c.fuera=1);
+  s.who=numero(k);s.dtab='dnombre';s.back=false;Casa.alta(k);estrenado(k)}
+// Abre el vestidor con el recién creado
+function estrenado(k){recien=k;Casas.pinta();Son.toca('magia');ver('vestidor');draw(true);$('gente').scrollLeft=1e4;Juego.ev('crea')}
+function nuevoP(rol,chico){if(rol==='perro')return nuevoCan();const c={cr:1,nom:'',rol,edad:'nene',chico:rol==='bebe'?+(Math.random()<.5):chico,num:10,c2:'#ffffff'};for(const k in PIEZAS)c[k]=[...((START.p[c.chico?1:0])[k]||BASE[k])];azarCara(c);const libre=t=>Object.entries(PIEZAS[t]).filter(([i,p])=>!p.oculta&&!p.nada&&!PRECIO[t]?.[i]&&(!c.chico||!p.soloNina)&&!/pijama|conejitos|fut/.test(i)).map(([i])=>i);for(const t of['arriba','abajo','zapatos'])c[t]=[any(libre(t)),any(PAL.filter(x=>x!==ARCO))];c.extra=['nada','#f7c531'];
   ponEdad(c,ROLES[rol].edades[0]);if(c.edad==='bebe')azarBB(c);Habla.asigna(c);
-  let i=s.p.findIndex((x,n)=>n>4&&x.fuera);if(i<0)i=s.p.length;s.p[i]=c;if(!Viviendas.asigna(s,'p'+i,s.houseId))return void(c.fuera=1);s.who=i+1;s.tab='quien';s.back=false;Casa.alta('p'+i);Son.toca('magia');ver('vestidor');draw(true);$('gente').scrollLeft=1e4;Juego.ev('crea')}
-$('panelV').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,c=cur(),k='p'+idx(),t=$('tabs').scrollLeft;let y;
+  let i=s.p.findIndex((x,n)=>n>4&&x.fuera);if(i<0)i=s.p.length;s.p[i]=c;if(!Viviendas.asigna(s,'p'+i,s.houseId))return void(c.fuera=1);s.who=i+1;s.tab='quien';s.back=false;Casa.alta('p'+i);estrenado('p'+i)}
+$('panelV').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,c=cur(),k=clave(s.who),t=$('tabs').scrollLeft;let y;
   if(d.nuevo)return Casas.nuevo();
   if(d.vp||d.vd||d.oye){if(d.vp)c.voz.voicePresetId=d.vp;if(d.vd)c.voz.customVoicePack=d.vd;Habla.asigna(c);draw();Habla.prepara([k]);const q=Object.keys(d)[0];document.querySelector(`#opts [data-${q}="${d[q]}"]`)?.focus({preventScroll:true});const r=Habla.deLista(k,['hola','casa','risa','yuju'],{ya:1});$('dicev').textContent=r?.text||'';return}
   if(d.ras){const[r,v]=d.ras.split(':');c[r]=v;s.back=false;y=1}else if(d.normal){delete c.alt;delete c.anc;delete c.pie;y=1}
@@ -519,9 +530,9 @@ $('panelV').addEventListener('click',e=>{const b=e.target.closest('button');if(!
 $('panelV').addEventListener('input',e=>{const r=e.target.dataset?.reg;if(r){cur()[r]=+e.target.value;$('doll').innerHTML=retrato();guardar();return}if(e.target.id==='nomP'){cur().nom=Viviendas.limpia(e.target.value,14);guardar();Casa.alta('p'+idx())}});
 function guardar(){try{localStorage.setItem('vestidor',JSON.stringify(s))}catch{}}
 function ver(v){duerme=false;Habla.cambiaEscena();for(const i of['casa','vestidor','tienda'])$(i).hidden=v!==i;scrollTo(0,0);v==='casa'?Casa.mostrar():v==='vestidor'&&draw()}
-$('volver').onclick=()=>ver('casa');
+$('volver').onclick=()=>{const k=recien;recien=null;ver('casa');if(viven().includes(k))Casas.otro(k)};
 function poner(k,i){
-  cur()[k][0]=i;if(s.who===2)return;
+  cur()[k][0]=i;if(esCan())return;
   if(SLOTR.includes(k))delete cur().dia;
   // Un vestido tapa la ropa: al elegir otra cosa, se quita.
   if(k==='abajo'||(k==='arriba'&&VESTIDO[cur().vestido[0]].cubre))cur().vestido[0]='nada';
@@ -529,21 +540,21 @@ function poner(k,i){
 }
 function flip(f){const d=$('doll');d.classList.add('turn');setTimeout(()=>{f();draw(true);d.classList.remove('turn')},170)}
 const any=a=>a[Math.random()*a.length|0];
-$('turn').onclick=()=>flip(()=>{Son.toca('viste');if(s.who===2){s.perro.dir=s.perro.dir<0?1:-1;return}s.back=!s.back;if(s.back)Juego.ev('gira')});
+$('turn').onclick=()=>flip(()=>{Son.toca('viste');if(esCan()){cur().dir=cur().dir<0?1:-1;return}s.back=!s.back;if(s.back)Juego.ev('gira')});
 $('panal').onclick=()=>flip(()=>{duerme=false;s.back=false;s.tab='bpanal';panalNuevo();Casa.alta('p'+idx());Son.toca('panal');Juego.ev('panal')});
-$('rnd').onclick=()=>flip(()=>{Son.toca('magia');if(bebe()){azarBB(cur());Casa.alta('p'+idx());return Juego.ev('viste')}delete cur().dia;for(const k in CAT){if(k==='cara'||k==='barba'||(k==='pelo'&&s.who>5)||!PERRO[k]!==(s.who!==2))continue;const n=lista(k).filter(([i])=>Juego.tiene(k,i)),v=PZ(k).nada&&(k==='vestido'&&!chica()||Math.random()<(/sombra|labios|colorete|pintura/.test(k)?.85:.6));cur()[k]=[v?'nada':any(n)[0],any(CAT[k][1]||[''])]}Juego.ev('viste')});
+$('rnd').onclick=()=>flip(()=>{Son.toca('magia');if(bebe()){azarBB(cur());Casa.alta('p'+idx());return Juego.ev('viste')}delete cur().dia;for(const k in CAT){if(k==='cara'||k==='barba'||(k==='pelo'&&s.who>5)||!PERRO[k]!==!esCan())continue;const n=lista(k).filter(([i])=>Juego.tiene(k,i)),v=PZ(k).nada&&(k==='vestido'&&!chica()||Math.random()<(/sombra|labios|colorete|pintura/.test(k)?.85:.6));cur()[k]=[v?'nada':any(n)[0],any(CAT[k][1]||[''])]}Juego.ev('viste')});
 document.addEventListener('click',e=>{
   const b=e.target.closest('#vestidor button');if(!b)return;const d=b.dataset,t=$('tabs').scrollLeft;
   if(d.item&&!Juego.tiene(d.cat,d.item)){const w=s.who;return Juego.compra(d.cat,d.item,()=>{s.who=w;poner(d.cat,d.item);draw(true);Juego.ev('viste')})}
-  if(d.who)s.who=+d.who;else if(d.tab)s[s.who===2?'dtab':'tab']=d.tab;else if(d.item)poner(d.cat,d.item);
+  if(d.who)s.who=+d.who;else if(d.tab)s[esCan()?'dtab':'tab']=d.tab;else if(d.item)poner(d.cat,d.item);
   else if(d.col)cur()[d.cat][1]=d.col;else if(d.piel)cur().piel=d.piel;else if(d.c2)cur().c2=d.c2;else if(d.num)cur().num=Math.max(0,Math.min(99,+cur().num+ +d.num));else return;
-  draw(!!d.item);$('tabs').scrollLeft=t;Son.toca(d.who?({2:'guau',3:'p2',4:'p3',5:'p0'}[d.who]||(+d.who>5?(hombre()?'p3':/mayor|abu/.test(cur().edad)?'p2':cur().chico?'p1':'p0'):'p'+d.who)):d.item||d.col||d.c2||d.piel?'viste':'tic');if(d.item||d.col||d.c2||d.num)Juego.ev('viste');if(d.item&&s.who!==2&&Math.random()<.4)Habla.deLista(clave(s.who),['guapa'],{a:.2,modo:'libre'});
+  draw(!!d.item);$('tabs').scrollLeft=t;if(esCan())ladra=clave(s.who);Son.toca(d.who?+d.who<0?'guau':({2:'guau',3:'p2',4:'p3',5:'p0'}[d.who]||(+d.who>5?(hombre()?'p3':/mayor|abu/.test(cur().edad)?'p2':cur().chico?'p1':'p0'):'p'+d.who)):d.item||d.col||d.c2||d.piel?'viste':'tic');if(d.item||d.col||d.c2||d.num)Juego.ev('viste');if(d.item&&!esCan()&&Math.random()<.4)Habla.deLista(clave(s.who),['guapa'],{a:.2,modo:'libre'});
   const a=['who','tab','item','col','piel','c2','num'].find(k=>d[k]);document.querySelector(`[data-${a}="${d[a]}"]`+(d.cat?`[data-cat="${d.cat}"]`:''))?.focus({preventScroll:true});
 });
 $('opts').addEventListener('input',e=>{if(e.target.id!=='num')return;const v=e.target.value.replace(/\D/g,'').slice(0,2);e.target.value=v;if(v==='')return;cur().num=+v;$('doll').innerHTML=retrato();guardar();Juego.ev('viste')});
-$('opts').addEventListener('input',e=>{if(e.target.id!=='nom')return;s.perro.nombre=e.target.value.replace(/[^\p{L}\p{N} .'-]/gu,'').replace(/'/g,'’').trimStart().slice(0,14);guardar()});
-$('opts').addEventListener('change',e=>{if(e.target.id==='nom'){s.perro.nombre=s.perro.nombre.trim();e.target.value=s.perro.nombre;if(s.perro.nombre)Son.toca('guau');guardar();Juego.ev('nombre')}});
-$('opts').addEventListener('click',e=>{const b=e.target.closest('[data-voz]');if(!b)return;s.perro.voz=b.dataset.voz;$('opts').querySelectorAll('[data-voz]').forEach(x=>x.setAttribute('aria-pressed',x===b));Son.ladra();guardar()});
+$('opts').addEventListener('input',e=>{if(e.target.id!=='nom')return;cur().nombre=Viviendas.limpia(e.target.value,14);guardar()});
+$('opts').addEventListener('change',e=>{if(e.target.id==='nom'){const c=cur();c.nombre=c.nombre.trim();e.target.value=c.nombre;if(c.nombre)Son.toca('guau');guardar();Juego.ev('nombre')}});
+$('opts').addEventListener('click',e=>{const b=e.target.closest('[data-voz]');if(!b)return;cur().voz=b.dataset.voz;ladra=clave(s.who);$('opts').querySelectorAll('[data-voz]').forEach(x=>x.setAttribute('aria-pressed',x===b));Son.ladra();guardar()});
 $('opts').addEventListener('change',e=>{if(e.target.id==='num')e.target.value=cur().num});
 window.claude?.hot?.snapshot?.(()=>s);
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);

@@ -35,7 +35,7 @@ const ESCONDE=[
  ['dorm','escritorio',46,-206,'Está en el dormitorio, donde se hacen los deberes.'],
  ['jardin','piscina',30,-66,'Está en la piscina pequeña del jardín.'],
 ];
-RETOS.unshift({id:'llevaperro',t:'Lleva al perro a la cocina: arrástralo hasta la puerta',m:15,ev:'pasa',ok:(s,H)=>H.q.perro.h==='cocina'});
+RETOS.unshift({id:'llevaperro',t:'Lleva al perro a la cocina: arrástralo hasta la puerta',m:15,ev:'pasa',ok:(s,H,d)=>/^perro\d*>cocina$/.test(d)});
 RETOS.splice(4,0,{id:'tesoro',t:'Busca la llave escondida y abre el cofre de la buhardilla',m:20,ev:'tesoro',ok:()=>1});
 RETOS.push({id:'picnic',t:'Lleva una manzana del jardín hasta la cocina',m:20,ev:'pasa',ok:(s,H,d)=>/^mz\d>cocina$/.test(d||'')});
 {const r=RETOS.find(r=>r.id==='desvan');r.t='Sube a alguien a la buhardilla por la escalera del salón';r.ev='pasa';r.ok=(s,H,d)=>/^p\d+>desvan$/.test(d||'')}
