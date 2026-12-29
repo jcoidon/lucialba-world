@@ -17,6 +17,7 @@ const VOCES_SITIO={
 Colegio:{entra:['bathroom','bathroom','bathroom','break_time'],bien:['ten','know_it','happy'],gana:['ten','happy']},
 Supermercado:{entra:['cart','hungry'],bien:['all_bought','happy','thanks'],gana:['all_bought']},
 'Panadería':{entra:['smells','hungry'],bien:['smells','thanks','happy'],gana:['happy']},
+'Cafetería':{entra:['smells','hungry'],bien:['smells','thanks','happy'],gana:['happy','team_win']},
 Farmacia:{entra:['greet_play','go'],bien:['better','thanks','happy'],gana:['better','happy']},
 Gimnasio:{entra:['go','team'],bien:['strong','team_win','tired'],gana:['champions','team_win','strong']},
 'El lago':{entra:['go','look_at_me'],bien:['happy','win'],gana:['happy','cheer']},
