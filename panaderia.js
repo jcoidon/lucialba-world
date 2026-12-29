@@ -110,6 +110,6 @@ const juegos=[
 const SITIO={ped:[[472,366,370,180],[655,570]],cob:[[895,350,125,110],[957,335]],ord:[[978,145,215,190],[1086,132]],tar:[[700,315,120,52],[757,300]],hor:[[340,195,370,135],[430,345]]};
 function hub(){return`<div class="hubS"><div class="pasv"><svg viewBox="0 0 1232 644" role="group" aria-label="Panadería"><image href="panaderia.jpg" width="1232" height="644"/><text x="616" y="130" text-anchor="middle" font-size="50" font-weight="600" fill="#43203a">Panadería</text>${juegos.map(g=>{const[[x,y,w,h],[a,b]]=SITIO[g.id],W=g.n.length*10.5+28;return`<g data-g="${g.id}" class="rothub"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#0000"/>${R(a-W/2,b-18,W,36,18,'#e5396f',3,'#fff')}<text x="${a}" y="${b+7}" text-anchor="middle" font-size="19" font-weight="600" fill="#fff">${g.n}</text></g>`}).join('')}<g pointer-events="none">${ayuda().mu(0,340,626,.19)+ayuda().mu(4,425,630,.19)}</g></svg></div></div>
 <div class="hubB">${juegos.map(g=>`<button data-g="${g.id}" style="background:${g.c}">${pon('',g.ico,g.vb)}<b>${g.n}</b></button>`).join('')}</div>`}
-return{ut:{eligeYpon},n:'Panadería',juegos,hub,alAbrir:SUPERMERCADO.alAbrir};
+return{ut:{eligeYpon,DULCE,donut},n:'Panadería',juegos,hub,alAbrir:SUPERMERCADO.alAbrir};
 })();
 RETOS.splice(10,0,{id:'panaderia',t:'En la ciudad: juega a una misión de la panadería',m:15,ev:'pan',ok:()=>1},{id:'panaderas',t:'Prueba las cinco misiones de la panadería',m:25,ev:'pan',dist:5,n:5});
