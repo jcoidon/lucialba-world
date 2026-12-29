@@ -16,6 +16,10 @@ Cada vez que se publique un cambio hay que subir el número `?v=` de los scripts
 
 Todas las casas usan las mismas habitaciones y muebles (`HABS`, `MUEBLES` y `casaNueva()`). `casas.js` lleva los datos: qué casas hay (`SOLARES`), sus nombres, quién vive en cada una (también los perros, `s.perros`) y la conversión de las partidas antiguas. `casas-ui.js` lleva las ventanas. Para añadir otra casa basta con ponerla en `SOLARES` y, con el mismo id, en `LUGARES` de `ciudad.js`. Las casas que ya vienen con nombre para todos (la de Sofía, la de Candela y la de Marta) están en `VECINAS`; si llevan `familia`, salen ya habitadas.
 
+## Dónde está cada personaje
+
+`quien.js` guarda en `s.sitios` quién está de visita en un sitio de la ciudad; los demás están en su casa. Pone las caras en el mapa, la ficha para mandar a alguien a otro sitio y, en la portada de cada sitio, la tira «Han venido». Vale solo con que el sitio tenga `abre` en `LUGARES`. Quien ha salido no se ve en su casa hasta que vuelve.
+
 ## Juegos por edades
 
 Un minijuego con `edades:1` (ver `farmacia.js`) lleva selector de edad: Pequeños (5 a 7), Medio (8 y 9) y Reto (10 a 12). Dentro de cada edad hay tres niveles, que suben solos al acertar tres retos seguidos sin fallar, aunque sean de partidas distintas. El juego recibe `(edad, caja, fin, reto)`: lee la dificultad en `reto.nivel` y, al terminar cada reto, llama a `reto.acaba(sinFallos)`. `t` es una lista con la explicación de cada edad. Todo está en `minijuegos.js`.

@@ -11,19 +11,19 @@ pufUno:{n:'Puf rosa',...pufJ(2110,'#f58aa5')},pufDos:{n:'Puf azul',...pufJ(2330,
 RETOS.splice(4,0,{id:'consola',t:'En la consola del cuarto de juegos: prueba tres minijuegos distintos',m:20,ev:'mini',dist:3,n:3});
 const Mini=(()=>{
 const TOPE=50,$=i=>document.getElementById(i),az=l=>{l=[...l];for(let i=l.length;i>1;){const j=Math.random()*i--|0;[l[i],l[j]]=[l[j],l[i]]}return l},uno=l=>l[Math.random()*l.length|0];
-let H,A,turno=0,tm=[],solo=null; // solo: juego de un sitio de la ciudad, sin el menú de la consola
+let H,A,enPortada=false,turno=0,tm=[],solo=null; // solo: juego de un sitio de la ciudad, sin el menú de la consola
 const espera=(f,ms)=>{const t=turno;tm.push(setTimeout(()=>{if(t===turno)f()},ms))};
 const hoy=()=>{const m=H.mini??={niv:{},est:{}};if(m.dia!==HOY()){m.dia=HOY();m.n=0}return m};
 const pon=(k,g,vb='-72 -122 144 136')=>`<svg viewBox="${vb}" aria-hidden="true">${g}</svg>`;
 const est3=n=>[1,2,3].map(i=>`<svg viewBox="-16 -16 32 32" aria-hidden="true">${T(0,0,1.35,i<=n?'#f7c531':'#e6d8cf',1)}</svg>`).join('');
 const MO='<svg class="mo" viewBox="-20 -20 40 40" aria-hidden="true"><circle r="17" fill="#ffc93c" stroke="#a5701c" stroke-width="4"/><path d="M0-9 3-3 9-2 4.500 2.500 6 9 0 6-6 9-4.500 2.500-9-2-3-3Z" fill="#fff"/></svg>';
 /* ---------- marco común ---------- */
-function marco(tit,cuerpo,atras){turno++;tm.forEach(clearTimeout);tm=[];const m=hoy();
+function marco(tit,cuerpo,atras){enPortada=false;turno++;tm.forEach(clearTimeout);tm=[];const m=hoy();
   $('mini').innerHTML=`<header><button id="matras">${atras?solo?'Volver':'Juegos':'Salir'}</button><h2>${tit}</h2><span class="mhoy" aria-label="Monedas de hoy">${m.n}/${TOPE} ${MO}</span></header><div id="mc">${cuerpo}</div>`;$('matras').onclick=()=>{Son.toca('tic');atras?menu():sal()}}
 function sal(){turno++;tm.forEach(clearTimeout);$('mini').hidden=true;$('mini').innerHTML='';solo=null;A.guarda();A.vuelve()}
 function falta(){const d=new Date(),f=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1),m=Math.ceil((f-d)/6e4);return m>=60?`${Math.floor(m/60)} h y ${m%60} min`:`${m} min`}
 // Un sitio de la ciudad con varios juegos trae su propia portada (hub)
-function portada(){marco(solo.n,solo.hub());solo.alAbrir?.($('mc'));$('mc').onclick=e=>{if(cambiaEdad(e))return portada();const b=e.target.closest('[data-g]');if(b){Son.toca('tic');niveles(solo.juegos.find(g=>g.id===b.dataset.g))}}}
+function portada(){enPortada=true;marco(solo.n,solo.hub());enPortada=true;Quien.portada();solo.alAbrir?.($('mc'));$('mc').onclick=e=>{if(cambiaEdad(e))return portada();const b=e.target.closest('[data-g]');if(b){Son.toca('tic');niveles(solo.juegos.find(g=>g.id===b.dataset.g))}}}
 function menu(){if(solo)return solo.juegos?portada():niveles(solo);const m=hoy();marco('Minijuegos',`<p class="maviso">${m.n>=TOPE?`¡Ya tienes las ${TOPE} monedas de hoy! Habrá más en ${falta()}. Puedes seguir jugando.`:`Hoy puedes ganar ${TOPE-m.n} monedas más.`}</p><div class="mjs">${JJ.map(g=>`<button data-g="${g.id}" style="background:${g.c}">${pon('',g.ico,g.vb)}<b>${g.n}</b><span class="mest">${g.info?g.info():est3(Math.max(0,...[1,2,3].map(n=>m.est[g.id+n]||0)))}</span></button>`).join('')}</div>`);
   $('mc').onclick=e=>{const b=e.target.closest('[data-g]');if(b){Son.toca('tic');{const g=JJ.find(g=>g.id===b.dataset.g);g.abre?g.abre():niveles(g)}}}}
 /* ---------- juegos por edades (los que llevan `edades`) ---------- */
@@ -105,5 +105,5 @@ const JJ=[
  {id:'puz',n:'Puzle',c:'#cdeec0',t:'Las piezas están cambiadas de sitio. Toca dos para intercambiarlas.',f:puzle,vb:'-80 -80 160 150',ico:P('M-60-52H-14C-26-80 26-80 14-52H60V-10C88-22 88 26 60 14V60H-60Z','#8fd6cf')+T(0,4,2.4,'#fff',0)},
  {id:'tie',n:'La tiendecita',c:'#f8d6b8',t:'Cobra bien a tus clientes. En el nivel difícil, tú les devuelves el cambio.',f:tiendecita,vb:'-80 -80 160 150',ico:R(-56,-20,112,80,6,'#fffaf2')+P('M-66-60H66L74-20H-74Z','#e5396f')+[-44,0,44].map(x=>P(`M${x-11}-58H${x+11}L${x+13}-22H${x-13}Z`,'#fff',0)).join('')+C(0,24,22,'#f7d25c')+`<text y="33" text-anchor="middle" font-size="26" font-weight="600" fill="#43203a">€</text>`},
 ];
-return{ut:{edades,EDADES,NIVELES,SEGUIDOS,marco,menu,espera,hoy,pon,uno,az,MO,TOPE,falta,vivo:()=>turno,ayuda:()=>A},abre(h,a,g){H=h;A=a;solo=g||null;const v=$('mini');v.hidden=false;menu();v.style.pointerEvents='none';setTimeout(()=>v.style.pointerEvents='',420)} /* el toque que abre no debe pulsar nada dentro */,juegos:JJ,TOPE};
+return{ut:{edades,EDADES,NIVELES,SEGUIDOS,marco,menu,espera,hoy,pon,uno,az,MO,TOPE,falta,vivo:()=>turno,ayuda:()=>enPortada?Quien.enDibujo(A):A},abre(h,a,g){H=h;A=a;solo=g||null;const v=$('mini');v.hidden=false;menu();v.style.pointerEvents='none';setTimeout(()=>v.style.pointerEvents='',420)} /* el toque que abre no debe pulsar nada dentro */,juegos:JJ,TOPE};
 })();
