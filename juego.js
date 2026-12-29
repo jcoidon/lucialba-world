@@ -25,8 +25,8 @@ mueble:{puf:40,canasta:40,guirnalda:45,colgante:20,cuco:25,tostadora:30,batidora
 };
 const RETOS=[
 {id:'perro',t:'Acuesta al perro en su camita',m:15,ev:'camita',ok:()=>1},
-{id:'nombre',t:'Ponle nombre al perro en el vestidor',m:15,ev:'nombre',ok:s=>!!s.perro.nombre},
-{id:'ropaperro',t:'Ponle un jersey al perro',m:15,ev:'viste',ok:s=>s.perro.ropa[0]==='jersey'},
+{id:'nombre',t:'Ponle nombre al perro en el vestidor',m:15,ev:'nombre',ok:s=>[s.perro,...s.perros].some(p=>p.nombre&&!p.fuera)},
+{id:'ropaperro',t:'Ponle un jersey al perro',m:15,ev:'viste',ok:s=>[s.perro,...s.perros].some(p=>p.ropa[0]==='jersey'&&!p.fuera)},
 {id:'juguetes',t:'Saca dos juguetes de la caja',m:20,ev:'saca',n:2},
 {id:'tortilla',t:'En la cocina: haz una tortilla con huevo y patata',m:25,ev:'cocina',ok:(s,H,d)=>d==='tortilla'},
 {id:'merienda',t:'Dale algo de comer a la niña y al niño',m:20,ev:'come',dist:2,n:2,si:d=>d==='p0'||d==='p1'},
@@ -54,13 +54,15 @@ const RETOS=[
 {
 const $=i=>document.getElementById(i),HORA=36e5;let s,j,api;
 // En el vestidor el 2 es el perro; mamá y papá van detrás
-const yo=()=>s.p[s.who===2?0:s.who>2?s.who-1:s.who];
+const yo=()=>s.p[s.who===2||s.who<0?0:s.who>2?s.who-1:s.who];
+// El perro que se está vistiendo o, si no, el de la casa
+const can=()=>{const k=s.who<0?'perro'+-s.who:s.who===2?'perro':Viviendas.actual(s).characters.find(esPerro)||'perro';return Viviendas.perro(s,k)||s.perro};
 const dia=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 const clave=(k,i)=>k+':'+i, precio=(k,i)=>PRECIO[k]?.[i]||0, tiene=(k,i)=>!precio(k,i)||j.tengo.includes(clave(k,i));
 const nom=(k,i)=>k==='juguete'?NJ[i]:k==='mueble'?MUEBLES[i].n:PZ(k)[i].n;
 const NOMCAT={extra:'Para la cabeza',juguete:'Juguetes',mueble:'Muebles',cara:'Caras',pelaje:'Perro: pelo',orejas:'Perro: orejas',cola:'Perro: cola',ojos:'Perro: ojos',dcara:'Perro: cara',dcollar:'Perro: collares',ropa:'Perro: ropa',gorro:'Perro: gorros',dgafas:'Perro: gafas'};
-const colorDe=(k,i)=>{const p=['#f57fae','#45b0b8','#f7c531','#8a5cc2','#e23b4e','#4fae62','#3f9fe0','#f58a2c'];return k==='pelaje'||k==='cola'?s.perro.pelaje[1]:k==='orejas'?s.perro.orejas[1]:k==='pelo'?'#8a5540':k==='cara'?'#96502f':k==='pendiente'||k==='collar'?'#f7c531':p[[...i].reduce((a,c)=>a+c.charCodeAt(0),0)%p.length]};
-const dibujo=(k,i)=>k==='juguete'?`<svg viewBox="-75 -130 150 140" aria-hidden="true">${JUGUETES[i]}</svg>`:k==='mueble'?`<svg viewBox="${MUEBLES[i].vb}" aria-hidden="true">${MUEBLES[i].f(MUEBLES[i].c,{},true)}</svg>`:PERRO[k]?miniPerro(k,i,colorDe(k,i),s.perro):miniatura(k,i,colorDe(k,i),PIEZAS[k][i].soloNina||k==='vestido'?s.p[0]:k==='barba'?s.p[3]:yo());
+const colorDe=(k,i)=>{const p=['#f57fae','#45b0b8','#f7c531','#8a5cc2','#e23b4e','#4fae62','#3f9fe0','#f58a2c'];return k==='pelaje'||k==='cola'?can().pelaje[1]:k==='orejas'?can().orejas[1]:k==='pelo'?'#8a5540':k==='cara'?'#96502f':k==='pendiente'||k==='collar'?'#f7c531':p[[...i].reduce((a,c)=>a+c.charCodeAt(0),0)%p.length]};
+const dibujo=(k,i)=>k==='juguete'?`<svg viewBox="-75 -130 150 140" aria-hidden="true">${JUGUETES[i]}</svg>`:k==='mueble'?`<svg viewBox="${MUEBLES[i].vb}" aria-hidden="true">${MUEBLES[i].f(MUEBLES[i].c,{},true)}</svg>`:PERRO[k]?miniPerro(k,i,colorDe(k,i),can()):miniatura(k,i,colorDe(k,i),PIEZAS[k][i].soloNina||k==='vestido'?s.p[0]:k==='barba'?s.p[3]:yo());
 const faltan=()=>Object.entries(PRECIO).flatMap(([k,o])=>Object.keys(o).filter(i=>!tiene(k,i)).map(i=>[k,i]));
 const hayBebe=()=>s.p.some(c=>c.edad==='bebe'&&!c.fuera);
 function nuevos(){while(j.act.length<3){let l=RETOS.filter(r=>(!r.bb||hayBebe())&&!j.act.some(a=>a.id===r.id)&&!j.hechos.includes(r.id));if(!l.length){j.hechos=[];continue}j.act.push({id:l[0].id,v:[]})}}
@@ -83,11 +85,11 @@ const cierra=()=>dlg.open&&dlg.close();
 dlg.addEventListener('click',e=>{if(e.target===dlg)return cierra();const b=e.target.closest('button');if(!b)return;
   if(b.dataset.si!==undefined){const[k,i]=b.dataset.si.split(':');cierra();paga(k,i)}else if(b.dataset.abre!==undefined)premio();else if(b.dataset.retos!==undefined)retos();else if(b.dataset.cierra!==undefined)cierra()});
 function compra(k,i,f){alComprar=f||null;const p=precio(k,i),ll=j.mon>=p;Son.toca(ll?'tic':'no');
-  const pr=f&&PERRO[k]?retratoPerro({...s.perro,[k]:[i,s.perro[k][1]||colorDe(k,i)]}):f&&PIEZAS[k]?personaje({...yo(),[k]:[i,yo()[k][1]||colorDe(k,i)],...(k==='abajo'?{vestido:['nada','']}:{})},k==='espalda'):dibujo(k,i);
+  const pr=f&&PERRO[k]?retratoPerro({...can(),[k]:[i,can()[k][1]||colorDe(k,i)]}):f&&PIEZAS[k]?personaje({...yo(),[k]:[i,yo()[k][1]||colorDe(k,i)],...(k==='abajo'?{vestido:['nada','']}:{})},k==='espalda'):dibujo(k,i);
   abre(`<div class="gr">${pr}</div><h2>${nom(k,i)}</h2>${ll?`<p>Cuesta ${p} ${MON} y tienes ${j.mon}.</p><div class="bts"><button data-cierra>Ahora no</button><button class="g" data-si="${k}:${i}">Comprar</button></div>`:`<p>Cuesta ${p} ${MON} y tienes ${j.mon}. Te faltan ${p-j.mon}.</p><div class="bts"><button data-cierra>Cerrar</button><button class="g" data-retos>Ver retos</button></div>`}`)}
 const donde=k=>k==='juguete'?'Está en la caja de juguetes.':k==='mueble'?'Está en el trastero de su habitación, dentro de Decorar.':'Está en el vestidor.';
 function paga(k,i){const p=precio(k,i);if(tiene(k,i)||j.mon<p)return;j.mon-=p;j.tengo.push(clave(k,i));Son.toca('compra');aviso(`<b>¡Ya es tuyo!</b> ${alComprar?'':donde(k)}`);if(alComprar)alComprar();alComprar=null;pinta();api.guardar();if(!$('tienda').hidden)tienda()}
-function retos(){Son.toca('tic');abre(`<h2>Retos</h2><ul class="re">${j.act.map(a=>{const r=RETOS.find(r=>r.id===a.id);return`<li><span>${s.perro.nombre?r.t.replace('al perro','a '+s.perro.nombre):r.t}${r.n?` <b>(${a.v.length} de ${r.n})</b>`:''}</span><b class="pz">${r.m} ${MON}</b></li>`}).join('')}</ul><p>Cuando consigues uno, sale otro nuevo.</p><div class="bts"><button class="g" data-cierra>¡Vamos!</button></div>`)}
+function retos(){Son.toca('tic');abre(`<h2>Retos</h2><ul class="re">${j.act.map(a=>{const r=RETOS.find(r=>r.id===a.id);return`<li><span>${can().nombre?r.t.replace('al perro','a '+can().nombre):r.t}${r.n?` <b>(${a.v.length} de ${r.n})</b>`:''}</span><b class="pz">${r.m} ${MON}</b></li>`}).join('')}</ul><p>Cuando consigues uno, sale otro nuevo.</p><div class="bts"><button class="g" data-cierra>¡Vamos!</button></div>`)}
 /* ---------- regalo: uno cada hora, tres al día ---------- */
 function espera(){const r=j.reg,a=Date.now();if(r.dia!==dia()){r.dia=dia();r.n=0}if(r.n>=3)return Infinity;if(!r.t||r.t>a)return 0;return Math.max(0,r.t+HORA-a)}
 const CAJA=`<svg viewBox="-110 -200 220 210" aria-hidden="true">${R(-80,-110,160,110,10,'#f57fae')+R(-14,-110,28,110,0,'#ffe27a')+R(-92,-138,184,36,8,'#f9a3c6')+R(-16,-138,32,36,0,'#ffe27a')+G('translate(0 -156) scale(.85) translate(-448 -124)',lazo('#ffe27a'))}</svg>`;
