@@ -32,6 +32,10 @@ Un minijuego con `edades:1` (ver `farmacia.js`) lleva selector de edad: Pequeño
 
 `parque.js` une cuatro zonas (columpios, deportes, monopatín y lago) con carteles de madera. En `ZONAS` están los enlaces (`leftTarget`, `rightTarget`), el sitio de cada cartel y lo que se toca. `parque-juegos.js` lleva los minijuegos y sus niveles (`NIV_…`), y `parque-dibujos.js`, los dibujos. El lago sigue en `lago.js`: el parque le pone la escena y los carteles. Cada zona tiene un reto del día que da `PREMIO` monedas más, dentro del tope diario. El botón Atrás vuelve primero a la zona de la que se venía (`PARQUE.atras()`).
 
+## La cafetería
+
+`cafeteria.js` lleva dos zonas, el interior y la terraza, unidas por la puerta y los carteles (`ZONAS`), y sus cuatro minijuegos por edades: batidos, servir mesas, la caja y ordenar la vitrina. La dificultad está en las listas `NIV_…`. `cafeteria-dibujos.js` lleva los dibujos, la carta con sus precios (`CARTA`) y las recetas de los batidos (`RECETAS`): para añadir una receta basta con otra línea. El botón Atrás vuelve primero a la zona de la que se venía (`CAFETERIA.atras()`).
+
 ## Objetos, mochila y sorpresas
 
 `objetos-datos.js` tiene los datos: `OBJ` (nombre, dibujo y tipo de cada objeto: `c` se come, `x` es de sorpresa), `SCENE_ITEMS` (qué hay en cada sitio y dónde), `openableContainers` (las cajas que se abren y lo que guardan), `APOYOS` (mesas, estantes y suelo donde se posan las cosas), `surpriseCatalog` y `dropTimer`. `objetos.js` tiene el motor, que se engancha solo a la portada de cada sitio por el nombre de su imagen. En la casa, las cajas son muebles y los objetos funcionan como los juguetes (`casa-ui.js`).

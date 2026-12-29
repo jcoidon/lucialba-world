@@ -49,7 +49,7 @@ const reloj=s=>`<div class="reloj" id="re"><i style="animation-duration:${s}s"><
 function tanda(ronda,fin,reto,bono=0){let ro=0,ok=0;const sig=()=>ronda(ro,reto.nivel,(limpio,di,t,q)=>{const sube=reto.acaba(limpio);if(limpio)ok++;Son.toca(sube?'reto':'magia');
     const[v,ms]=anima(q==='bb'?null:q);di(sube?`${t} <b class="sube">${sube}</b>`:`${t} ${v}`);ro++;espera(()=>ro<RO?sig():fin(Math.max(1,ok),ok===RO?bono:0),ms+(sube?500:0))});sig()}
 // Balda con reloj: si se acaba el tiempo no se pierde nada, pero ese reto ya no cuenta como perfecto
-const conReloj=($,s,tarde)=>espera(()=>{const r=$('re');if(r&&!r.dataset.fin){r.hidden=true;tarde()}},s*1000),para=$=>{const r=$('re');if(r){r.dataset.fin=1;r.firstChild.style.animationPlayState='paused'}};
+const conReloj=($,s,tarde)=>{const r=$('re');espera(()=>{if(r?.isConnected&&!r.dataset.fin){r.hidden=true;tarde()}},s*1000)},para=$=>{const r=$('re');if(r){r.dataset.fin=1;r.firstChild.style.animationPlayState='paused'}};
 const TARDE='¡Se acabó el tiempo! Termina con calma.';
 /* ---------- 1. el pedido del cliente ---------- */
 const NECES=[
