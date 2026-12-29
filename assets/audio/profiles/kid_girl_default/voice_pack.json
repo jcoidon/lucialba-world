@@ -1,0 +1,489 @@
+{
+ "voiceProfileId": "kid_girl_default",
+ "archetype": "kid",
+ "genderHint": "girl",
+ "language": "es-ES",
+ "fallbackOrder": [
+  "custom",
+  "generic",
+  "tts",
+  "soft_blip"
+ ],
+ "ttsDefaults": {
+  "rate": 1.1,
+  "pitch": 1.35,
+  "volume": 0.85
+ },
+ "lines": [
+  {
+   "id": "girl_greet_play",
+   "category": "talk",
+   "intent": "greet_play",
+   "text": "¡Hola! ¿Jugamos juntas?",
+   "file": "girl_greet_play.mp3",
+   "cooldownMs": 2500,
+   "ms": 1163
+  },
+  {
+   "id": "girl_house_cool",
+   "category": "talk",
+   "intent": "house_cool",
+   "text": "¡Qué chula esta casa!",
+   "file": "girl_house_cool.mp3",
+   "cooldownMs": 4000,
+   "ms": 1023
+  },
+  {
+   "id": "girl_idea",
+   "category": "talk",
+   "intent": "idea",
+   "text": "¡Se me ha ocurrido algo!",
+   "file": "girl_idea.mp3",
+   "cooldownMs": 3500,
+   "ms": 1120
+  },
+  {
+   "id": "girl_team",
+   "category": "talk",
+   "intent": "team",
+   "text": "¡Somos un equipazo!",
+   "file": "girl_team.mp3",
+   "cooldownMs": 3500,
+   "ms": 1046
+  },
+  {
+   "id": "girl_cheer",
+   "category": "play",
+   "intent": "cheer",
+   "text": "¡Yujuuuu!",
+   "file": "girl_cheer.mp3",
+   "cooldownMs": 2000,
+   "ms": 643
+  },
+  {
+   "id": "girl_again",
+   "category": "play",
+   "intent": "again",
+   "text": "¡Otra vez, otra vez!",
+   "file": "girl_again.mp3",
+   "cooldownMs": 2500,
+   "ms": 1049
+  },
+  {
+   "id": "girl_win",
+   "category": "play",
+   "intent": "win",
+   "text": "¡Siii, lo logramos!",
+   "file": "girl_win.mp3",
+   "cooldownMs": 2500,
+   "ms": 917
+  },
+  {
+   "id": "girl_almost",
+   "category": "play",
+   "intent": "almost",
+   "text": "¡Uy, casi!",
+   "file": "girl_almost.mp3",
+   "cooldownMs": 2000,
+   "ms": 799
+  },
+  {
+   "id": "girl_key_found",
+   "category": "play",
+   "intent": "key_found",
+   "text": "¡Mira, una llave!",
+   "file": "girl_key_found.mp3",
+   "cooldownMs": 3000,
+   "ms": 973
+  },
+  {
+   "id": "girl_outfit_good",
+   "category": "care",
+   "intent": "outfit_good",
+   "text": "¡Qué mona voy!",
+   "file": "girl_outfit_good.mp3",
+   "cooldownMs": 3000,
+   "ms": 743
+  },
+  {
+   "id": "girl_outfit_bad",
+   "category": "care",
+   "intent": "outfit_bad",
+   "text": "¡Este no me gusta!",
+   "file": "girl_outfit_bad.mp3",
+   "cooldownMs": 3000,
+   "ms": 904
+  },
+  {
+   "id": "girl_yummy",
+   "category": "care",
+   "intent": "eat_yummy",
+   "text": "¡Mmm, qué rico!",
+   "file": "girl_yummy.mp3",
+   "cooldownMs": 2500,
+   "ms": 782
+  },
+  {
+   "id": "girl_hungry",
+   "category": "care",
+   "intent": "hungry",
+   "text": "¡Tengo hambre!",
+   "file": "girl_hungry.mp3",
+   "cooldownMs": 4000,
+   "ms": 581
+  },
+  {
+   "id": "girl_sleepy",
+   "category": "care",
+   "intent": "sleepy",
+   "text": "¡Qué sueño!",
+   "sfxHint": "yawn",
+   "file": "girl_sleepy.mp3",
+   "cooldownMs": 4000,
+   "ms": 1053
+  },
+  {
+   "id": "girl_goodnight",
+   "category": "care",
+   "intent": "goodnight",
+   "text": "¡Dulces sueños!",
+   "file": "girl_goodnight.mp3",
+   "cooldownMs": 5000,
+   "ms": 973
+  },
+  {
+   "id": "girl_goodmorning",
+   "category": "care",
+   "intent": "goodmorning",
+   "text": "¡Buenos días!",
+   "file": "girl_goodmorning.mp3",
+   "cooldownMs": 5000,
+   "ms": 803
+  },
+  {
+   "id": "girl_call_dog",
+   "category": "social",
+   "intent": "call_dog",
+   "text": "¡Ven aquí, perrito!",
+   "file": "girl_call_dog.mp3",
+   "cooldownMs": 3000,
+   "ms": 930
+  },
+  {
+   "id": "girl_laugh",
+   "category": "social",
+   "intent": "laugh",
+   "text": "¡Ja, ja, ja!",
+   "sfxHint": "laugh",
+   "file": "girl_laugh.mp3",
+   "cooldownMs": 2500,
+   "ms": 958
+  },
+  {
+   "id": "girl_what_today",
+   "category": "talk",
+   "intent": "what_today",
+   "text": "¿Qué hacemos hoy?",
+   "file": "girl_what_today.mp3",
+   "cooldownMs": 4000,
+   "ms": 719
+  },
+  {
+   "id": "girl_catch_me",
+   "category": "talk",
+   "intent": "catch_me",
+   "text": "¡A que no me pillas!",
+   "file": "girl_catch_me.mp3",
+   "cooldownMs": 3000,
+   "ms": 913
+  },
+  {
+   "id": "girl_faster",
+   "category": "play",
+   "intent": "faster",
+   "text": "¡Más rápido!",
+   "file": "girl_faster.mp3",
+   "cooldownMs": 2500,
+   "ms": 778
+  },
+  {
+   "id": "girl_splash",
+   "category": "play",
+   "intent": "splash",
+   "text": "¡Al agua, patos!",
+   "file": "girl_splash.mp3",
+   "cooldownMs": 3000,
+   "ms": 872
+  },
+  {
+   "id": "girl_cold_water",
+   "category": "play",
+   "intent": "cold_water",
+   "text": "¡Qué fría está!",
+   "file": "girl_cold_water.mp3",
+   "cooldownMs": 3000,
+   "ms": 764
+  },
+  {
+   "id": "girl_good_dog",
+   "category": "social",
+   "intent": "good_dog",
+   "text": "¡Qué perrito más bueno!",
+   "file": "girl_good_dog.mp3",
+   "cooldownMs": 3000,
+   "ms": 1037
+  },
+  {
+   "id": "girl_look_at_me",
+   "category": "social",
+   "intent": "look_at_me",
+   "text": "¡Mirad lo que hago!",
+   "file": "girl_look_at_me.mp3",
+   "cooldownMs": 3000,
+   "ms": 753
+  },
+  {
+   "id": "girl_come_all",
+   "category": "social",
+   "intent": "come_all",
+   "text": "¡Venid todas!",
+   "file": "girl_come_all.mp3",
+   "cooldownMs": 3500,
+   "ms": 762
+  },
+  {
+   "id": "girl_team_win",
+   "category": "sport",
+   "intent": "team_win",
+   "text": "¡Bien, ganamos!",
+   "file": "girl_team_win.mp3",
+   "cooldownMs": 3000,
+   "ms": 897
+  },
+  {
+   "id": "girl_goal",
+   "category": "sport",
+   "intent": "goal",
+   "text": "¡Gooool!",
+   "file": "girl_goal.mp3",
+   "cooldownMs": 2500,
+   "ms": 755
+  },
+  {
+   "id": "girl_penalty",
+   "category": "sport",
+   "intent": "penalty",
+   "text": "¡Penalti, árbitro!",
+   "file": "girl_penalty.mp3",
+   "cooldownMs": 4000,
+   "ms": 1019
+  },
+  {
+   "id": "girl_near_fall",
+   "category": "sport",
+   "intent": "near_fall",
+   "text": "¡Huy, casi me caigo!",
+   "file": "girl_near_fall.mp3",
+   "cooldownMs": 3000,
+   "ms": 1007
+  },
+  {
+   "id": "girl_strong",
+   "category": "sport",
+   "intent": "strong",
+   "text": "¡Qué fuerte estoy!",
+   "file": "girl_strong.mp3",
+   "cooldownMs": 3000,
+   "ms": 925
+  },
+  {
+   "id": "girl_tired",
+   "category": "sport",
+   "intent": "tired",
+   "text": "¡Uf, qué cansada estoy!",
+   "file": "girl_tired.mp3",
+   "cooldownMs": 4000,
+   "ms": 1165
+  },
+  {
+   "id": "girl_bathroom",
+   "category": "school",
+   "intent": "bathroom",
+   "text": "Señorita, ¿puedo ir al baño?",
+   "file": "girl_bathroom.mp3",
+   "cooldownMs": 6000,
+   "ms": 1358
+  },
+  {
+   "id": "girl_ten",
+   "category": "school",
+   "intent": "ten",
+   "text": "¡Qué bien, he sacado un diez!",
+   "file": "girl_ten.mp3",
+   "cooldownMs": 4000,
+   "ms": 1276
+  },
+  {
+   "id": "girl_know_it",
+   "category": "school",
+   "intent": "know_it",
+   "text": "¡Esa me la sé!",
+   "file": "girl_know_it.mp3",
+   "cooldownMs": 3000,
+   "ms": 693
+  },
+  {
+   "id": "girl_break_time",
+   "category": "school",
+   "intent": "break_time",
+   "text": "¡Bien, al recreo!",
+   "file": "girl_break_time.mp3",
+   "cooldownMs": 4000,
+   "ms": 873
+  },
+  {
+   "id": "girl_happy",
+   "category": "feel",
+   "intent": "happy",
+   "text": "¡Qué contenta estoy!",
+   "file": "girl_happy.mp3",
+   "cooldownMs": 3000,
+   "ms": 966
+  },
+  {
+   "id": "girl_love",
+   "category": "feel",
+   "intent": "love",
+   "text": "¡Te quiero mucho!",
+   "file": "girl_love.mp3",
+   "cooldownMs": 3000,
+   "ms": 746
+  },
+  {
+   "id": "girl_oops",
+   "category": "feel",
+   "intent": "oops",
+   "text": "¡Ay, perdón!",
+   "file": "girl_oops.mp3",
+   "cooldownMs": 2500,
+   "ms": 681
+  },
+  {
+   "id": "girl_go",
+   "category": "feel",
+   "intent": "go",
+   "text": "¡Vamos, vamos!",
+   "file": "girl_go.mp3",
+   "cooldownMs": 2500,
+   "ms": 871
+  },
+  {
+   "id": "girl_dance",
+   "category": "feel",
+   "intent": "dance",
+   "text": "¡A bailar!",
+   "file": "girl_dance.mp3",
+   "cooldownMs": 3000,
+   "ms": 517
+  },
+  {
+   "id": "girl_cart",
+   "category": "shop",
+   "intent": "cart",
+   "text": "¡Al carrito!",
+   "file": "girl_cart.mp3",
+   "cooldownMs": 2500,
+   "ms": 719
+  },
+  {
+   "id": "girl_all_bought",
+   "category": "shop",
+   "intent": "all_bought",
+   "text": "¡Ya lo tenemos todo!",
+   "file": "girl_all_bought.mp3",
+   "cooldownMs": 3000,
+   "ms": 993
+  },
+  {
+   "id": "girl_pay",
+   "category": "shop",
+   "intent": "pay",
+   "text": "¿Cuánto es, por favor?",
+   "file": "girl_pay.mp3",
+   "cooldownMs": 4000,
+   "ms": 971
+  },
+  {
+   "id": "girl_thanks",
+   "category": "shop",
+   "intent": "thanks",
+   "text": "¡Muchas gracias!",
+   "file": "girl_thanks.mp3",
+   "cooldownMs": 3000,
+   "ms": 1004
+  },
+  {
+   "id": "girl_smells",
+   "category": "shop",
+   "intent": "smells",
+   "text": "¡Qué bien huele!",
+   "file": "girl_smells.mp3",
+   "cooldownMs": 3000,
+   "ms": 720
+  },
+  {
+   "id": "girl_better",
+   "category": "shop",
+   "intent": "better",
+   "text": "¡Ya me encuentro mejor!",
+   "file": "girl_better.mp3",
+   "cooldownMs": 4000,
+   "ms": 951
+  },
+  {
+   "id": "girl_found_you",
+   "category": "nature",
+   "intent": "found_you",
+   "text": "¡Te encontré!",
+   "file": "girl_found_you.mp3",
+   "cooldownMs": 2500,
+   "ms": 690
+  },
+  {
+   "id": "girl_fish",
+   "category": "nature",
+   "intent": "fish",
+   "text": "¡Ha picado uno!",
+   "file": "girl_fish.mp3",
+   "cooldownMs": 3000,
+   "ms": 831
+  },
+  {
+   "id": "girl_champions",
+   "category": "sport",
+   "intent": "champions",
+   "text": "¡Campeones, campeones, oé, oé, oé!",
+   "file": "girl_champions.mp3",
+   "cooldownMs": 9000,
+   "ms": 2155
+  },
+  {
+   "id": "girl_song_sea",
+   "category": "song",
+   "intent": "sing_sea",
+   "melodyRef": "twinkle_twinkle_little_star",
+   "lyrics": [
+    "Salto, corro sin parar,",
+    "con mi perro voy al mar.",
+    "Una ola me mojó",
+    "y mi gorra se llevó.",
+    "Salto, corro sin parar,",
+    "¡y mañana a jugar más!"
+   ],
+   "file": "girl_song_sea.mp3",
+   "cooldownMs": 15000,
+   "interruptible": true,
+   "ms": 21609
+  }
+ ]
+}

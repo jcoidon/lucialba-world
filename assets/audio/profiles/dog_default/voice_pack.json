@@ -1,0 +1,95 @@
+{
+ "voiceProfileId": "dog_default",
+ "archetype": "dog",
+ "genderHint": "neutral",
+ "language": "es-ES",
+ "fallbackOrder": [
+  "custom",
+  "generic",
+  "sfx",
+  "soft_blip"
+ ],
+ "lines": [
+  {
+   "id": "dog_greet",
+   "category": "talk",
+   "intent": "greet_play",
+   "sfxHint": "happy_bark",
+   "file": "dog_greet.mp3",
+   "cooldownMs": 2500,
+   "ms": 689
+  },
+  {
+   "id": "dog_cheer",
+   "category": "play",
+   "intent": "cheer",
+   "sfxHint": "play_yip",
+   "file": "dog_cheer.mp3",
+   "cooldownMs": 2000,
+   "ms": 442
+  },
+  {
+   "id": "dog_win",
+   "category": "play",
+   "intent": "win",
+   "sfxHint": "excited_bark",
+   "file": "dog_win.mp3",
+   "cooldownMs": 2500,
+   "ms": 1166
+  },
+  {
+   "id": "dog_yummy",
+   "category": "care",
+   "intent": "eat_yummy",
+   "sfxHint": "happy_pant",
+   "file": "dog_yummy.mp3",
+   "cooldownMs": 2500,
+   "ms": 1229
+  },
+  {
+   "id": "dog_hungry",
+   "category": "care",
+   "intent": "hungry",
+   "sfxHint": "soft_whine",
+   "file": "dog_hungry.mp3",
+   "cooldownMs": 4000,
+   "ms": 1459
+  },
+  {
+   "id": "dog_sleepy",
+   "category": "care",
+   "intent": "sleepy",
+   "sfxHint": "sigh_yawn",
+   "file": "dog_sleepy.mp3",
+   "cooldownMs": 4000,
+   "ms": 1481
+  },
+  {
+   "id": "dog_goodnight",
+   "category": "care",
+   "intent": "goodnight",
+   "sfxHint": "soft_snort",
+   "file": "dog_goodnight.mp3",
+   "cooldownMs": 5000,
+   "ms": 1109
+  },
+  {
+   "id": "dog_good_boy",
+   "category": "social",
+   "intent": "good_dog",
+   "sfxHint": "tail_wag_bark",
+   "file": "dog_good_boy.mp3",
+   "cooldownMs": 3000,
+   "ms": 1119
+  },
+  {
+   "id": "dog_laugh",
+   "category": "social",
+   "intent": "laugh",
+   "sfxHint": "play_pant",
+   "file": "dog_laugh.mp3",
+   "cooldownMs": 2500,
+   "ms": 1167
+  }
+ ]
+}

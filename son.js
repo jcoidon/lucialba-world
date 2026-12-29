@@ -1,8 +1,8 @@
 // Sonidos y música hechos con código: no se descarga ningún archivo.
 const Son=(()=>{
-  let c,sal,mus,pref={m:true,s:true},timer,prox=0,paso=0,noche=false,frase=[];
+  let c,sal,mus,vz,pref={m:true,s:true},timer,prox=0,paso=0,noche=false,frase=[];
   const cta=()=>{
-    if(!c){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;c=new A();sal=c.createGain();sal.gain.value=.5;const lim=c.createDynamicsCompressor();sal.connect(lim);lim.connect(c.destination);mus=c.createGain();mus.gain.value=0;mus.connect(lim)}
+    if(!c){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;c=new A();sal=c.createGain();sal.gain.value=.5;const lim=c.createDynamicsCompressor();sal.connect(lim);lim.connect(c.destination);mus=c.createGain();mus.gain.value=0;mus.connect(lim);vz=c.createGain();vz.gain.value=pref.v??1;vz.connect(sal)}
     if(c.state==='suspended'&&!document.hidden)c.resume().catch(()=>{});return c};
   // f nota, d duración, v volumen, a retraso, h nota final, t timbre, q filtro
   function n(f,d,o={}){const{v=.3,a=0,h,t='sine',q,out=sal}=o,T=c.currentTime+a,g=c.createGain(),x=c.createOscillator();x.type=t;x.frequency.setValueAtTime(f,T);if(h)x.frequency.exponentialRampToValueAtTime(h,T+d);
@@ -68,9 +68,13 @@ const Son=(()=>{
   function voz(f,d,a,v=.26){const T=c.currentTime+a,x=c.createOscillator(),y=c.createOscillator(),yg=c.createGain(),b=c.createBiquadFilter(),g=c.createGain();x.type='sawtooth';x.frequency.value=f;y.frequency.value=5.5;yg.gain.value=f*.012;y.connect(yg);yg.connect(x.frequency);b.type='bandpass';b.frequency.value=950;b.Q.value=1.1;g.gain.setValueAtTime(.0001,T);g.gain.exponentialRampToValueAtTime(v,T+.05);g.gain.setValueAtTime(v,T+d*.7);g.gain.exponentialRampToValueAtTime(.0001,T+d);x.connect(b);b.connect(g);g.connect(sal);for(const o of[x,y]){o.start(T);o.stop(T+d+.05)}}
   const canta=k=>{let a=0;for(const[f,d]of[[523,.3],[587,.3],[698,.45],[659,.3],[523,.3],[587,.6],[784,.3],[698,.3],[587,.45],[523,.7]]){voz(f*TONO[k],d,a);a+=d}};
   const nota=i=>{const f=[261.6,293.7,329.6,349.2,392,440,493.9,523.3][i];n(f,1.1,{t:'triangle',v:.4});n(f*2,.6,{v:.12})};
-  function habla(k,t){const S_=window.speechSynthesis,vs=S_?.getVoices?.()||[],es=vs.filter(v=>/^es/i.test(v.lang));
-    if(es.length){try{S_.cancel();const u=new SpeechSynthesisUtterance(t.replace(/Gooo+l/,'gol'));u.lang='es-ES';u.voice=es.find(v=>/es[-_]ES/i.test(v.lang))||es[0];u.pitch=PIT[k]??1.4;u.rate=1.05;u.volume=.9;S_.speak(u);return}catch{}}
-    for(let i=0;i<Math.min(9,t.length/2.4);i++)voz((330+Math.random()*160)*TONO[k]*1.2,.11,i*.125,.24)}
+  // La voz del aparato, si está activada y habla español. Devuelve si ha podido
+  function lee(k,t,q={},a=0){const S_=window.speechSynthesis,es=(S_?.getVoices?.()||[]).filter(v=>/^es/i.test(v.lang));if(pref.tts===false||!es.length)return false;
+    try{S_.cancel();const u=new SpeechSynthesisUtterance(t.replace(/Gooo+l/,'gol'));u.lang='es-ES';u.voice=es.find(v=>/es[-_]ES/i.test(v.lang))||es[0];u.pitch=q.pitch??PIT[k]??1.4;u.rate=q.rate??1.05;u.volume=Math.min(1,(q.volume??.9)*(pref.v??1));clearTimeout(lee.t);lee.t=setTimeout(()=>S_.speak(u),a*1000);return true}catch{return false}}
+  // Un murmullo suave, para cuando no hay ninguna voz: nunca un pitido
+  const blip=k=>[0,.17].forEach((a,i)=>voz((i?300:350)*(TONO[k]||1),.17,a,.13));
+  function habla(k,t){if(lee(k,t))return;
+    for(let i=0;i<Math.min(9,t.length/2.4);i++)voz((330+Math.random()*160)*(TONO[k]||1)*1.2,.11,i*.125,.24)}
   // Una palabra o frase en inglés con la voz inglesa del aparato. Si no tiene, no suena nada y devuelve falso
   function ingles(t){const S_=window.speechSynthesis,en=(S_?.getVoices?.()||[]).filter(v=>/^en/i.test(v.lang));if(!pref.s||!en.length)return false;
     try{calla();S_.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=en.find(v=>/en[-_]GB/i.test(v.lang))||en[0];u.lang=u.voice.lang;u.rate=.85;u.pitch=1.2;S_.speak(u);return true}catch{return false}}
@@ -79,10 +83,12 @@ const Son=(()=>{
   const vb={};let dice=null;
   function bajaVoz(){if(typeof VOZ_DE==='undefined')return;for(const p in VOZ_DE)if(!vb[p]){vb[p]=1;fetch(VOZ_DE[p]).then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(b=>new Promise((s,n)=>c.decodeAudioData(b,s,n))).then(b=>vb[p]=b).catch(()=>setTimeout(()=>{delete vb[p]},15e3))}}
   const baja=(on)=>{mus.gain.cancelScheduledValues(c.currentTime);mus.gain.setTargetAtTime(!pref.m?0:on?.05:(noche?.16:.2),c.currentTime,.15)};
-  function calla(){if(dice){const d=dice;dice=null;try{d.g.gain.cancelScheduledValues(c.currentTime);d.g.gain.setTargetAtTime(0,c.currentTime,.03);d.x.stop(c.currentTime+.12)}catch{}baja(false)}}
-  // Dice la frase si la voz está lista. Devuelve lo que dura, o 0
-  function di(p,k,a=0){if(!pref.s||!cta())return 0;bajaVoz();const b=vb[p],q=typeof CORTE!=='undefined'&&CORTE[p]?.[k];if(!b?.duration||!q)return 0;calla();window.speechSynthesis?.cancel?.();
-    const x=c.createBufferSource(),g=c.createGain(),yo={x,g};x.buffer=b;g.gain.value=1.25;x.connect(g);g.connect(sal);x.start(c.currentTime+a,q[0],q[1]);dice=yo;setTimeout(()=>{if(dice===yo)baja(true)},a*1000);x.onended=()=>{if(dice===yo){dice=null;baja(false)}};return a+q[1]}
+  function calla(){clearTimeout(lee.t);window.speechSynthesis?.cancel?.();if(dice){const d=dice;dice=null;try{d.g.gain.cancelScheduledValues(c.currentTime);d.g.gain.setTargetAtTime(0,c.currentTime,.03);d.x.stop(c.currentTime+.12)}catch{}baja(false)}}
+  // Hace sonar una voz ya descomprimida y baja la música mientras habla. o: a retraso, de y dura (trozo), rate, detune. Devuelve lo que tarda en acabar, o 0
+  function pon(b,{a=0,de=0,dura=b.duration,rate=1,detune=0}={}){if(!pref.s||!cta())return 0;calla();const x=c.createBufferSource(),g=c.createGain(),yo={x,g};x.buffer=b;x.playbackRate.value=rate;if(x.detune)x.detune.value=detune;g.gain.value=1.25;x.connect(g);g.connect(vz);x.start(c.currentTime+a,de,dura);
+    dice=yo;setTimeout(()=>{if(dice===yo)baja(true)},a*1000);x.onended=()=>{if(dice===yo){dice=null;baja(false)}};return a+dura/rate}
+  // Dice la frase grabada si la voz está lista. Devuelve lo que dura, o 0
+  function di(p,k,a=0,rate=1){if(!pref.s||!cta())return 0;bajaVoz();const b=vb[p],q=typeof CORTE!=='undefined'&&CORTE[p]?.[k];return b?.duration&&q?pon(b,{a,de:q[0],dura:q[1],rate}):0}
   const si=(f,...a)=>{if(pref.s&&cta())try{f(...a)}catch{}};
-  return{tono(k,t,p){TONO[k]=t;PIT[k]=p},ladra:()=>si(()=>lad(0)),yuju:(k,a)=>{if(!di(k,'yuju',a))si(yuju,k,a)},di,calla,lista_:p=>!!vb[p]?.duration,voz(f){perroVoz=f},canta:k=>{const d=di(k,'cancion');if(!d)si(canta,k);return d},nota:i=>si(nota,i),habla:(k,t)=>si(habla,k,t),ingles,toca(x){if(pref.s&&S[x]&&cta())try{S[x]()}catch{}},pref(p){pref=p;if(c||p.m)nivel()},noche(x){noche=x;nivel()},lista:Object.keys(S),ctx:()=>c};
+  return{tono(k,t,p){TONO[k]=t;PIT[k]=p},ladra:()=>si(()=>lad(0)),yuju:(k,a)=>{if(!di(k,'yuju',a))si(yuju,k,a)},di,pon,calla,lee,blip:k=>si(blip,k),activo:()=>!!(pref.s&&cta()),descomprime:b=>new Promise((s,n)=>c.decodeAudioData(b,s,n)),lista_:p=>!!vb[p]?.duration,voz(f){perroVoz=f},canta:k=>{const d=di(k,'cancion');if(!d)si(canta,k);return d},nota:i=>si(nota,i),habla:(k,t)=>si(habla,k,t),ingles,toca(x){if(pref.s&&S[x]&&cta())try{S[x]()}catch{}},pref(p){pref=p;if(vz)vz.gain.value=p.v??1;if(c||p.m)nivel()},noche(x){noche=x;nivel()},lista:Object.keys(S),ctx:()=>c};
 })();

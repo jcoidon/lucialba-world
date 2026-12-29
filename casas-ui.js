@@ -27,7 +27,7 @@ function entra(id){
   if(!Viviendas.busca(s,id))return estrenar(id);
   const primera=!Viviendas.busca(s,id).estado;
   if(s.houseId!==id){s.houseId=id;const h=aqui();h.estado=Casa.cambia(h.estado,SOLARES[id].pared);if(primera)for(const k of h.characters)if(!Quien.fuera(k))h.estado.q[k].x+=1330} // si ya vive alguien, espera junto a la puerta
-  Ciudad.cierra();pinta();Casa.ir('salon','entrada');api.guardar();if(id===CASA0)Juego.ev('ciudad');
+  Ciudad.cierra();pinta();Casa.ir('salon','entrada');Casa.saluda();api.guardar();if(id===CASA0)Juego.ev('ciudad');
   if(!aqui().characters.length)nuevo();
   if(primera)Juego.ev('estrena')}
 /* ---------- familia ---------- */

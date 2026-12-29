@@ -47,7 +47,7 @@ function pronto(l){Son.toca('timbre');
 window.Ciudad={placas,foto:(id,extra)=>foto(LUGARES.find(l=>l.id===id),extra),
   // Pone un sitio en el centro de la pantalla
   mira(id){const m=$('cmapa'),z=LUGARES.find(l=>l.id===id);m.scrollLeft=(z.x+z.w/2)/MAPA[0]*m.scrollWidth-m.clientWidth/2;m.scrollTop=(z.y+z.h/2)/MAPA[1]*m.scrollHeight-m.clientHeight/2},
-  abre(){if(!$('ciudad').innerHTML)monta();else placas();const c=$('ciudad'),m=$('cmapa');Son.toca('puerta');c.hidden=false;$('casa').inert=true;c.classList.toggle('noche',Casa.noche());
+  abre(){if(!$('ciudad').innerHTML)monta();else placas();const c=$('ciudad'),m=$('cmapa');Habla.cambiaEscena();Son.toca('puerta');c.hidden=false;$('casa').inert=true;c.classList.toggle('noche',Casa.noche());
     Ciudad.mira(Casas.donde());m.focus({preventScroll:true});
     c.style.pointerEvents='none';setTimeout(()=>c.style.pointerEvents='',350)}, // el toque que abre no debe pulsar nada dentro
   cierra(){while(Quien.atras());$('ciudad').hidden=true;$('casa').inert=false},

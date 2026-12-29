@@ -114,8 +114,9 @@ function tienda(){
   $('tlista').innerHTML=!f.length?'<h2>¡Aquí ya lo tienes todo!</h2>':l.length?`<div class="items">${l.map(([k,i])=>`<button data-c="${k}:${i}">${dibujo(k,i)}${nom(k,i)}<span class="pr">${precio(k,i)} ${MON}</span></button>`).join('')}</div>`:'<p>Todavía no te llega para nada. ¡Haz un reto y vuelve!</p>';
 }
 $('tienda').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.gru){gru=b.dataset.gru;cat='nov';$('ttabs').scrollLeft=0;tienda()}else if(b.dataset.cat){cat=b.dataset.cat;tienda()}else if(b.dataset.c)compra(...b.dataset.c.split(':'))});
-function sonido(){const o=s.son,f=(k,t)=>`<button class="int" data-son="${k}" role="switch" aria-checked="${o[k]}"><span>${t}</span><i></i></button>`;abre(`<h2>Sonido</h2>${f('m','Música')}${f('s','Sonidos')}<div class="bts"><button class="g" data-cierra>Listo</button></div>`)}
+function sonido(){const o=s.son,f=(k,t)=>`<button class="int" data-son="${k}" role="switch" aria-checked="${o[k]}"><span>${t}</span><i></i></button>`;abre(`<h2>Sonido</h2>${f('m','Música')}${f('s','Sonidos')}<div class="reg"><label for="volv">Volumen de las voces</label><input type="range" id="volv" min="0" max="1.4" step=".1" value="${o.v}"></div>${f('tts','Voz del móvil')}<p style="font-size:.9em;margin:.4em 0">Hay frases grabadas por la familia y otras hechas por ordenador.</p><div class="bts"><button class="g" data-cierra>Listo</button></div>`)}
 dlg.addEventListener('click',e=>{const b=e.target.closest('[data-son]');if(!b)return;const k=b.dataset.son;s.son[k]=!s.son[k];Son.pref(s.son);b.setAttribute('aria-checked',s.son[k]);icono();Son.toca('tic');api.guardar()});
+dlg.addEventListener('input',e=>{if(e.target.id==='volv'){s.son.v=+e.target.value;Son.pref(s.son);api.guardar()}});dlg.addEventListener('change',e=>{if(e.target.id==='volv')Habla.playIntent('p0','hola',{ya:1})});
 const icono=()=>$('irson').classList.toggle('mudo',!s.son.m&&!s.son.s);
 $('irson').onclick=sonido;$('irretos').onclick=retos;$('irregalo').onclick=regalo;$('irtienda').onclick=()=>{api.ver('tienda');tienda()};$('tvolver').onclick=()=>api.ver('casa');
 window.Juego={
@@ -123,7 +124,7 @@ window.Juego={
     if(!j||j.v!==1||!Array.isArray(j.tengo)){j=s.j={v:1,mon:50,tengo:[],act:[],hechos:[],reg:{n:0}};
       // Lo que ya llevaban puesto se lo quedan.
       for(const c of s.p)for(const k in PRECIO)if(c[k]&&precio(k,c[k][0])&&!j.tengo.includes(clave(k,c[k][0])))j.tengo.push(clave(k,c[k][0]))}
-    j.act=j.act.filter(a=>RETOS.some(r=>r.id===a.id&&(!r.bb||hayBebe())));nuevos();s.son=typeof s.son?.m==='boolean'?s.son:{m:true,s:true};Son.pref(s.son);icono();pinta();setInterval(pinta,15e3)},
+    j.act=j.act.filter(a=>RETOS.some(r=>r.id===a.id&&(!r.bb||hayBebe())));nuevos();s.son={v:1,tts:true,...(typeof s.son?.m==='boolean'?s.son:{m:true,s:true})};Son.pref(s.son);icono();pinta();setInterval(pinta,15e3)},
   ev,tiene,precio,compra,abre,aviso,
   regala(k,i){const c=clave(k,i);if(!j.tengo.includes(c))j.tengo.push(c)},
   suma(n){j.mon+=n;pinta();api.guardar()},
